@@ -894,18 +894,17 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 500px;
-    height: 180px;
-    z-index: 1;
-    margin: -90px 0 0 -250px;
+    width: 560px;
+    height: 500px;
+    margin: -250px 0 0 -280px;
     pointer-events: none;
-    animation: orbitLayerExperience 12s steps(1, end) 2.2s infinite both;
 }
 
 .orbit-track::before {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 1;
     border: 1px solid rgba(167, 139, 250, 0.52);
     border-radius: 50%;
     pointer-events: none;
@@ -917,10 +916,9 @@ body {
 }
 
 .orbit-production {
-    width: 180px;
-    height: 500px;
-    margin: -250px 0 0 -90px;
-    animation: orbitLayerProduction 16s steps(1, end) 2.2s infinite both;
+    width: 500px;
+    height: 700px;
+    margin: -350px 0 0 -250px;
 }
 
 .orbit-track .floating-label {
@@ -928,28 +926,33 @@ body {
     left: 50%;
     right: auto;
     bottom: auto;
+    z-index: 1;
     margin: 0;
-    transform: translate(-50%, -50%) translate(-250px, 0);
+    transform: translate(-50%, -50%) translate(-280px, 0);
     white-space: nowrap;
-    animation: orbitCardExperience 12s linear 2.2s infinite both;
+    animation:
+        orbitCardExperience 12s linear 2.2s infinite both,
+        orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
 }
 
 .orbit-production .floating-label {
-    transform: translate(-50%, -50%) translate(0, 250px);
-    animation: orbitCardProduction 16s linear 2.2s infinite both;
+    transform: translate(-50%, -50%) translate(0, 350px);
+    animation:
+        orbitCardProduction 16s linear 2.2s infinite both,
+        orbitDepthProduction 16s steps(1, end) 2.2s infinite both;
 }
 
-@keyframes orbitLayerExperience {
+@keyframes orbitDepthExperience {
     0%, 49.9%, 100% {
         z-index: 1;
     }
 
-    50.1%, 99.9% {
+    50%, 99.9% {
         z-index: 5;
     }
 }
 
-@keyframes orbitLayerProduction {
+@keyframes orbitDepthProduction {
     0%, 24.9%, 75.1%, 100% {
         z-index: 5;
     }
@@ -961,111 +964,277 @@ body {
 
 @keyframes orbitCardExperience {
     0%, 100% {
-        transform: translate(-50%, -50%) translate(-250px, 0);
+        transform: translate(-50%, -50%) translate(-280px, 0);
     }
 
     12.5% {
-        transform: translate(-50%, -50%) translate(-177px, -64px);
+        transform: translate(-50%, -50%) translate(-198px, -177px);
     }
 
     25% {
-        transform: translate(-50%, -50%) translate(0, -90px);
+        transform: translate(-50%, -50%) translate(0, -250px);
     }
 
     37.5% {
-        transform: translate(-50%, -50%) translate(177px, -64px);
+        transform: translate(-50%, -50%) translate(198px, -177px);
     }
 
     50% {
-        transform: translate(-50%, -50%) translate(250px, 0);
+        transform: translate(-50%, -50%) translate(280px, 0);
     }
 
     62.5% {
-        transform: translate(-50%, -50%) translate(177px, 64px);
+        transform: translate(-50%, -50%) translate(198px, 177px);
     }
 
     75% {
-        transform: translate(-50%, -50%) translate(0, 90px);
+        transform: translate(-50%, -50%) translate(0, 250px);
     }
 
     87.5% {
-        transform: translate(-50%, -50%) translate(-177px, 64px);
+        transform: translate(-50%, -50%) translate(-198px, 177px);
     }
 }
 
 @keyframes orbitCardProduction {
     0%, 100% {
-        transform: translate(-50%, -50%) translate(0, 250px);
+        transform: translate(-50%, -50%) translate(0, 350px);
     }
 
     12.5% {
-        transform: translate(-50%, -50%) translate(-64px, 177px);
+        transform: translate(-50%, -50%) translate(-177px, 247px);
     }
 
     25% {
-        transform: translate(-50%, -50%) translate(-90px, 0);
+        transform: translate(-50%, -50%) translate(-250px, 0);
     }
 
     37.5% {
-        transform: translate(-50%, -50%) translate(-64px, -177px);
+        transform: translate(-50%, -50%) translate(-177px, -247px);
     }
 
     50% {
-        transform: translate(-50%, -50%) translate(0, -250px);
+        transform: translate(-50%, -50%) translate(0, -350px);
     }
 
     62.5% {
-        transform: translate(-50%, -50%) translate(64px, -177px);
+        transform: translate(-50%, -50%) translate(177px, -247px);
     }
 
     75% {
-        transform: translate(-50%, -50%) translate(90px, 0);
+        transform: translate(-50%, -50%) translate(250px, 0);
     }
 
     87.5% {
-        transform: translate(-50%, -50%) translate(64px, 177px);
+        transform: translate(-50%, -50%) translate(177px, 247px);
+    }
+}
+
+@keyframes orbitCardExperienceMedium {
+    0%, 100% { transform: translate(-50%, -50%) translate(-190px, 0); }
+    12.5% { transform: translate(-50%, -50%) translate(-134px, -134px); }
+    25% { transform: translate(-50%, -50%) translate(0, -190px); }
+    37.5% { transform: translate(-50%, -50%) translate(134px, -134px); }
+    50% { transform: translate(-50%, -50%) translate(190px, 0); }
+    62.5% { transform: translate(-50%, -50%) translate(134px, 134px); }
+    75% { transform: translate(-50%, -50%) translate(0, 190px); }
+    87.5% { transform: translate(-50%, -50%) translate(-134px, 134px); }
+}
+
+@keyframes orbitCardProductionMedium {
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 240px); }
+    12.5% { transform: translate(-50%, -50%) translate(-120px, 170px); }
+    25% { transform: translate(-50%, -50%) translate(-170px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-120px, -170px); }
+    50% { transform: translate(-50%, -50%) translate(0, -240px); }
+    62.5% { transform: translate(-50%, -50%) translate(120px, -170px); }
+    75% { transform: translate(-50%, -50%) translate(170px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(120px, 170px); }
+}
+
+@keyframes orbitCardExperienceWide {
+    0%, 100% { transform: translate(-50%, -50%) translate(-210px, 0); }
+    12.5% { transform: translate(-50%, -50%) translate(-148px, -148px); }
+    25% { transform: translate(-50%, -50%) translate(0, -210px); }
+    37.5% { transform: translate(-50%, -50%) translate(148px, -148px); }
+    50% { transform: translate(-50%, -50%) translate(210px, 0); }
+    62.5% { transform: translate(-50%, -50%) translate(148px, 148px); }
+    75% { transform: translate(-50%, -50%) translate(0, 210px); }
+    87.5% { transform: translate(-50%, -50%) translate(-148px, 148px); }
+}
+
+@keyframes orbitCardProductionWide {
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 280px); }
+    12.5% { transform: translate(-50%, -50%) translate(-141px, 198px); }
+    25% { transform: translate(-50%, -50%) translate(-200px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-141px, -198px); }
+    50% { transform: translate(-50%, -50%) translate(0, -280px); }
+    62.5% { transform: translate(-50%, -50%) translate(141px, -198px); }
+    75% { transform: translate(-50%, -50%) translate(200px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(141px, 198px); }
+}
+
+@keyframes orbitCardExperienceCompact {
+    0%, 100% { transform: translate(-50%, -50%) translate(-130px, 0); }
+    12.5% { transform: translate(-50%, -50%) translate(-92px, -99px); }
+    25% { transform: translate(-50%, -50%) translate(0, -140px); }
+    37.5% { transform: translate(-50%, -50%) translate(92px, -99px); }
+    50% { transform: translate(-50%, -50%) translate(130px, 0); }
+    62.5% { transform: translate(-50%, -50%) translate(92px, 99px); }
+    75% { transform: translate(-50%, -50%) translate(0, 140px); }
+    87.5% { transform: translate(-50%, -50%) translate(-92px, 99px); }
+}
+
+@keyframes orbitCardProductionCompact {
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 160px); }
+    12.5% { transform: translate(-50%, -50%) translate(-78px, 113px); }
+    25% { transform: translate(-50%, -50%) translate(-110px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-78px, -113px); }
+    50% { transform: translate(-50%, -50%) translate(0, -160px); }
+    62.5% { transform: translate(-50%, -50%) translate(78px, -113px); }
+    75% { transform: translate(-50%, -50%) translate(110px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(78px, 113px); }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .orbit-track {
+        width: 420px;
+        height: 420px;
+        margin: -210px 0 0 -210px;
+    }
+
+    .orbit-production {
+        width: 400px;
+        height: 560px;
+        margin: -280px 0 0 -200px;
+    }
+
+    .orbit-track .floating-label {
+        max-width: 130px;
+        white-space: normal;
+        transform: translate(-50%, -50%) translate(-210px, 0);
+        animation:
+            orbitCardExperienceWide 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-production .floating-label {
+        max-width: 130px;
+        white-space: normal;
+        transform: translate(-50%, -50%) translate(0, 280px);
+        animation:
+            orbitCardProductionWide 16s linear 2.2s infinite both,
+            orbitDepthProduction 16s steps(1, end) 2.2s infinite both;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+    .orbit-track {
+        width: 380px;
+        height: 380px;
+        margin: -190px 0 0 -190px;
+    }
+
+    .orbit-production {
+        width: 340px;
+        height: 480px;
+        margin: -240px 0 0 -170px;
+    }
+
+    .orbit-track .floating-label {
+        max-width: 130px;
+        white-space: normal;
+        transform: translate(-50%, -50%) translate(-190px, 0);
+        animation:
+            orbitCardExperienceMedium 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-production .floating-label {
+        max-width: 130px;
+        white-space: normal;
+        transform: translate(-50%, -50%) translate(0, 240px);
+        animation:
+            orbitCardProductionMedium 16s linear 2.2s infinite both,
+            orbitDepthProduction 16s steps(1, end) 2.2s infinite both;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 999px) {
+    .orbit-track {
+        width: 260px;
+        height: 280px;
+        margin: -140px 0 0 -130px;
+    }
+
+    .orbit-production {
+        width: 220px;
+        height: 320px;
+        margin: -160px 0 0 -110px;
+    }
+
+    .orbit-track .floating-label {
+        max-width: 110px;
+        transform: translate(-50%, -50%) translate(-130px, 0);
+        animation:
+            orbitCardExperienceCompact 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-production .floating-label {
+        max-width: 110px;
+        transform: translate(-50%, -50%) translate(0, 160px);
+        animation:
+            orbitCardProductionCompact 16s linear 2.2s infinite both,
+            orbitDepthProduction 16s steps(1, end) 2.2s infinite both;
     }
 }
 
 @keyframes mobileOrbitExperience {
-    0%, 100% { transform: translate(-50%, -50%) translate(max(calc(75px - 50vw), -125px), 0); }
-    12.5% { transform: translate(-50%, -50%) translate(max(calc(53px - 35.355vw), -88px), -39px); }
-    25% { transform: translate(-50%, -50%) translate(0, -55px); }
-    37.5% { transform: translate(-50%, -50%) translate(min(calc(35.355vw - 53px), 88px), -39px); }
-    50% { transform: translate(-50%, -50%) translate(min(calc(50vw - 75px), 125px), 0); }
-    62.5% { transform: translate(-50%, -50%) translate(min(calc(35.355vw - 53px), 88px), 39px); }
-    75% { transform: translate(-50%, -50%) translate(0, 55px); }
-    87.5% { transform: translate(-50%, -50%) translate(max(calc(53px - 35.355vw), -88px), 39px); }
+    0%, 100% { transform: translate(-50%, -50%) translate(-105px, 0); }
+    12.5% { transform: translate(-50%, -50%) translate(-74px, -74px); }
+    25% { transform: translate(-50%, -50%) translate(0, -105px); }
+    37.5% { transform: translate(-50%, -50%) translate(74px, -74px); }
+    50% { transform: translate(-50%, -50%) translate(105px, 0); }
+    62.5% { transform: translate(-50%, -50%) translate(74px, 74px); }
+    75% { transform: translate(-50%, -50%) translate(0, 105px); }
+    87.5% { transform: translate(-50%, -50%) translate(-74px, 74px); }
 }
 
 @keyframes mobileOrbitProduction {
-    0%, 100% { transform: translate(-50%, -50%) translate(0, 185px); }
-    12.5% { transform: translate(-50%, -50%) translate(-45px, 131px); }
-    25% { transform: translate(-50%, -50%) translate(-64px, 0); }
-    37.5% { transform: translate(-50%, -50%) translate(-45px, -131px); }
-    50% { transform: translate(-50%, -50%) translate(0, -185px); }
-    62.5% { transform: translate(-50%, -50%) translate(45px, -131px); }
-    75% { transform: translate(-50%, -50%) translate(64px, 0); }
-    87.5% { transform: translate(-50%, -50%) translate(45px, 131px); }
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 80px); }
+    12.5% { transform: translate(-50%, -50%) translate(-57px, 57px); }
+    25% { transform: translate(-50%, -50%) translate(-80px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-57px, -57px); }
+    50% { transform: translate(-50%, -50%) translate(0, -80px); }
+    62.5% { transform: translate(-50%, -50%) translate(57px, -57px); }
+    75% { transform: translate(-50%, -50%) translate(80px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(57px, 57px); }
 }
 
 @keyframes mobileOrbitExperienceSmall {
     0%, 100% { transform: translate(-50%, -50%) translate(-90px, 0); }
-    12.5% { transform: translate(-50%, -50%) translate(-64px, -39px); }
-    25% { transform: translate(-50%, -50%) translate(0, -55px); }
-    37.5% { transform: translate(-50%, -50%) translate(64px, -39px); }
+    12.5% { transform: translate(-50%, -50%) translate(-64px, -64px); }
+    25% { transform: translate(-50%, -50%) translate(0, -90px); }
+    37.5% { transform: translate(-50%, -50%) translate(64px, -64px); }
     50% { transform: translate(-50%, -50%) translate(90px, 0); }
-    62.5% { transform: translate(-50%, -50%) translate(64px, 39px); }
-    75% { transform: translate(-50%, -50%) translate(0, 55px); }
-    87.5% { transform: translate(-50%, -50%) translate(-64px, 39px); }
+    62.5% { transform: translate(-50%, -50%) translate(64px, 64px); }
+    75% { transform: translate(-50%, -50%) translate(0, 90px); }
+    87.5% { transform: translate(-50%, -50%) translate(-64px, 64px); }
 }
 
-@keyframes mobileOrbitLayer {
-    0%, 49.9%, 100% { z-index: 1; }
-    50.1%, 99.9% { z-index: 5; }
+@keyframes mobileOrbitProductionSmall {
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 70px); }
+    12.5% { transform: translate(-50%, -50%) translate(-49px, 49px); }
+    25% { transform: translate(-50%, -50%) translate(-70px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-49px, -49px); }
+    50% { transform: translate(-50%, -50%) translate(0, -70px); }
+    62.5% { transform: translate(-50%, -50%) translate(49px, -49px); }
+    75% { transform: translate(-50%, -50%) translate(70px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(49px, 49px); }
 }
 
-@keyframes mobileOrbitLayerProduction {
+@keyframes mobileOrbitDepthProduction {
     0%, 24.9%, 75.1%, 100% { z-index: 5; }
     25%, 75% { z-index: 1; }
 }
@@ -1335,19 +1504,16 @@ body {
     }
 
     .orbit-track {
-        width: min(250px, calc(100vw - 150px));
-        height: 110px;
-        margin: -55px 0 0;
-        transform: translateX(-50%);
-        animation: mobileOrbitLayer 12s steps(1, end) 2.2s infinite both;
+        width: 210px;
+        height: 210px;
+        margin: -105px 0 0 -105px;
     }
 
     .orbit-production {
-        width: 128px;
-        height: 370px;
-        margin: -185px 0 0 -64px;
+        width: 160px;
+        height: 160px;
+        margin: -80px 0 0 -80px;
         transform: none;
-        animation: mobileOrbitLayerProduction 16s steps(1, end) 2.2s infinite both;
     }
 
     .orbit-track .floating-label {
@@ -1355,14 +1521,19 @@ body {
         left: 50%;
         right: auto;
         bottom: auto;
+        z-index: 1;
         margin: 0;
-        transform: translate(-50%, -50%) translate(-125px, 0);
-        animation: mobileOrbitExperience 12s linear 2.2s infinite both;
+        transform: translate(-50%, -50%) translate(-105px, 0);
+        animation:
+            mobileOrbitExperience 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
     }
 
     .orbit-production .floating-label {
-        transform: translate(-50%, -50%) translate(0, 185px);
-        animation: mobileOrbitProduction 16s linear 2.2s infinite both;
+        transform: translate(-50%, -50%) translate(0, 80px);
+        animation:
+            mobileOrbitProduction 16s linear 2.2s infinite both,
+            mobileOrbitDepthProduction 16s steps(1, end) 2.2s infinite both;
     }
 
     .floating-label {
@@ -1443,14 +1614,14 @@ body {
 
     .orbit-track {
         width: 180px;
-        height: 110px;
-        margin: -55px 0 0;
+        height: 180px;
+        margin: -90px 0 0 -90px;
     }
 
     .orbit-production {
-        width: 128px;
-        height: 370px;
-        margin: -185px 0 0 -64px;
+        width: 140px;
+        height: 140px;
+        margin: -70px 0 0 -70px;
     }
 
     .orbit-track .floating-label {
@@ -1459,7 +1630,17 @@ body {
     }
 
     .orbit-experience .floating-label {
-        animation-name: mobileOrbitExperienceSmall;
+        transform: translate(-50%, -50%) translate(-90px, 0);
+        animation:
+            mobileOrbitExperienceSmall 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-production .floating-label {
+        transform: translate(-50%, -50%) translate(0, 70px);
+        animation:
+            mobileOrbitProductionSmall 16s linear 2.2s infinite both,
+            mobileOrbitDepthProduction 16s steps(1, end) 2.2s infinite both;
     }
 
     .orbit-track .floating-label small {
@@ -1506,19 +1687,15 @@ body {
     .portrait-arrival {
         animation: none !important;
     }
-
-    .orbit-production {
-        z-index: 5;
-    }
 }
 
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
     .orbit-experience .floating-label {
-        transform: translate(-50%, -50%) translate(max(calc(75px - 50vw), -125px), 0);
+        transform: translate(-50%, -50%) translate(-105px, 0);
     }
 
     .orbit-production .floating-label {
-        transform: translate(-50%, -50%) translate(0, 185px);
+        transform: translate(-50%, -50%) translate(0, 80px);
     }
 }
 
@@ -1528,7 +1705,7 @@ body {
     }
 
     .orbit-production .floating-label {
-        transform: translate(-50%, -50%) translate(0, 185px);
+        transform: translate(-50%, -50%) translate(0, 70px);
     }
 }
 
