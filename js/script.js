@@ -1,0 +1,235 @@
+
+/* =========================================
+   PINKI PANDIT - PORTFOLIO
+   NAVIGATION AND INTERACTION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const header = document.getElementById("header");
+    const menuToggle = document.getElementById("menuToggle");
+    const themeToggle = document.getElementById("themeToggle");
+    const navLinks = document.getElementById("navLinks");
+    const navItems = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("main section[id]");
+
+    function closeMenu() {
+        if (!menuToggle || !navLinks) return;
+
+        navLinks.classList.remove("active");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+    }
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.classList.toggle("active", isOpen);
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation" : "Open navigation"
+            );
+        });
+
+        navItems.forEach(function (link) {
+            link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeMenu();
+                menuToggle.focus();
+            }
+        });
+
+        document.addEventListener("click", function (event) {
+            if (
+                navLinks.classList.contains("active") &&
+                !navLinks.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                closeMenu();
+            }
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 760) closeMenu();
+        });
+    }
+
+    function updateHeader() {
+        if (header) header.classList.toggle("scrolled", window.scrollY > 20);
+    }
+
+    function setActiveLink(sectionId) {
+        navItems.forEach(function (link) {
+            const isActive = link.getAttribute("href") === "#" + sectionId;
+            link.classList.toggle("active", isActive);
+            if (isActive) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+            const visible = entries
+                .filter(function (entry) { return entry.isIntersecting; })
+                .sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
+
+            if (visible.length) setActiveLink(visible[0].target.id);
+        }, {
+            rootMargin: "-25% 0px -55% 0px",
+            threshold: [0.01, 0.25, 0.5]
+        });
+
+        sections.forEach(function (section) {
+            observer.observe(section);
+        });
+    }
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+
+    if (themeToggle) {
+        const savedTheme = localStorage.getItem("pinki-theme");
+        const initialTheme = savedTheme === "light" ? "light" : "dark";
+
+        function setTheme(theme) {
+            const isLight = theme === "light";
+
+            document.documentElement.dataset.theme = theme;
+            themeToggle.setAttribute("aria-pressed", String(isLight));
+            themeToggle.setAttribute(
+                "aria-label",
+                isLight ? "Switch to dark theme" : "Switch to light theme"
+            );
+            localStorage.setItem("pinki-theme", theme);
+        }
+
+        setTheme(initialTheme);
+
+        themeToggle.addEventListener("click", function () {
+            const nextTheme =
+                document.documentElement.dataset.theme === "light" ? "dark" : "light";
+            setTheme(nextTheme);
+        });
+    }
+
+    // =====================================
+    // 3D PORTRAIT INTERACTION
+    // =====================================
+
+    const heroVisual = document.querySelector(".hero-visual");
+    const portraitCard = document.querySelector(".portrait-card");
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const supportsFinePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+
+    if (
+        heroVisual &&
+        portraitCard &&
+        !reduceMotion &&
+        supportsFinePointer
+    ) {
+
+        heroVisual.addEventListener("pointermove", function (event) {
+            const visualRect = heroVisual.getBoundingClientRect();
+            const cardRect = portraitCard.getBoundingClientRect();
+            const mouseX = event.clientX - cardRect.left;
+            const mouseY = event.clientY - cardRect.top;
+
+            const centerX = cardRect.width / 2;
+            const centerY = cardRect.height / 2;
+
+            const rotateX = ((mouseY - centerY) / centerY) * -8;
+            const rotateY = ((mouseX - centerX) / centerX) * 8;
+
+            portraitCard.style.transform =
+                `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            heroVisual.style.setProperty(
+                "--light-x",
+                `${((event.clientX - visualRect.left) / visualRect.width) * 100}%`
+            );
+
+            heroVisual.style.setProperty(
+                "--light-y",
+                `${((event.clientY - visualRect.top) / visualRect.height) * 100}%`
+            );
+            heroVisual.classList.add("is-illuminated");
+
+            portraitCard.style.setProperty(
+                "--mouse-x",
+                `${(mouseX / cardRect.width) * 100}%`
+            );
+
+            portraitCard.style.setProperty(
+                "--mouse-y",
+                `${(mouseY / cardRect.height) * 100}%`
+            );
+
+        });
+
+
+        heroVisual.addEventListener("pointerleave", function () {
+            portraitCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+            heroVisual.classList.remove("is-illuminated");
+        });
+
+    }
+
+
+
+    // =====================================
+    // SCROLL REVEAL
+    // =====================================
+
+    const revealElements = document.querySelectorAll(
+        ".about, .experience, .expertise, .achievements, .education, .contact"
+    );
+
+    if ("IntersectionObserver" in window) {
+
+        const revealObserver = new IntersectionObserver(
+            function (entries, observer) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        revealElements.forEach(function (section) {
+
+            section.classList.add("reveal");
+
+            revealObserver.observe(section);
+
+        });
+
+    }
+
+});

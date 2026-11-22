@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="42" viewBox="0 0 112 42" fill="none">
+  <defs>
+    <linearGradient id="wordmark" x1="8" y1="6" x2="104" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#F2EFFF"/>
+      <stop offset="1" stop-color="#D1C4FF"/>
+    </linearGradient>
+    <linearGradient id="underline" x1="7" y1="37" x2="112" y2="37" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7655D9"/>
+      <stop offset="0.7" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#E0D7FF"/>
+    </linearGradient>
+    <filter id="depth" x="-10%" y="-30%" width="130%" height="170%">
+      <feDropShadow dx="1.5" dy="2" stdDeviation="1" flood-color="#4A3388" flood-opacity="0.8"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="2" flood-color="#7655D9" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <style>
+    .letter {
+      opacity: 0;
+      transform-origin: center;
+      animation: revealLetter 0.42s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+    .letter.p { animation-delay: 0.25s; }
+    .letter.i1 { animation-delay: 1.05s; }
+    .letter.n { animation-delay: 1.85s; }
+    .letter.k { animation-delay: 2.65s; }
+    .letter.i2 { animation-delay: 3.45s; }
+    .underline-segment {
+      opacity: 0;
+      stroke-dasharray: 30;
+      stroke-dashoffset: 30;
+      animation: drawSegment 0.55s ease-out forwards,
+                 underlineGlow 1.2s ease-in-out 1.2s infinite;
+    }
+    .underline-segment.p { animation-delay: 0.25s, 0.25s; }
+    .underline-segment.i1 { animation-delay: 1.05s, 1.05s; }
+    .underline-segment.n { animation-delay: 1.85s, 1.85s; }
+    .underline-segment.k { animation-delay: 2.65s, 2.65s; }
+    .underline-segment.i2 { animation-delay: 3.45s, 3.45s; }
+    .end-dot {
+      opacity: 0;
+      transform-origin: 108px 35.5px;
+      animation: revealDot 0.45s ease-out 4.15s forwards,
+                 dotPulse 1.2s ease-in-out 4.15s 2,
+                 hideDot 0.45s ease-in 6.0s forwards;
+    }
+    .shine {
+      opacity: 0;
+      transform-origin: 108px 35.5px;
+      animation: showShine 1.1s ease-in-out 4.75s forwards;
+    }
+    @keyframes revealLetter {
+      0% { opacity: 0; transform: translateY(5px) scale(.85) rotate(-4deg); filter: blur(3px); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); filter: blur(0); }
+    }
+    @keyframes drawSegment {
+      0% { opacity: 0; stroke-dashoffset: 30; }
+      100% { opacity: 1; stroke-dashoffset: 0; }
+    }
+    @keyframes underlineGlow {
+      0%, 100% { filter: drop-shadow(0 0 1px #7655D9); }
+      50% { filter: drop-shadow(0 0 5px #C4B5FD); }
+    }
+    @keyframes revealDot {
+      0% { opacity: 0; transform: scale(0); }
+      70% { transform: scale(1.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { filter: drop-shadow(0 0 2px #A78BFA); }
+      50% { filter: drop-shadow(0 0 8px #E0D7FF); }
+    }
+    @keyframes hideDot {
+      to { opacity: 0; transform: scale(.2); }
+    }
+    @keyframes showShine {
+      0% { opacity: 0; transform: scale(.4) rotate(0deg); }
+      25%, 70% { opacity: 1; transform: scale(1) rotate(45deg); }
+      100% { opacity: 0; transform: scale(1.7) rotate(90deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .letter, .underline-segment, .end-dot, .shine {
+        animation: none;
+        opacity: 1;
+      }
+      .shine { opacity: 0; }
+      .underline-segment { stroke-dashoffset: 0; }
+    }
+  </style>
+
+  <g fill="#4A3388" opacity="0.72" transform="translate(1 2)">
+    <text class="letter p" x="4" y="32" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">P</text>
+    <text class="letter i1" x="26" y="32" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">i</text>
+    <text class="letter n" x="39" y="32" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">n</text>
+    <text class="letter k" x="62" y="32" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">k</text>
+    <text class="letter i2" x="86" y="32" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">i</text>
+  </g>
+
+  <g fill="url(#wordmark)" filter="url(#depth)">
+    <text class="letter p" x="4" y="30" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">P</text>
+    <text class="letter i1" x="26" y="30" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">i</text>
+    <text class="letter n" x="39" y="30" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">n</text>
+    <text class="letter k" x="62" y="30" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">k</text>
+    <text class="letter i2" x="86" y="30" font-family="Outfit, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.8">i</text>
+  </g>
+
+  <path class="underline-segment p" d="M7 36.5C12 37.2 18 37.2 24 36.8"
+    stroke="url(#underline)"
+    stroke-width="2"
+    stroke-linecap="round"/>
+  <path class="underline-segment i1" d="M24 36.8C27 36.8 31 37.2 36 37.4"
+    stroke="url(#underline)"
+    stroke-width="2"
+    stroke-linecap="round"/>
+  <path class="underline-segment n" d="M36 37.4C43 38.2 52 38.6 59 38.2"
+    stroke="url(#underline)"
+    stroke-width="2"
+    stroke-linecap="round"/>
+  <path class="underline-segment k" d="M59 38.2C66 38.6 73 38.7 82 38"
+    stroke="url(#underline)"
+    stroke-width="2"
+    stroke-linecap="round"/>
+  <path class="underline-segment i2" d="M82 38C88 38 94 37.6 100 36.8"
+    stroke="url(#underline)"
+    stroke-width="2"
+    stroke-linecap="round"/>
+  <path class="underline-segment i2" d="M100 36.8C103 36.2 105.5 35.8 108 35.5"
+    stroke="url(#underline)"
+    stroke-width="2"
+    stroke-linecap="round"/>
+  <circle class="end-dot" cx="108" cy="35.5" r="4" fill="#A78BFA"/>
+  <g class="shine" transform="translate(108 35.5)">
+    <circle r="7" fill="#E5DFFF" opacity="0.28"/>
+    <path d="M0-8V8M-8 0H8" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"/>
+  </g>
+</svg>
