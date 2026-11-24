@@ -111,12 +111,88 @@ document.addEventListener("DOMContentLoaded", function () {
             localStorage.setItem("pinki-theme", theme);
         }
 
+        let activePointerId = null;
+        let pointerStartY = 0;
+        let pointerDragged = false;
+        let suppressClick = false;
+        let pullAnimationTimeout;
+
+        function getNextTheme() {
+            return document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        }
+
+        function setPullDistance(distance) {
+            themeToggle.style.setProperty("--pull-distance", distance + "px");
+        }
+
+        function animatePull() {
+            setPullDistance(24);
+            setTheme(getNextTheme());
+
+            window.clearTimeout(pullAnimationTimeout);
+            pullAnimationTimeout = window.setTimeout(function () {
+                setPullDistance(0);
+            }, 180);
+        }
+
         setTheme(initialTheme);
 
-        themeToggle.addEventListener("click", function () {
-            const nextTheme =
-                document.documentElement.dataset.theme === "light" ? "dark" : "light";
-            setTheme(nextTheme);
+        themeToggle.addEventListener("pointerdown", function (event) {
+            if (event.button !== 0) return;
+
+            window.clearTimeout(pullAnimationTimeout);
+            activePointerId = event.pointerId;
+            pointerStartY = event.clientY;
+            pointerDragged = false;
+            suppressClick = false;
+            setPullDistance(0);
+            themeToggle.classList.add("is-dragging");
+            themeToggle.setPointerCapture(event.pointerId);
+        });
+
+        themeToggle.addEventListener("pointermove", function (event) {
+            if (event.pointerId !== activePointerId) return;
+
+            const distance = Math.max(0, Math.min(event.clientY - pointerStartY, 36));
+            setPullDistance(distance);
+            if (distance >= 18) pointerDragged = true;
+        });
+
+        function finishPull(event) {
+            if (event.pointerId !== activePointerId) return;
+
+            const shouldToggle = pointerDragged;
+            activePointerId = null;
+            pointerDragged = false;
+            themeToggle.classList.remove("is-dragging");
+            setPullDistance(0);
+
+            if (shouldToggle) {
+                setTheme(getNextTheme());
+                suppressClick = true;
+                event.preventDefault();
+            }
+        }
+
+        themeToggle.addEventListener("pointerup", finishPull);
+        themeToggle.addEventListener("pointercancel", function (event) {
+            if (event.pointerId !== activePointerId) return;
+
+            activePointerId = null;
+            pointerDragged = false;
+            themeToggle.classList.remove("is-dragging");
+            setPullDistance(0);
+        });
+
+        themeToggle.addEventListener("click", function (event) {
+            if (suppressClick && event.detail !== 0) {
+                event.preventDefault();
+                suppressClick = false;
+                return;
+            }
+
+            suppressClick = false;
+            animatePull();
         });
     }
 
