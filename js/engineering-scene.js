@@ -13,10 +13,25 @@ import * as THREE from
 ========================================= */
 
 const container = document.getElementById("engineeringCanvas");
+const explodedToggle = document.getElementById("explodedToggle");
+const resetMotorView = document.getElementById("resetMotorView");
 
 if (!container) {
     throw new Error("Engineering canvas container not found.");
 }
+
+if (!explodedToggle || !resetMotorView) {
+    throw new Error("Engineering Lab view controls not found.");
+}
+
+const explodedToggleLabel = explodedToggle.querySelector(
+    ".exploded-toggle-label"
+);
+
+if (!explodedToggleLabel) {
+    throw new Error("Exploded-view button label not found.");
+}
+
 
 const scene = new THREE.Scene();
 
@@ -195,6 +210,10 @@ motor.add(rearCover);
    6. MOTOR COOLING FINS
 ========================================= */
 
+const coolingFins = new THREE.Group();
+
+motor.add(coolingFins);
+
 for (let i = 0; i < 11; i++) {
 
     const finGeometry = new THREE.TorusGeometry(
@@ -213,7 +232,7 @@ for (let i = 0; i < 11; i++) {
 
     fin.position.x = -0.95 + i * 0.19;
 
-    motor.add(fin);
+    coolingFins.add(fin);
 
 }
 
@@ -289,6 +308,48 @@ for (let i = 0; i < 3; i++) {
     energyRings.add(ring);
 
 }
+
+const motorComponents = [
+    {
+        object: motorBody,
+        offset: new THREE.Vector3(0, 0, 0),
+        anchor: new THREE.Vector3(0, 0.98, 0),
+        label: "Motor housing"
+    },
+    {
+        object: frontCover,
+        offset: new THREE.Vector3(0.72, 0, 0),
+        anchor: new THREE.Vector3(0, 1.02, 0),
+        label: "Front cover"
+    },
+    {
+        object: rearCover,
+        offset: new THREE.Vector3(-0.72, 0, 0),
+        anchor: new THREE.Vector3(0, 1.02, 0),
+        label: "Rear cover"
+    },
+    {
+        object: coolingFins,
+        offset: new THREE.Vector3(0, 0.58, 0),
+        anchor: new THREE.Vector3(0, 1.02, 0),
+        label: "Cooling fins"
+    },
+    {
+        object: shaftGroup,
+        offset: new THREE.Vector3(0.72, 0, 0),
+        anchor: new THREE.Vector3(1.45, 0.24, 0),
+        label: "Shaft assembly"
+    }
+].map(function (component) {
+    component.originalPosition = component.object.position.clone();
+    component.worldAnchor = new THREE.Vector3();
+    component.labelElement = document.createElement("span");
+    component.labelElement.className = "component-label";
+    component.labelElement.textContent = component.label;
+    component.labelElement.setAttribute("aria-hidden", "true");
+    container.appendChild(component.labelElement);
+    return component;
+});
 
 
 
@@ -489,6 +550,36 @@ container.addEventListener("pointerleave", function () {
 
 });
 
+let isExploded = false;
+let explosionProgress = 0;
+
+function setExplodedView(open) {
+    isExploded = open;
+    explodedToggle.setAttribute("aria-pressed", String(open));
+    explodedToggle.setAttribute(
+        "aria-label",
+        open ? "Close exploded view" : "Explore motor components"
+    );
+    explodedToggleLabel.textContent = open
+        ? "Close Exploded View"
+        : "Explore Motor Components";
+    resetMotorView.hidden = !open;
+
+    motorComponents.forEach(function (component) {
+        component.labelElement.classList.toggle("is-visible", open);
+    });
+}
+
+explodedToggle.addEventListener("click", function () {
+    setExplodedView(!isExploded);
+});
+
+resetMotorView.addEventListener("click", function () {
+    targetRotationX = 0.25;
+    targetRotationY = -0.35;
+    setExplodedView(false);
+});
+
 
 /* =========================================
    11. RESPONSIVE RESIZE
@@ -521,7 +612,50 @@ function animate() {
 
     requestAnimationFrame(animate);
 
-    const elapsed = clock.getElapsedTime();
+    const delta = Math.min(clock.getDelta(), 0.05);
+    const elapsed = clock.elapsedTime;
+
+    explosionProgress = THREE.MathUtils.damp(
+        explosionProgress,
+        isExploded ? 1 : 0,
+        5,
+        delta
+    );
+
+    const explosionScale = Math.min(1, container.clientWidth / 500);
+
+    motorComponents.forEach(function (component) {
+        component.object.position.copy(component.originalPosition)
+            .addScaledVector(
+                component.offset,
+                explosionProgress * explosionScale
+            );
+    });
+
+    motor.updateMatrixWorld(true);
+
+    motorComponents.forEach(function (component) {
+        if (!isExploded) return;
+
+        const labelPosition = component.object.localToWorld(
+            component.worldAnchor.copy(component.anchor)
+        );
+        labelPosition.project(camera);
+
+        const isOnScreen =
+            labelPosition.z > -1 &&
+            labelPosition.z < 1 &&
+            Math.abs(labelPosition.x) < 0.98 &&
+            Math.abs(labelPosition.y) < 0.98;
+
+        component.labelElement.style.display = isOnScreen ? "" : "none";
+        component.labelElement.style.transform =
+            "translate(-50%, -50%) translate(" +
+            ((labelPosition.x * 0.5 + 0.5) * container.clientWidth) +
+            "px, " +
+            ((-labelPosition.y * 0.5 + 0.5) * container.clientHeight) +
+            "px)";
+    });
 
 
     // FLOATING PARTICLE ANIMATION

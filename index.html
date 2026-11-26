@@ -240,10 +240,17 @@
 
                     <div id="engineeringCanvas"></div>
 
-                    <button class="exploded-toggle" id="explodedToggle">
-                        <span class="button-icon">✦</span>
-                        Explore Motor Components
-                    </button>
+                    <div class="stage-controls">
+                        <button class="exploded-toggle" id="explodedToggle"
+                            type="button" aria-pressed="false">
+                            <span class="button-icon" aria-hidden="true">✦</span>
+                            <span class="exploded-toggle-label">Explore Motor Components</span>
+                        </button>
+                        <button class="reset-view" id="resetMotorView"
+                            type="button" hidden>
+                            Reset View
+                        </button>
+                    </div>
 
 
                     <div class="stage-label stage-label-top">
