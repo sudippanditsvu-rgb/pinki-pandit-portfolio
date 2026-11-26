@@ -1,112 +1,82 @@
-# Engineering Lab: Exploded View
+# Engineering Lab Architecture
 
-This guide explains the interactive motor assembly in
-[`js/engineering-scene.js`](../../js/engineering-scene.js). The scene reuses
-the meshes already created for the motor; it does not create another scene or
-duplicate the motor for the exploded view.
+The Engineering Lab keeps one Three.js scene and divides its interactions
+among small ES modules. The scene entry point still owns scene construction,
+lighting, geometry, resizing, and the single animation loop.
 
-## 6. Exploded-View Animation
+## Module Responsibilities
 
-### What it means
+| Module | Responsibility |
+|---|---|
+| [`engineering-scene.js`](../../js/engineering-scene.js) | Builds the existing scene and motor, owns pointer rotation and resizing, and calls the modules from the existing animation loop. |
+| [`motor-explorer.js`](../../js/engineering/motor-explorer.js) | Captures original component positions and updates the existing parts for exploded, closed, and reset states. |
+| [`component-info.js`](../../js/engineering/component-info.js) | Defines model-only component information, creates projected labels, and selects existing meshes with a raycaster. |
+| [`engineering-ui.js`](../../js/engineering/engineering-ui.js) | Connects the existing Explore/Reset buttons and shows or closes the component information panel. |
 
-An exploded view moves parts of an assembly away from their normal positions
-so their relationship is easier to inspect. In this project the parts are
-existing Three.js objects, not separate copies.
+The files in `js/engineering/` are imported by `engineering-scene.js`. They
+do not create a second renderer, scene, motor, or animation loop.
 
-### Why we use it
+## How the Modules Communicate
 
-The motor is made from multiple shapes. Temporarily separating the covers,
-cooling fins, and shaft assembly helps visitors identify those parts while
-keeping the normal assembled view available.
-
-### How this project uses it
-
-Each component records its initial position and a local offset. The button
-changes the open/closed state; the animation loop eases `explosionProgress`
-toward that state using frame delta. The component position is recalculated
-from its original position every frame, so the offset does not accumulate.
-
-The offset is scaled down for a narrow canvas. When the view is open, labels
-are positioned by transforming each component's local anchor into world
-space and then projecting it through the camera. Labels outside the view are
-hidden.
-
-### Project code
+The scene creates the component references from its existing meshes and
+passes them to the explorer. The UI calls the explorer when a button is
+pressed. Component selection returns descriptive data to the UI, which fills
+the HTML panel using `textContent`.
 
 ```js
-{
-    object: frontCover,
-    offset: new THREE.Vector3(0.72, 0, 0),
-    anchor: new THREE.Vector3(0, 1.02, 0),
-    label: "Front cover"
-}
-```
-
-```js
-explosionProgress = THREE.MathUtils.damp(
-    explosionProgress,
-    isExploded ? 1 : 0,
-    5,
-    delta
+const motorExplorer = createMotorExplorer(
+    motorComponents,
+    function () {
+        targetRotationX = 0.25;
+        targetRotationY = -0.35;
+    }
 );
 
-component.object.position.copy(component.originalPosition)
-    .addScaledVector(
-        component.offset,
-        explosionProgress * explosionScale
-    );
+motorExplorer.update(delta, container.clientWidth);
 ```
 
-### Common mistakes
+The existing `animate()` function is still the only render loop. It passes
+frame delta and container width to `motorExplorer`, then updates labels and
+continues the existing shaft, energy-ring, particle, lighting, and motor
+animations.
 
-- Adding the offset to the current position every frame. That makes the part
-  drift farther away instead of moving between two stable positions.
-- Capturing the “original” position after animation has already moved a part.
-- Treating a child's local offset as a world-space direction after its parent
-  has been rotated.
-- Creating replacement meshes for the exploded view, which can duplicate
-  visible parts and use extra GPU resources.
+## Exploded View and Reset
 
-### What I learned
+`motor-explorer.js` stores each object's initial local position once. Its
+`update()` method eases a progress value and calculates positions from that
+baseline plus each component's configured offset. Repeated frames therefore
+do not accumulate movement.
 
-I learned to store a stable starting position and animate a progress value
-between the assembled and separated states. This makes opening and closing
-smooth and reversible.
+Reset closes the exploded view and invokes a callback to restore the motor's
+pointer-rotation targets. It does not reset or recreate the camera or scene.
 
-## Controls and Labels
+## Component Information and Selection
 
-The Explore button toggles the exploded state and updates its accessible
-pressed state and label. Reset View closes the assembly and returns the
-pointer-rotation targets to their default values. It does not create a new
-camera or scene.
+`component-info.js` contains descriptions of the parts represented in the
+current model. A raycaster maps a click on an existing mesh (including a
+child mesh inside a group) back to its component record. The selected
+description appears in the panel in `index.html`.
 
-Component labels are ordinary `span` elements attached to the existing canvas
-container. They are created once, then repositioned during rendering while
-the exploded view is open.
+The information is limited to the visual model and its Three.js geometry.
+It does not claim electrical ratings, manufacturer details, or other
+real-world motor specifications.
 
-### Project code
+Labels are created once and projected from their component anchors through
+the existing camera while the exploded view is open. The information panel
+is HTML, layered over the stage, and becomes a bottom panel on narrow screens.
 
-```js
-explodedToggle.addEventListener("click", function () {
-    setExplodedView(!isExploded);
-});
+## Common Architecture Mistakes
 
-resetMotorView.addEventListener("click", function () {
-    targetRotationX = 0.25;
-    targetRotationY = -0.35;
-    setExplodedView(false);
-});
-```
+- Creating another scene or `requestAnimationFrame` loop for a feature that
+  can use the existing scene and loop.
+- Registering both the old and new button handlers after moving behavior into
+  a module.
+- Letting the UI module mutate Three.js mesh positions directly instead of
+  calling the explorer API.
+- Treating model geometry descriptions as real motor specifications.
 
-### Common mistakes
+## What I Learned
 
-- Forgetting to keep the button's visible text and `aria-pressed` state in
-  sync with the actual view.
-- Updating labels in screen coordinates without projecting their 3D anchor
-  through the active camera.
-- Showing labels for parts that are outside the visible camera bounds.
-
-### What I learned
-
-I learned that a useful 3D control includes both the visual animation and
-clear interface feedback, including labels and accessible button state.
+I learned to pass existing scene objects into focused modules. This separates
+view logic, component information, and DOM controls while preserving one
+source of truth for the Three.js scene.

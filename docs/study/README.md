@@ -53,6 +53,8 @@ implementations.
   grouping, pointer input, and responsive rendering.
 - [Day 04 - Experience](day-04-experience.md): the About section's content
   structure and responsive layout.
+- [Day 05 - Engineering Lab Architecture](day-05.md): native ES modules,
+  component selection, and module responsibilities.
 - [Engineering Lab](engineering-lab.md): the motor assembly and exploded-view
   interaction.
 - [Troubleshooting](troubleshooting.md): checks for common issues in the

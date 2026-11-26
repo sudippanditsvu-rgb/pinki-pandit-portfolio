@@ -2328,6 +2328,74 @@ body {
     opacity: 1;
 }
 
+.component-info-panel {
+    position: absolute;
+    z-index: 8;
+    top: 64px;
+    right: 24px;
+    width: min(320px, calc(100% - 32px));
+    padding: 22px;
+    border: 1px solid rgba(174, 130, 255, 0.4);
+    border-radius: 16px;
+    background: rgba(20, 15, 42, 0.94);
+    color: #e8ddff;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(14px);
+}
+
+.component-info-panel[hidden] {
+    display: none;
+}
+
+.component-info-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(174, 130, 255, 0.3);
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.component-info-eyebrow {
+    display: block;
+    margin: 0 36px 10px 0;
+    color: #b99aff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.component-info-panel h3 {
+    margin: 0 36px 10px 0;
+    color: #ffffff;
+    font-size: 19px;
+}
+
+.component-info-panel p {
+    margin: 0 0 12px;
+    color: #d0c8e3;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.component-info-panel .component-info-technical {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 0;
+    color: #bcb3d3;
+}
+
+.component-info-technical strong {
+    color: #c9adff;
+    font-size: 11px;
+}
+
 @media (max-width: 480px) {
     .stage-controls {
         bottom: 20px;
@@ -2347,6 +2415,17 @@ body {
     .component-label {
         padding: 5px 7px;
         font-size: 9px;
+    }
+
+    .component-info-panel {
+        top: auto;
+        right: 12px;
+        bottom: 78px;
+        left: 12px;
+        width: auto;
+        max-height: 45%;
+        padding: 18px;
+        overflow-y: auto;
     }
 }
 

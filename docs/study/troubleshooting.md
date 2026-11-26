@@ -2,6 +2,7 @@
 
 These checks refer to the current implementation in
 [`js/engineering-scene.js`](../../js/engineering-scene.js),
+[`js/engineering/`](../../js/engineering/),
 [`index.html`](../../index.html), and
 [`css/style.css`](../../css/style.css). Start with the browser console and
 network panel when the scene does not load.
@@ -24,10 +25,17 @@ is present in the running script.
 
 ### Explore or Reset does not respond
 
-The module checks for `explodedToggle`, `resetMotorView`, and the
-`.exploded-toggle-label` element. Check these IDs and class in the stage
-markup. When expanded, the Explore button should have
-`aria-pressed="true"` and Reset View should be visible.
+`engineering-ui.js` checks for the `explodedToggle`, `resetMotorView`, and
+component information panel elements. Check these IDs and the
+`.exploded-toggle-label` class in the stage markup. When expanded, the Explore
+button should have `aria-pressed="true"` and Reset View should be visible.
+
+### Component clicks do not show information
+
+`component-info.js` raycasts against the component objects passed from the
+scene. Check that the selected object is in `motorComponents`, that its ID
+exists in `COMPONENT_INFO`, and that the click lands on the canvas. Grouped
+parts are resolved through their parent object.
 
 ### A component label is missing
 
