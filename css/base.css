@@ -1,0 +1,212 @@
+﻿
+/* =========================================
+   PINKI PANDIT - ENGINEERING PORTFOLIO
+   DAY 1: GLOBAL DESIGN FOUNDATION
+========================================= */
+
+
+/* GOOGLE FONTS */
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    min-width: 320px;
+    width: 100%;
+    overflow-x: clip;
+}
+
+img,
+svg,
+canvas,
+video {
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* DESIGN FOUNDATION */
+
+:root {
+    color-scheme: dark;
+
+    --background: #101321;
+    --surface: #191D30;
+    --surface-light: #222740;
+
+    --primary: #7655D9;
+    --secondary: #A78BFA;
+    --accent: #D6C8FF;
+
+    --text-primary: #F5F3FA;
+    --text-secondary: #A6A9BA;
+
+    --border: rgba(255, 255, 255, 0.10);
+
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --section-spacing: 110px;
+}
+
+
+/* TYPOGRAPHY */
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* SELECTION */
+
+::selection {
+    background: #7655D9;
+    color: #FFFFFF;
+}
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #101321;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #7655D9;
+    border-radius: 20px;
+}
+
+
+/* MAIN LAYOUT */
+
+main {
+    width: 100%;
+    position: relative;
+}
+
+section {
+    width: 100%;
+    padding: var(--section-spacing) 8%;
+}
+
+
+
+/* =========================================
+   DAY 1 - AMBIENT BACKGROUND
+========================================= */
+
+body {
+    position: relative;
+    min-height: 100vh;
+}
+
+.ambient-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--background);
+}
+
+/* VIOLET LIGHT EFFECT */
+
+.ambient-glow {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.16;
+    animation: ambientFloat 12s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    background: #7655D9;
+    top: -250px;
+    left: -150px;
+}
+
+.glow-two {
+    background: #4932A1;
+    right: -200px;
+    bottom: -250px;
+    animation-delay: 3s;
+}
+
+/* ENGINEERING GRID */
+
+.background-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 65px 65px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 90%
+    );
+}
+
+/* BACKGROUND ANIMATION */
+
+@keyframes ambientFloat {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(70px, 50px) scale(1.15);
+    }
+}
+
+
+/* =========================================

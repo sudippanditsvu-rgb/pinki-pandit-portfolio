@@ -1,0 +1,262 @@
+﻿   DAY 4 - ABOUT SECTION
+========================================= */
+
+.about-section {
+    position: relative;
+    padding: 120px 8% !important;
+    overflow: hidden;
+}
+
+.about-container {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+
+    align-items: center;
+    gap: 90px;
+}
+
+
+/* LEFT VISUAL */
+
+.about-visual {
+    position: relative;
+
+    min-height: 470px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-portrait {
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 50%;
+    background:
+        linear-gradient(145deg, rgba(167, 139, 250, 0.14), transparent 58%),
+        var(--surface);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.about-profile-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.about-portrait figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 4px;
+    padding: 36px 20px 28px;
+    background: linear-gradient(transparent, rgba(16, 19, 33, 0.92));
+    color: #F5F3FA;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+}
+
+.about-portrait.image-unavailable::after {
+    content: "Electrical Engineer";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #D6C8FF;
+    font: 600 22px/1.3 var(--font-heading);
+    text-align: center;
+    padding: 24px;
+}
+
+.about-portrait.image-unavailable img,
+.about-portrait.image-unavailable figcaption {
+    display: none;
+}
+
+
+/* ORBIT DECORATION */
+
+.about-orbit {
+    position: absolute;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 50%;
+    animation: aboutOrbit 12s linear infinite;
+}
+
+.orbit-one {
+    width: 420px;
+    height: 420px;
+}
+
+.orbit-two {
+    width: 480px;
+    height: 480px;
+    animation-direction: reverse;
+}
+
+@keyframes aboutOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* RIGHT CONTENT */
+
+.section-eyebrow {
+    color: #A78BFA;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.about-content h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(38px, 4.5vw, 58px);
+    line-height: 1.15;
+    color: #FFFFFF;
+    margin: 22px 0;
+}
+
+.about-content h2 span {
+    display: block;
+    color: #A78BFA;
+}
+
+.about-description {
+    color: #B9B9CC;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+
+/* HIGHLIGHTS */
+
+.about-highlights {
+    margin-top: 35px;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.highlight-number {
+    color: #A78BFA;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.highlight-item h4 {
+    color: #FFFFFF;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.highlight-item p {
+    color: #999BB1;
+    font-size: 12px;
+}
+
+
+/* BUTTON */
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+
+    margin-top: 30px;
+    padding: 14px 24px;
+
+    border: 1px solid #9572E8;
+    border-radius: 30px;
+
+    color: #FFFFFF;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.about-button:hover {
+    background: #7954CC;
+    box-shadow: 0 0 25px rgba(121, 84, 204, 0.3);
+}
+
+.about-button span {
+    color: #C7AEFF;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .about-visual {
+        min-height: 430px;
+    }
+
+    .about-content {
+        max-width: 650px;
+        margin: auto;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .about-section {
+        padding: 80px 6% !important;
+    }
+
+    .about-visual {
+        min-height: 360px;
+    }
+
+    .about-portrait {
+        width: min(100%, 320px);
+    }
+
+    .orbit-one {
+        width: 320px;
+        height: 320px;
+    }
+
+    .orbit-two {
+        width: 350px;
+        height: 350px;
+    }
+
+}
+
+
+
+
+
+
+/* ==================================================

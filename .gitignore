@@ -14,3 +14,24 @@ Thumbs.db
 
 # Temporary files
 *.log
+
+# Private and unpublished source folders
+assets/private/
+assets/private-images/
+assets/workplace/
+assets/awards-private/
+assets/personal/
+assets/uploads/
+assets/engineering/images/
+
+# Private and unpublished media documents
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.avif
+*.gif
+*.mp4
+*.mov
+*.pdf

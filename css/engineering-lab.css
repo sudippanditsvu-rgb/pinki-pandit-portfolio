@@ -1,0 +1,684 @@
+﻿   DAY 3 - ENGINEERING LAB
+========================================= */
+
+.engineering-lab {
+    position: relative;
+    min-height: 850px;
+    padding: 110px 8% !important;
+    overflow: hidden;
+}
+
+.lab-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.lab-heading {
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.lab-eyebrow {
+    display: inline-block;
+    color: #A78BFA;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.lab-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.1;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.lab-heading h2 span {
+    display: block;
+    color: #A78BFA;
+}
+
+.lab-heading p {
+    max-width: 550px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* 3D STAGE */
+
+.engineering-stage {
+    position: relative;
+    width: 100%;
+    height: 570px;
+    overflow: hidden;
+
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 28px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(84, 57, 151, 0.22),
+            transparent 65%
+        ),
+        #14182A;
+}
+
+#engineeringCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+#engineeringCanvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* STAGE LIGHT */
+
+.stage-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+    background: #7655D9;
+    filter: blur(140px);
+    opacity: 0.17;
+}
+
+
+/* STAGE LABELS */
+
+.stage-label {
+    position: absolute;
+    z-index: 4;
+
+    color: #C5B5FF;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.stage-label-top {
+    top: 28px;
+    left: 30px;
+}
+
+.stage-label-bottom {
+    bottom: 28px;
+    right: 30px;
+}
+
+.stage-indicator {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+
+    margin-right: 8px;
+
+    border-radius: 50%;
+    background: #A78BFA;
+    box-shadow: 0 0 12px #A78BFA;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+
+    .engineering-lab {
+        padding: 75px 6% !important;
+        min-height: auto;
+    }
+
+    .engineering-stage {
+        height: 400px;
+        border-radius: 20px;
+    }
+
+    .stage-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .stage-label-top {
+        left: 15px;
+        top: 18px;
+    }
+
+    .stage-label-bottom {
+        right: 15px;
+        bottom: 18px;
+    }
+
+}
+
+
+
+/* =========================================
+   DAY 3 - HOLOGRAPHIC BACKGROUND
+========================================= */
+
+.engineering-stage::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(167, 139, 250, 0.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(167, 139, 250, 0.045) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 20%,
+        black 80%,
+        transparent
+    );
+}
+
+
+/* HOLOGRAPHIC AMBIENT GLOW */
+
+.engineering-stage::after {
+    content: "";
+
+    position: absolute;
+    width: 350px;
+    height: 350px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid rgba(167, 139, 250, 0.12);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 70px rgba(118, 85, 217, 0.12),
+        inset 0 0 70px rgba(118, 85, 217, 0.08);
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+
+/* EXPLODED VIEW CONTROL */
+
+.stage-controls {
+    position: absolute;
+    z-index: 10;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: calc(100% - 24px);
+}
+
+.exploded-toggle {
+    padding: 13px 24px;
+    border: 1px solid rgba(174, 130, 255, 0.5);
+    border-radius: 30px;
+    background: rgba(20, 15, 42, 0.85);
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.reset-view {
+    padding: 13px 18px;
+    border: 1px solid rgba(174, 130, 255, 0.35);
+    border-radius: 30px;
+    background: rgba(20, 15, 42, 0.85);
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.exploded-toggle:hover,
+.reset-view:hover {
+    background: rgba(126, 76, 220, 0.9);
+    box-shadow: 0 0 25px rgba(153, 103, 255, 0.35);
+    transform: translateY(-3px);
+}
+
+.button-icon {
+    margin-right: 8px;
+    color: #c7a5ff;
+}
+
+.component-label {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    padding: 6px 9px;
+    border: 1px solid rgba(174, 130, 255, 0.45);
+    border-radius: 6px;
+    background: rgba(20, 15, 42, 0.88);
+    color: #e8ddff;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.component-label.is-visible {
+    opacity: 1;
+}
+
+.component-info-panel {
+    position: absolute;
+    z-index: 8;
+    top: 64px;
+    right: 24px;
+    width: min(320px, calc(100% - 32px));
+    padding: 22px;
+    border: 1px solid rgba(174, 130, 255, 0.4);
+    border-radius: 16px;
+    background: rgba(20, 15, 42, 0.94);
+    color: #e8ddff;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(14px);
+}
+
+.component-info-panel[hidden] {
+    display: none;
+}
+
+.component-info-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(174, 130, 255, 0.3);
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.component-info-eyebrow {
+    display: block;
+    margin: 0 36px 10px 0;
+    color: #b99aff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.component-info-panel h3 {
+    margin: 0 36px 10px 0;
+    color: #ffffff;
+    font-size: 19px;
+}
+
+.component-info-panel p {
+    margin: 0 0 12px;
+    color: #d0c8e3;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.component-info-panel .component-info-technical {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 0;
+    color: #bcb3d3;
+}
+
+.component-info-technical strong {
+    color: #c9adff;
+    font-size: 11px;
+}
+
+@media (max-width: 480px) {
+    .stage-controls {
+        bottom: 20px;
+        gap: 7px;
+    }
+
+    .exploded-toggle {
+        padding: 11px 14px;
+        font-size: 11px;
+    }
+
+    .reset-view {
+        padding: 11px 12px;
+        font-size: 11px;
+    }
+
+    .component-label {
+        padding: 5px 7px;
+        font-size: 9px;
+    }
+
+    .component-info-panel {
+        top: auto;
+        right: 12px;
+        bottom: 78px;
+        left: 12px;
+        width: auto;
+        max-height: 45%;
+        padding: 18px;
+        overflow-y: auto;
+    }
+}
+
+
+
+/* =========================================
+   DAY 5 - INTERACTIVE MOTOR EXPLORER
+================================================== */
+
+/* MAIN BUTTON */
+
+.exploded-toggle {
+    position: absolute;
+
+    z-index: 10;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 48px;
+
+    padding: 0 24px;
+
+    border: 1px solid rgba(174, 130, 255, 0.6);
+    border-radius: 40px;
+
+    background: rgba(25, 18, 49, 0.94);
+
+    color: #FFFFFF;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 0 24px rgba(118, 85, 217, 0.2);
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.exploded-toggle:hover {
+    background: #7655D9;
+
+    border-color: #C7AEFF;
+
+    box-shadow: 0 0 30px rgba(153, 103, 255, 0.45);
+}
+
+.exploded-toggle:focus-visible {
+    outline: 2px solid #D6C8FF;
+    outline-offset: 4px;
+}
+
+.exploded-toggle .button-icon {
+    font-size: 18px;
+    color: #C6A9FF;
+}
+
+.exploded-toggle:hover .button-icon {
+    color: #FFFFFF;
+}
+
+.stage-controls .exploded-toggle {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    transform: none;
+}
+
+
+/* COMPONENT PANEL */
+
+.component-panel {
+    position: absolute;
+
+    z-index: 8;
+
+    top: 65px;
+    right: 24px;
+
+    width: 275px;
+
+    padding: 22px;
+
+    background: rgba(18, 20, 39, 0.94);
+
+    border: 1px solid rgba(167, 139, 250, 0.3);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+
+    color: #FFFFFF;
+
+    animation: componentPanelEnter 0.35s ease both;
+}
+
+.component-panel[hidden] {
+    display: none !important;
+}
+
+@keyframes componentPanelEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* PANEL HEADER */
+
+.component-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #B99AFF;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.component-live-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #A78BFA;
+
+    box-shadow: 0 0 12px #A78BFA;
+}
+
+.component-panel h3 {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 23px;
+
+    margin-bottom: 9px;
+}
+
+.component-panel > p {
+    color: #AEB0C5;
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+
+/* COMPONENT LIST */
+
+.component-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.component-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px;
+
+    color: #E5E1F2;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 9px;
+
+    font-size: 11px;
+}
+
+.component-row span {
+    color: #A78BFA;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.component-panel .component-disclaimer {
+    margin: 17px 0 0;
+
+    font-size: 9px;
+    color: #888AA1;
+}
+
+
+/* EXPLODED VIEW STATE */
+
+.engineering-stage.is-exploded .stage-glow {
+    opacity: 0.32;
+    transition: opacity 0.4s ease;
+}
+
+
+/* WEBGL FALLBACK */
+
+.webgl-fallback {
+    padding: 30px;
+
+    color: #E0D5FF;
+    text-align: center;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+
+    .exploded-toggle {
+        bottom: 17px;
+
+        min-height: 43px;
+
+        width: calc(100% - 40px);
+
+        padding: 0 12px;
+
+        font-size: 11px;
+    }
+
+    .component-panel {
+        top: 60px;
+        right: 12px;
+
+        width: min(250px, calc(100% - 24px));
+
+        padding: 15px;
+    }
+
+    .component-panel h3 {
+        font-size: 19px;
+    }
+
+    .component-row {
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .stage-label-bottom {
+        right: auto;
+        left: 15px;
+        bottom: 75px;
+    }
+
+}

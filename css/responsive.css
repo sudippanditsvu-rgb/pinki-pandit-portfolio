@@ -1,0 +1,197 @@
+@media (max-width: 1100px) {
+    section {
+        padding-inline: 6%;
+    }
+
+    .experience-container {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .header {
+        padding-inline: 5%;
+        z-index: 1000;
+    }
+
+    .menu-toggle {
+        display: block;
+        z-index: 1002;
+    }
+
+    .nav-contact {
+        display: none;
+    }
+
+    .nav-links {
+        z-index: 1001;
+        position: absolute;
+        top: 72px;
+        left: 5%;
+        width: 90%;
+        max-height: calc(100vh - 88px);
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 12px 20px;
+        background: rgba(25, 29, 48, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-link {
+        display: block;
+        width: 100%;
+        padding: 12px 0;
+        font-size: 14px;
+    }
+
+    .theme-toggle {
+        margin-left: auto;
+        margin-right: 12px;
+    }
+
+    .navbar {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    section {
+        padding: 72px 5%;
+    }
+
+    .responsibility-grid,
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .career-timeline::before {
+        left: 10px;
+    }
+
+    .timeline-item {
+        margin-left: 32px;
+        padding: 20px;
+    }
+
+    .timeline-item::before {
+        left: -29px;
+        width: 10px;
+        height: 10px;
+    }
+
+    .stage-controls {
+        flex-wrap: wrap;
+    }
+
+    .about-section {
+        padding: 72px 5% !important;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .about-visual {
+        min-height: 330px;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .about-card {
+        width: min(330px, calc(100vw - 48px));
+        min-height: 300px;
+    }
+
+    .orbit-one {
+        width: min(360px, calc(100vw - 56px));
+        height: min(360px, calc(100vw - 56px));
+    }
+
+    .orbit-two {
+        width: min(410px, calc(100vw - 32px));
+        height: min(410px, calc(100vw - 32px));
+    }
+
+    .hero-stats {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-item:nth-child(2)::after {
+        display: none;
+    }
+
+    .stat-item:nth-child(-n + 2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .engineering-stage {
+        height: clamp(360px, 70vw, 470px);
+    }
+
+    .orbit-track .floating-label {
+        max-width: 118px;
+    }
+
+    .orbit-experience .floating-label {
+        transform: translate(-50%, -50%) translate(-105px, 0);
+    }
+
+    .orbit-production .floating-label {
+        transform: translate(-50%, -50%) translate(0, 100px);
+    }
+
+    .portrait-glow,
+    .stage-glow {
+        max-width: calc(100vw - 32px);
+        max-height: calc(100vw - 32px);
+    }
+}
+
+@media (max-width: 380px) {
+    section {
+        padding-inline: 16px;
+    }
+
+    .orbit-experience .floating-label {
+        transform: translate(-50%, -50%) translate(-105px, 0);
+    }
+
+    .orbit-production .floating-label {
+        transform: translate(-50%, -50%) translate(0, 85px);
+    }
+
+    .timeline-item {
+        margin-left: 24px;
+    }
+
+    .career-timeline::before {
+        left: 6px;
+    }
+
+    .timeline-item::before {
+        left: -25px;
+    }
+}

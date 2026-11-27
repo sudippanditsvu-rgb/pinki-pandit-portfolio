@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         window.addEventListener("resize", function () {
-            if (window.innerWidth > 760) closeMenu();
+            if (window.innerWidth > 1000) closeMenu();
         });
     }
 
@@ -272,7 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =====================================
 
     const revealElements = document.querySelectorAll(
-        ".about, .experience, .expertise, .achievements, .education, .contact"
+        "main section.reveal"
     );
 
     if ("IntersectionObserver" in window) {
@@ -306,6 +306,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+    } else {
+
+        revealElements.forEach(function (section) {
+
+            section.classList.add("visible");
+
+        });
+
     }
+
+    document.querySelectorAll(".profile-image, .about-profile-image")
+        .forEach(function (image) {
+            function showImageFallback() {
+                image.hidden = true;
+
+                const imageFrame = image.closest(
+                    ".portrait-card, .about-portrait"
+                );
+
+                if (imageFrame) {
+                    imageFrame.classList.add("image-unavailable");
+                }
+            }
+
+            image.addEventListener("error", showImageFallback);
+
+            if (image.complete && image.naturalWidth === 0) {
+                showImageFallback();
+            }
+        });
 
 });

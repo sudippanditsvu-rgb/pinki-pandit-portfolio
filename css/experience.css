@@ -1,0 +1,126 @@
+.experience-section {
+    background: linear-gradient(180deg, rgba(34, 39, 64, 0.38), transparent);
+}
+
+.experience-container {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+}
+
+.experience-heading,
+.achievements-heading,
+.expertise-heading,
+.education-heading,
+.contact-heading {
+    max-width: 620px;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #A78BFA;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.experience-heading h2,
+.achievements-heading h2,
+.expertise-heading h2,
+.education-heading h2,
+.contact-heading h2 {
+    margin: 0 0 18px;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.08;
+}
+
+.career-timeline {
+    position: relative;
+    display: grid;
+    gap: 24px;
+}
+
+.career-timeline::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    bottom: 28px;
+    left: 18px;
+    width: 1px;
+    background: linear-gradient(#A78BFA, rgba(167, 139, 250, 0.08));
+}
+
+.timeline-item {
+    position: relative;
+    min-width: 0;
+    margin-left: 48px;
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    border-radius: 20px;
+    background: rgba(25, 29, 48, 0.82);
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    left: -38px;
+    width: 12px;
+    height: 12px;
+    border: 3px solid #101321;
+    border-radius: 50%;
+    background: #A78BFA;
+    box-shadow: 0 0 18px rgba(167, 139, 250, 0.58);
+}
+
+.timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 10px;
+    color: #CDBEFF;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.timeline-item h3 {
+    margin: 0 0 4px;
+    font-size: clamp(21px, 2vw, 28px);
+}
+
+.timeline-employer {
+    color: #A6A9BA;
+}
+
+.responsibility-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 12px;
+    margin: 22px 0;
+}
+
+.responsibility-grid li {
+    min-width: 0;
+    list-style: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #C9CBD7;
+    font-size: 13px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tags span {
+    padding: 7px 10px;
+    border: 1px solid rgba(167, 139, 250, 0.24);
+    border-radius: 999px;
+    color: #D6C8FF;
+    font-size: 11px;
+}

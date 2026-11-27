@@ -1,0 +1,353 @@
+﻿   DAY 1 - PREMIUM NAVIGATION
+========================================= */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    padding: 22px 8%;
+
+    background: rgba(16, 19, 33, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.header.scrolled {
+    background: rgba(16, 19, 33, 0.92);
+    border-bottom-color: rgba(167, 139, 250, 0.18);
+}
+
+.navbar {
+    max-width: 1500px;
+    margin: auto;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    perspective: 500px;
+}
+
+.logo img {
+    display: block;
+    width: 112px;
+    height: 42px;
+    transform-style: preserve-3d;
+    animation: logoFloat 4s ease-in-out infinite,
+        logoShimmer 5s ease-in-out infinite;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.logo:hover img {
+    transform: translateY(-2px) rotateX(8deg) rotateY(-10deg) scale(1.06);
+    filter: drop-shadow(8px 10px 8px rgba(8, 7, 18, 0.55))
+        drop-shadow(0 8px 16px rgba(167, 139, 250, 0.38));
+    animation-play-state: paused;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0) rotateX(0deg) rotateY(-3deg);
+    }
+    50% {
+        transform: translateY(-4px) rotateX(5deg) rotateY(5deg);
+    }
+}
+
+@keyframes logoShimmer {
+    0%, 100% {
+        filter: drop-shadow(0 4px 7px rgba(8, 7, 18, 0.38));
+    }
+    50% {
+        filter: drop-shadow(0 8px 14px rgba(167, 139, 250, 0.42));
+    }
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-link {
+    position: relative;
+
+    font-size: 13px;
+    font-weight: 500;
+    color: #A6A9BA;
+
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #FFFFFF;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: #A78BFA;
+
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* CONTACT BUTTON */
+
+.nav-contact {
+    padding: 12px 20px;
+
+    border: 1px solid rgba(167, 139, 250, 0.5);
+    border-radius: 30px;
+
+    color: #FFFFFF;
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+}
+
+.nav-contact span {
+    color: #B9A5F5;
+    margin-left: 5px;
+}
+
+.nav-contact:hover {
+    background: #7655D9;
+    border-color: #7655D9;
+    transform: translateY(-2px);
+}
+
+/* THEME PULL CORD */
+
+.theme-toggle {
+    position: relative;
+    align-self: flex-start;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 58px;
+    margin: -22px 8px 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.theme-toggle-cord {
+    position: absolute;
+    top: 0;
+    left: 16px;
+    width: 2px;
+    height: calc(45px + var(--pull-distance, 0px));
+    border-radius: 2px;
+    background: linear-gradient(rgba(167, 139, 250, 0.25), #A78BFA);
+    transition: height 0.16s ease;
+}
+
+.theme-toggle-knob {
+    position: absolute;
+    left: 10px;
+    bottom: 4px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #D9CDFF;
+    border-radius: 50%;
+    background: #7655D9;
+    box-shadow: 0 0 14px rgba(167, 139, 250, 0.7);
+    transform: translateY(var(--pull-distance, 0px));
+    transition: transform 0.16s ease, background-color 0.25s ease;
+}
+
+.theme-toggle:hover .theme-toggle-cord,
+.theme-toggle:focus-visible .theme-toggle-cord {
+    filter: brightness(1.2);
+}
+
+.theme-toggle:hover .theme-toggle-knob,
+.theme-toggle:focus-visible .theme-toggle-knob {
+    filter: brightness(1.2);
+}
+
+.theme-toggle.is-dragging {
+    cursor: grabbing;
+}
+
+.theme-toggle.is-dragging .theme-toggle-cord,
+.theme-toggle.is-dragging .theme-toggle-knob {
+    transition: none;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #A78BFA;
+    outline-offset: 3px;
+    border-radius: 12px;
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    padding: 5px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+
+    margin: 6px 0;
+
+    background: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+
+/* =========================================
+   RESPONSIVE NAVIGATION
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .header {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .nav-contact {
+        padding: 10px 14px;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .menu-toggle {
+        display: block;
+        z-index: 1002;
+    }
+
+    .nav-contact {
+        display: none;
+    }
+
+    .nav-links {
+        position: absolute;
+
+        top: 75px;
+        left: 5%;
+        width: 90%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 0;
+
+        padding: 15px 25px;
+
+        background: rgba(25, 29, 48, 0.97);
+        backdrop-filter: blur(20px);
+
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+
+        transition: all 0.3s ease;
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 14px 0;
+        font-size: 14px;
+    }
+
+    .nav-link::after {
+        bottom: 7px;
+    }
+
+    /* HAMBURGER ANIMATION */
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ambient-glow,
+    .logo img {
+        animation: none;
+    }
+
+    * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+
+
+/* =========================================

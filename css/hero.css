@@ -1,0 +1,1291 @@
+﻿   DAY 2 - HERO SECTION
+   STEP A: MAIN LAYOUT
+========================================= */
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 8% 45px !important;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+
+    align-items: center;
+    gap: 50px;
+}
+
+/* LEFT CONTENT */
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 650px;
+}
+
+/* RIGHT VISUAL */
+
+.hero-visual {
+    position: relative;
+
+    width: 100%;
+    max-width: 550px;
+    height: 570px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+/* =========================================
+   STEP B: HERO TYPOGRAPHY
+========================================= */
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    color: #C5B5FF;
+
+    margin-bottom: 28px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #A78BFA;
+    box-shadow: 0 0 15px #A78BFA;
+
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    50% {
+        opacity: 0.4;
+        box-shadow: 0 0 5px #A78BFA;
+    }
+}
+
+
+/* MAIN NAME */
+
+.hero-title {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: clamp(65px, 8vw, 112px);
+    font-weight: 800;
+
+    line-height: 0.92;
+    letter-spacing: -5px;
+
+    color: #F5F3FA;
+
+    margin-bottom: 24px;
+}
+
+.hero-title span {
+    display: block;
+
+    background: linear-gradient(
+        110deg,
+        #A78BFA,
+        #7655D9,
+        #E0D5FF
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* PROFESSIONAL TITLE */
+
+.hero-role {
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 600;
+
+    color: #FFFFFF;
+
+    margin-bottom: 8px;
+}
+
+.hero-specialization {
+    font-size: 16px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: #A78BFA;
+
+    margin-bottom: 25px;
+}
+
+
+/* DESCRIPTION */
+
+.hero-description {
+    max-width: 520px;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    color: #B4B6C7;
+
+    margin-bottom: 32px;
+}
+
+
+
+
+/* =========================================
+   STEP C: HERO BUTTONS
+========================================= */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.btn-primary,
+.btn-secondary {
+    min-height: 52px;
+    padding: 0 25px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: all 0.35s ease;
+}
+
+.btn-primary {
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        110deg,
+        #7655D9,
+        #9A76F5
+    );
+
+    border: 1px solid #A78BFA;
+
+    box-shadow: 0 0 25px rgba(118, 85, 217, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 20px rgba(167, 139, 250, 0.5),
+        0 10px 30px rgba(118, 85, 217, 0.25);
+}
+
+.btn-secondary {
+    color: #F5F3FA;
+
+    background: rgba(255, 255, 255, 0.03);
+
+    border: 1px solid rgba(167, 139, 250, 0.55);
+}
+
+.btn-secondary:hover {
+    background: rgba(118, 85, 217, 0.16);
+
+    border-color: #A78BFA;
+
+    transform: translateY(-4px);
+}
+
+.btn-primary span,
+.btn-secondary span {
+    font-size: 18px;
+}
+
+
+
+
+/* =========================================
+   STEP D: PROFILE IMAGE VISUAL
+========================================= */
+
+.portrait-glow {
+    position: absolute;
+
+    width: 390px;
+    height: 390px;
+
+    background: #7655D9;
+
+    border-radius: 50%;
+    filter: blur(120px);
+
+    opacity: 0.25;
+
+    animation: portraitGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes portraitGlow {
+    from {
+        transform: scale(0.85);
+        opacity: 0.15;
+    }
+
+    to {
+        transform: scale(1.15);
+        opacity: 0.35;
+    }
+}
+
+
+/* FULL-BODY IMAGE ENTRANCE */
+
+.portrait-arrival {
+    position: relative;
+    z-index: 2;
+    animation: avatarWalkIn 2.1s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes avatarWalkIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* IMAGE FRAME */
+
+.portrait-card {
+    position: relative;
+
+    width: 230px;
+    height: 510px;
+
+    z-index: 2;
+
+    overflow: visible;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.4s ease;
+}
+.profile-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center center;
+
+    border-radius: 0;
+    filter:
+        drop-shadow(0 0 2px var(--secondary))
+        drop-shadow(0 12px 20px rgba(0, 0, 0, 0.25));
+}
+
+
+/* THE EXPERIENCE CARDS ORBIT THE AVATAR */
+
+.orbit-track {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 680px;
+    height: 420px;
+    margin: -210px 0 0 -340px;
+    pointer-events: none;
+}
+
+.orbit-track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 1px solid rgba(167, 139, 250, 0.52);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-production::before {
+    border-color: rgba(110, 178, 255, 0.7);
+    box-shadow: 0 0 10px rgba(110, 178, 255, 0.15);
+}
+
+.orbit-production {
+    width: 500px;
+    height: 700px;
+    margin: -350px 0 0 -250px;
+}
+
+.orbit-track .floating-label {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    z-index: 1;
+    margin: 0;
+    transform: translate(-50%, -50%) translate(-340px, 0);
+    white-space: nowrap;
+    animation:
+        orbitCardExperience 12s linear 2.2s infinite both,
+        orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+}
+
+.orbit-production .floating-label {
+    transform: translate(-50%, -50%) translate(0, 350px);
+    animation:
+        orbitCardProduction 16s linear 2.2s infinite both,
+        orbitDepthProduction 16s steps(1, end) 2.2s infinite both;
+}
+
+@keyframes orbitDepthExperience {
+    0%, 49.9%, 100% {
+        z-index: 1;
+    }
+
+    50%, 99.9% {
+        z-index: 5;
+    }
+}
+
+@keyframes orbitDepthProduction {
+    0%, 24.9%, 75.1%, 100% {
+        z-index: 5;
+    }
+
+    25%, 75% {
+        z-index: 1;
+    }
+}
+
+@keyframes orbitCardExperience {
+    0%, 100% {
+        transform: translate(-50%, -50%) translate(-340px, 0);
+    }
+
+    12.5% {
+        transform: translate(-50%, -50%) translate(-240px, -148px);
+    }
+
+    25% {
+        transform: translate(-50%, -50%) translate(0, -210px);
+    }
+
+    37.5% {
+        transform: translate(-50%, -50%) translate(240px, -148px);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) translate(340px, 0);
+    }
+
+    62.5% {
+        transform: translate(-50%, -50%) translate(240px, 148px);
+    }
+
+    75% {
+        transform: translate(-50%, -50%) translate(0, 210px);
+    }
+
+    87.5% {
+        transform: translate(-50%, -50%) translate(-240px, 148px);
+    }
+}
+
+@keyframes orbitCardProduction {
+    0%, 100% {
+        transform: translate(-50%, -50%) translate(0, 350px);
+    }
+
+    12.5% {
+        transform: translate(-50%, -50%) translate(-177px, 247px);
+    }
+
+    25% {
+        transform: translate(-50%, -50%) translate(-250px, 0);
+    }
+
+    37.5% {
+        transform: translate(-50%, -50%) translate(-177px, -247px);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) translate(0, -350px);
+    }
+
+    62.5% {
+        transform: translate(-50%, -50%) translate(177px, -247px);
+    }
+
+    75% {
+        transform: translate(-50%, -50%) translate(250px, 0);
+    }
+
+    87.5% {
+        transform: translate(-50%, -50%) translate(177px, 247px);
+    }
+}
+
+@keyframes orbitCardExperienceMedium {
+    0%, 100% { transform: translate(-50%, -50%) translate(-240px, 0); }
+    12.5% { transform: translate(-50%, -50%) translate(-170px, -113px); }
+    25% { transform: translate(-50%, -50%) translate(0, -160px); }
+    37.5% { transform: translate(-50%, -50%) translate(170px, -113px); }
+    50% { transform: translate(-50%, -50%) translate(240px, 0); }
+    62.5% { transform: translate(-50%, -50%) translate(170px, 113px); }
+    75% { transform: translate(-50%, -50%) translate(0, 160px); }
+    87.5% { transform: translate(-50%, -50%) translate(-170px, 113px); }
+}
+
+@keyframes orbitCardProductionMedium {
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 240px); }
+    12.5% { transform: translate(-50%, -50%) translate(-120px, 170px); }
+    25% { transform: translate(-50%, -50%) translate(-170px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-120px, -170px); }
+    50% { transform: translate(-50%, -50%) translate(0, -240px); }
+    62.5% { transform: translate(-50%, -50%) translate(120px, -170px); }
+    75% { transform: translate(-50%, -50%) translate(170px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(120px, 170px); }
+}
+
+@keyframes orbitCardExperienceWide {
+    0%, 100% { transform: translate(-50%, -50%) translate(-250px, 0); }
+    12.5% { transform: translate(-50%, -50%) translate(-177px, -120px); }
+    25% { transform: translate(-50%, -50%) translate(0, -170px); }
+    37.5% { transform: translate(-50%, -50%) translate(177px, -120px); }
+    50% { transform: translate(-50%, -50%) translate(250px, 0); }
+    62.5% { transform: translate(-50%, -50%) translate(177px, 120px); }
+    75% { transform: translate(-50%, -50%) translate(0, 170px); }
+    87.5% { transform: translate(-50%, -50%) translate(-177px, 120px); }
+}
+
+@keyframes orbitCardProductionWide {
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 280px); }
+    12.5% { transform: translate(-50%, -50%) translate(-141px, 198px); }
+    25% { transform: translate(-50%, -50%) translate(-200px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-141px, -198px); }
+    50% { transform: translate(-50%, -50%) translate(0, -280px); }
+    62.5% { transform: translate(-50%, -50%) translate(141px, -198px); }
+    75% { transform: translate(-50%, -50%) translate(200px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(141px, 198px); }
+}
+
+@keyframes orbitCardExperienceCompact {
+    0%, 100% { transform: translate(-50%, -50%) translate(-160px, 0); }
+    12.5% { transform: translate(-50%, -50%) translate(-113px, -78px); }
+    25% { transform: translate(-50%, -50%) translate(0, -110px); }
+    37.5% { transform: translate(-50%, -50%) translate(113px, -78px); }
+    50% { transform: translate(-50%, -50%) translate(160px, 0); }
+    62.5% { transform: translate(-50%, -50%) translate(113px, 78px); }
+    75% { transform: translate(-50%, -50%) translate(0, 110px); }
+    87.5% { transform: translate(-50%, -50%) translate(-113px, 78px); }
+}
+
+@keyframes orbitCardProductionCompact {
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 160px); }
+    12.5% { transform: translate(-50%, -50%) translate(-78px, 113px); }
+    25% { transform: translate(-50%, -50%) translate(-110px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-78px, -113px); }
+    50% { transform: translate(-50%, -50%) translate(0, -160px); }
+    62.5% { transform: translate(-50%, -50%) translate(78px, -113px); }
+    75% { transform: translate(-50%, -50%) translate(110px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(78px, 113px); }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .orbit-track {
+        width: 500px;
+        height: 340px;
+        margin: -170px 0 0 -250px;
+    }
+
+    .orbit-production {
+        width: 400px;
+        height: 560px;
+        margin: -280px 0 0 -200px;
+    }
+
+    .orbit-track .floating-label {
+        max-width: 130px;
+        white-space: normal;
+        transform: translate(-50%, -50%) translate(-250px, 0);
+        animation:
+            orbitCardExperienceWide 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-production .floating-label {
+        max-width: 130px;
+        white-space: normal;
+        transform: translate(-50%, -50%) translate(0, 280px);
+        animation:
+            orbitCardProductionWide 16s linear 2.2s infinite both,
+            orbitDepthProduction 16s steps(1, end) 2.2s infinite both;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+    .orbit-track {
+        width: 480px;
+        height: 320px;
+        margin: -160px 0 0 -240px;
+    }
+
+    .orbit-production {
+        width: 340px;
+        height: 480px;
+        margin: -240px 0 0 -170px;
+    }
+
+    .orbit-track .floating-label {
+        max-width: 130px;
+        white-space: normal;
+        transform: translate(-50%, -50%) translate(-240px, 0);
+        animation:
+            orbitCardExperienceMedium 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-production .floating-label {
+        max-width: 130px;
+        white-space: normal;
+        transform: translate(-50%, -50%) translate(0, 240px);
+        animation:
+            orbitCardProductionMedium 16s linear 2.2s infinite both,
+            orbitDepthProduction 16s steps(1, end) 2.2s infinite both;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 999px) {
+    .orbit-track {
+        width: 320px;
+        height: 220px;
+        margin: -110px 0 0 -160px;
+    }
+
+    .orbit-production {
+        width: 220px;
+        height: 320px;
+        margin: -160px 0 0 -110px;
+    }
+
+    .orbit-track .floating-label {
+        max-width: 110px;
+        transform: translate(-50%, -50%) translate(-160px, 0);
+        animation:
+            orbitCardExperienceCompact 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-production .floating-label {
+        max-width: 110px;
+        transform: translate(-50%, -50%) translate(0, 160px);
+        animation:
+            orbitCardProductionCompact 16s linear 2.2s infinite both,
+            orbitDepthProduction 16s steps(1, end) 2.2s infinite both;
+    }
+}
+
+@keyframes mobileOrbitExperience {
+    0%, 100% { transform: translate(-50%, -50%) translate(-135px, 0); }
+    12.5% { transform: translate(-50%, -50%) translate(-96px, -96px); }
+    25% { transform: translate(-50%, -50%) translate(0, -135px); }
+    37.5% { transform: translate(-50%, -50%) translate(96px, -96px); }
+    50% { transform: translate(-50%, -50%) translate(135px, 0); }
+    62.5% { transform: translate(-50%, -50%) translate(96px, 96px); }
+    75% { transform: translate(-50%, -50%) translate(0, 135px); }
+    87.5% { transform: translate(-50%, -50%) translate(-96px, 96px); }
+}
+
+@keyframes mobileOrbitProduction {
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 110px); }
+    12.5% { transform: translate(-50%, -50%) translate(-78px, 78px); }
+    25% { transform: translate(-50%, -50%) translate(-110px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-78px, -78px); }
+    50% { transform: translate(-50%, -50%) translate(0, -110px); }
+    62.5% { transform: translate(-50%, -50%) translate(78px, -78px); }
+    75% { transform: translate(-50%, -50%) translate(110px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(78px, 78px); }
+}
+
+@keyframes mobileOrbitExperienceSmall {
+    0%, 100% { transform: translate(-50%, -50%) translate(-105px, 0); }
+    12.5% { transform: translate(-50%, -50%) translate(-74px, -74px); }
+    25% { transform: translate(-50%, -50%) translate(0, -105px); }
+    37.5% { transform: translate(-50%, -50%) translate(74px, -74px); }
+    50% { transform: translate(-50%, -50%) translate(105px, 0); }
+    62.5% { transform: translate(-50%, -50%) translate(74px, 74px); }
+    75% { transform: translate(-50%, -50%) translate(0, 105px); }
+    87.5% { transform: translate(-50%, -50%) translate(-74px, 74px); }
+}
+
+@keyframes mobileOrbitProductionSmall {
+    0%, 100% { transform: translate(-50%, -50%) translate(0, 85px); }
+    12.5% { transform: translate(-50%, -50%) translate(-60px, 60px); }
+    25% { transform: translate(-50%, -50%) translate(-85px, 0); }
+    37.5% { transform: translate(-50%, -50%) translate(-60px, -60px); }
+    50% { transform: translate(-50%, -50%) translate(0, -85px); }
+    62.5% { transform: translate(-50%, -50%) translate(60px, -60px); }
+    75% { transform: translate(-50%, -50%) translate(85px, 0); }
+    87.5% { transform: translate(-50%, -50%) translate(60px, 60px); }
+}
+
+@keyframes mobileOrbitDepthProduction {
+    0%, 24.9%, 75.1%, 100% { z-index: 5; }
+    25%, 75% { z-index: 1; }
+}
+
+
+
+
+
+/* =========================================
+   STEP E: FLOATING INFORMATION CARDS
+========================================= */
+
+.floating-label {
+    position: absolute;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 15px 19px;
+
+    background: rgba(27, 30, 53, 0.85);
+
+    border: 1px solid rgba(167, 139, 250, 0.3);
+
+    border-radius: 15px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
+    animation: floatingCard 4s ease-in-out infinite;
+}
+
+.floating-label strong {
+    display: block;
+
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 14px;
+    color: #FFFFFF;
+
+    margin-bottom: 4px;
+}
+
+.floating-label small {
+    display: block;
+
+    font-size: 10px;
+    color: #B8B2D0;
+}
+
+.label-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: rgba(118, 85, 217, 0.2);
+
+    border-radius: 11px;
+
+    color: #C4B2FF;
+    font-size: 20px;
+}
+
+.label-top {
+    top: 90px;
+    right: -15px;
+}
+
+.label-bottom {
+    bottom: 90px;
+    left: -35px;
+
+    animation-delay: 1.5s;
+}
+
+@keyframes floatingCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+
+/* =========================================
+   STEP F: HERO STATISTICS
+========================================= */
+
+.hero-stats {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 60px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    background: rgba(27, 30, 53, 0.72);
+
+    border: 1px solid rgba(167, 139, 250, 0.22);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.stat-item {
+    padding: 23px 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    position: relative;
+}
+
+.stat-item:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    top: 25%;
+
+    height: 50%;
+    width: 1px;
+
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.stat-number {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    color: #B9A5F5;
+
+    margin-bottom: 6px;
+}
+
+.stat-label {
+    font-size: 11px;
+
+    color: #B8B9C9;
+
+    letter-spacing: 0.5px;
+}
+
+
+
+/* =========================================
+   STEP G: RESPONSIVE HERO DESIGN
+========================================= */
+
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .hero {
+        padding: 140px 5% 40px !important;
+    }
+
+    .hero-container {
+        gap: 25px;
+    }
+
+    .hero-title {
+        font-size: clamp(60px, 8vw, 85px);
+    }
+
+    .portrait-card {
+        width: 200px;
+        height: 450px;
+    }
+
+    .label-top {
+        right: -5px;
+    }
+
+    .label-bottom {
+        left: -5px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+
+    .hero {
+        padding: 125px 6% 35px !important;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        gap: 45px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        margin: auto;
+    }
+
+    .hero-eyebrow {
+        justify-content: center;
+        flex-wrap: wrap;
+
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero-title {
+        font-size: clamp(62px, 14vw, 85px);
+        letter-spacing: -3px;
+    }
+
+    .hero-role {
+        font-size: 27px;
+    }
+
+    .hero-specialization {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        margin: 0 auto 25px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 0 18px;
+        font-size: 12px;
+    }
+
+    .hero-visual {
+        height: 480px;
+        max-width: 100%;
+    }
+
+    .portrait-card {
+        width: min(220px, 70vw);
+        height: min(460px, 145vw);
+    }
+
+    .orbit-track {
+        width: 270px;
+        height: 270px;
+        margin: -135px 0 0 -135px;
+    }
+
+    .orbit-production {
+        width: 220px;
+        height: 220px;
+        margin: -110px 0 0 -110px;
+        transform: none;
+    }
+
+    .orbit-track .floating-label {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        z-index: 1;
+        margin: 0;
+        transform: translate(-50%, -50%) translate(-135px, 0);
+        animation:
+            mobileOrbitExperience 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-production .floating-label {
+        transform: translate(-50%, -50%) translate(0, 110px);
+        animation:
+            mobileOrbitProduction 16s linear 2.2s infinite both,
+            mobileOrbitDepthProduction 16s steps(1, end) 2.2s infinite both;
+    }
+
+    .floating-label {
+        gap: 7px;
+        padding: 8px 9px;
+    }
+
+    .floating-label strong {
+        font-size: 11px;
+    }
+
+    .floating-label small {
+        font-size: 8px;
+    }
+
+    .label-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .label-top {
+        top: 50px;
+        right: 0;
+    }
+
+    .label-bottom {
+        bottom: 45px;
+        left: 0;
+    }
+
+    .hero-stats {
+        margin-top: 35px;
+
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        border-radius: 13px;
+    }
+
+    .stat-item {
+        min-width: 0;
+        padding: 12px 3px;
+    }
+
+    .stat-number {
+        margin-bottom: 4px;
+        font-size: clamp(9px, 3vw, 13px);
+        white-space: nowrap;
+    }
+
+    .stat-label {
+        font-size: clamp(7px, 2.2vw, 9px);
+        letter-spacing: 0;
+        line-height: 1.2;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .hero-title {
+        font-size: 57px;
+    }
+
+    .hero-visual {
+        height: 410px;
+    }
+
+    .portrait-card {
+        width: min(190px, 65vw);
+        height: min(390px, 120vw);
+    }
+
+    .orbit-track {
+        width: 210px;
+        height: 210px;
+        margin: -105px 0 0 -105px;
+    }
+
+    .orbit-production {
+        width: 170px;
+        height: 170px;
+        margin: -85px 0 0 -85px;
+    }
+
+    .orbit-track .floating-label {
+        max-width: 130px;
+        margin: 0;
+    }
+
+    .orbit-experience .floating-label {
+        transform: translate(-50%, -50%) translate(-105px, 0);
+        animation:
+            mobileOrbitExperienceSmall 12s linear 2.2s infinite both,
+            orbitDepthExperience 12s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-production .floating-label {
+        transform: translate(-50%, -50%) translate(0, 85px);
+        animation:
+            mobileOrbitProductionSmall 16s linear 2.2s infinite both,
+            mobileOrbitDepthProduction 16s steps(1, end) 2.2s infinite both;
+    }
+
+    .orbit-track .floating-label small {
+        white-space: normal;
+        line-height: 1.2;
+    }
+
+    .floating-label {
+        padding: 8px;
+        gap: 7px;
+    }
+
+    .floating-label small {
+        font-size: 8px;
+    }
+
+    .label-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .orbit-track .floating-label {
+        font-size: 10px;
+    }
+
+    .stat-item {
+        padding-right: 1px;
+        padding-left: 1px;
+    }
+
+    .stat-number {
+        font-size: clamp(8px, 2.8vw, 10px);
+    }
+
+    .stat-label {
+        font-size: clamp(6.5px, 2.2vw, 8px);
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .status-dot,
+    .portrait-glow,
+    .portrait-arrival {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+    .orbit-experience .floating-label {
+        transform: translate(-50%, -50%) translate(-135px, 0);
+    }
+
+    .orbit-production .floating-label {
+        transform: translate(-50%, -50%) translate(0, 110px);
+    }
+}
+
+@media (max-width: 380px) and (prefers-reduced-motion: reduce) {
+    .orbit-experience .floating-label {
+        transform: translate(-50%, -50%) translate(-105px, 0);
+    }
+
+    .orbit-production .floating-label {
+        transform: translate(-50%, -50%) translate(0, 85px);
+    }
+}
+
+
+
+/* =========================================
+   DAY 2 - ADVANCED INTERACTIONS
+   3D PORTRAIT EFFECT
+========================================= */
+
+.hero-visual {
+    perspective: 1200px;
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at var(--light-x, 50%) var(--light-y, 50%),
+        rgba(118, 85, 217, 0.38),
+        rgba(118, 85, 217, 0.12) 18%,
+        transparent 48%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.hero-visual.is-illuminated::before {
+    opacity: 1;
+}
+
+.portrait-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.15s ease-out;
+}
+
+/* LIGHT FOLLOW EFFECT */
+
+.portrait-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 3;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.24),
+        transparent 45%
+    );
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.portrait-card:hover::before {
+    opacity: 1;
+}
+
+/* ENTRANCE ANIMATIONS */
+
+.hero-content,
+.hero-visual,
+.hero-stats {
+    opacity: 0;
+    animation: heroEntrance 1s ease forwards;
+}
+
+.hero-content {
+    animation-delay: 0.2s;
+}
+
+.hero-visual {
+    animation-delay: 0.45s;
+}
+
+.hero-stats {
+    animation-delay: 0.7s;
+}
+
+@keyframes heroEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* RESPONSIVE MOTION SUPPORT */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-content,
+    .hero-visual,
+    .hero-stats {
+        opacity: 1;
+        animation: none;
+    }
+
+    .portrait-card {
+        transition: none;
+        animation: none;
+    }
+
+}
+
+
+
+/* =========================================
+/* Graceful fallback for an unavailable approved portrait */
+.portrait-card.image-unavailable {
+    display: grid;
+    place-items: center;
+    background:
+        linear-gradient(145deg, rgba(167, 139, 250, 0.14), transparent),
+        var(--surface);
+}
+
+.portrait-card.image-unavailable::after {
+    content: "PINKI PANDIT";
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
