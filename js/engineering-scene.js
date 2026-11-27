@@ -44,6 +44,10 @@ const buttonText = document.getElementById(
     "explodedButtonText"
 );
 
+const resetButton = document.getElementById(
+    "resetMotorView"
+);
+
 const componentPanel = document.getElementById(
     "componentPanel"
 );
@@ -762,6 +766,11 @@ function initializeEngineeringLab() {
 
         }
 
+        if (resetButton) {
+
+            resetButton.hidden = !exploded;
+
+        }
 
         stage.classList.toggle(
             "is-exploded",
@@ -780,6 +789,29 @@ function initializeEngineeringLab() {
             function () {
 
                 setExplodedView(!exploded);
+
+            }
+        );
+
+    }
+
+    if (resetButton) {
+
+        resetButton.addEventListener(
+            "click",
+            function () {
+
+                setExplodedView(false);
+
+                targetRotationY = -0.35;
+
+                targetRotationX = 0.25;
+
+                motor.rotation.set(
+                    0.25,
+                    targetRotationY,
+                    -0.12
+                );
 
             }
         );
@@ -871,11 +903,24 @@ function initializeEngineeringLab() {
     }
 
 
-    const resizeObserver = new ResizeObserver(
-        resizeScene
-    );
+    let resizeObserver = null;
 
-    resizeObserver.observe(container);
+    if ("ResizeObserver" in window) {
+
+        resizeObserver = new ResizeObserver(
+            resizeScene
+        );
+
+        resizeObserver.observe(container);
+
+    } else {
+
+        window.addEventListener(
+            "resize",
+            resizeScene
+        );
+
+    }
 
 
     /* ==================================================
@@ -1088,7 +1133,18 @@ function initializeEngineeringLab() {
 
             cancelAnimationFrame(animationFrame);
 
-            resizeObserver.disconnect();
+            if (resizeObserver) {
+
+                resizeObserver.disconnect();
+
+            } else {
+
+                window.removeEventListener(
+                    "resize",
+                    resizeScene
+                );
+
+            }
 
             renderer.dispose();
 

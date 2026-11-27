@@ -2771,6 +2771,14 @@ body {
     color: #FFFFFF;
 }
 
+.stage-controls .exploded-toggle {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    transform: none;
+}
+
 
 /* COMPONENT PANEL */
 

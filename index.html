@@ -253,17 +253,27 @@
                 </div>
 
                 <!-- EXPLODED VIEW CONTROL -->
-                <button
-                    class="exploded-toggle"
-                    id="explodedToggle"
-                    type="button"
-                    aria-pressed="false"
-                >
-                    <span class="button-icon">✦</span>
-                    <span id="explodedButtonText">
-                        Explore Motor Components
-                    </span>
-                </button>
+                <div class="stage-controls">
+                    <button
+                        class="exploded-toggle"
+                        id="explodedToggle"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        <span class="button-icon" aria-hidden="true">✦</span>
+                        <span id="explodedButtonText">
+                            Explore Motor Components
+                        </span>
+                    </button>
+                    <button
+                        class="reset-view"
+                        id="resetMotorView"
+                        type="button"
+                        hidden
+                    >
+                        Reset View
+                    </button>
+                </div>
 
                 <!-- COMPONENT INFORMATION -->
                 <aside
@@ -304,7 +314,7 @@
 
                         <div class="component-row">
                             <span>04</span>
-                            Front & Rear Covers
+                            Front &amp; Rear Covers
                         </div>
 
                         <div class="component-row">
@@ -321,43 +331,6 @@
                 </aside>
 
             </div>
-
-
-                    <div class="stage-glow"></div>
-
-                    <div id="engineeringCanvas"></div>
-
-                    
-
-                    <aside class="component-info-panel" id="componentInfoPanel"
-                        aria-labelledby="componentInfoTitle"
-                        aria-live="polite" hidden>
-                        <button class="component-info-close"
-                            id="closeComponentInfo" type="button"
-                            aria-label="Close component information">
-                            ×
-                        </button>
-                        <span class="component-info-eyebrow">
-                            MOTOR COMPONENT
-                        </span>
-                        <h3 id="componentInfoTitle"></h3>
-                        <p id="componentInfoDescription"></p>
-                        <p class="component-info-technical">
-                            <strong>Model detail</strong>
-                            <span id="componentInfoTechnical"></span>
-                        </p>
-                    </aside>
-
-                    <div class="stage-label stage-label-top">
-                        <span class="stage-indicator"></span>
-                        ELECTRO-MECHANICAL SYSTEM
-                    </div>
-
-                    <div class="stage-label stage-label-bottom">
-                        INTERACTIVE 3D EXPERIENCE
-                    </div>
-
-                </div>
 
             </div>
 
