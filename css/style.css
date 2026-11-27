@@ -2695,3 +2695,272 @@ body {
     }
 
 }
+
+
+
+
+
+
+/* ==================================================
+   DAY 5 - INTERACTIVE MOTOR EXPLORER
+================================================== */
+
+/* MAIN BUTTON */
+
+.exploded-toggle {
+    position: absolute;
+
+    z-index: 10;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 48px;
+
+    padding: 0 24px;
+
+    border: 1px solid rgba(174, 130, 255, 0.6);
+    border-radius: 40px;
+
+    background: rgba(25, 18, 49, 0.94);
+
+    color: #FFFFFF;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 0 24px rgba(118, 85, 217, 0.2);
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.exploded-toggle:hover {
+    background: #7655D9;
+
+    border-color: #C7AEFF;
+
+    box-shadow: 0 0 30px rgba(153, 103, 255, 0.45);
+}
+
+.exploded-toggle:focus-visible {
+    outline: 2px solid #D6C8FF;
+    outline-offset: 4px;
+}
+
+.exploded-toggle .button-icon {
+    font-size: 18px;
+    color: #C6A9FF;
+}
+
+.exploded-toggle:hover .button-icon {
+    color: #FFFFFF;
+}
+
+
+/* COMPONENT PANEL */
+
+.component-panel {
+    position: absolute;
+
+    z-index: 8;
+
+    top: 65px;
+    right: 24px;
+
+    width: 275px;
+
+    padding: 22px;
+
+    background: rgba(18, 20, 39, 0.94);
+
+    border: 1px solid rgba(167, 139, 250, 0.3);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+
+    color: #FFFFFF;
+
+    animation: componentPanelEnter 0.35s ease both;
+}
+
+.component-panel[hidden] {
+    display: none !important;
+}
+
+@keyframes componentPanelEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* PANEL HEADER */
+
+.component-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #B99AFF;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.component-live-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #A78BFA;
+
+    box-shadow: 0 0 12px #A78BFA;
+}
+
+.component-panel h3 {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 23px;
+
+    margin-bottom: 9px;
+}
+
+.component-panel > p {
+    color: #AEB0C5;
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+
+/* COMPONENT LIST */
+
+.component-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.component-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px;
+
+    color: #E5E1F2;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 9px;
+
+    font-size: 11px;
+}
+
+.component-row span {
+    color: #A78BFA;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.component-panel .component-disclaimer {
+    margin: 17px 0 0;
+
+    font-size: 9px;
+    color: #888AA1;
+}
+
+
+/* EXPLODED VIEW STATE */
+
+.engineering-stage.is-exploded .stage-glow {
+    opacity: 0.32;
+    transition: opacity 0.4s ease;
+}
+
+
+/* WEBGL FALLBACK */
+
+.webgl-fallback {
+    padding: 30px;
+
+    color: #E0D5FF;
+    text-align: center;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+
+    .exploded-toggle {
+        bottom: 17px;
+
+        min-height: 43px;
+
+        width: calc(100% - 40px);
+
+        padding: 0 12px;
+
+        font-size: 11px;
+    }
+
+    .component-panel {
+        top: 60px;
+        right: 12px;
+
+        width: min(250px, calc(100% - 24px));
+
+        padding: 15px;
+    }
+
+    .component-panel h3 {
+        font-size: 19px;
+    }
+
+    .component-row {
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .stage-label-bottom {
+        right: auto;
+        left: 15px;
+        bottom: 75px;
+    }
+
+}

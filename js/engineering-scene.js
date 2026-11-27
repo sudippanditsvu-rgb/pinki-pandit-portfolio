@@ -1,649 +1,1108 @@
 
-/* =========================================
-   PINKI PORTFOLIO
-   DAY 3 - THREE.JS ENGINEERING SCENE
-========================================= */
+/* ==================================================
+   PINKI PANDIT PORTFOLIO
+   DAY 5 - INTERACTIVE ENGINEERING EXPLORER
+
+   Features:
+   1. Procedural 3D electric motor
+   2. Internal rotor visualization
+   3. Animated central shaft
+   4. Cooling fins
+   5. Exploded view
+   6. Floating particles
+   7. Holographic circuit lines
+   8. Pointer interaction
+   9. Responsive rendering
+================================================== */
+
+
+/* ==================================================
+   1. IMPORT THREE.JS
+================================================== */
 
 import * as THREE from
     "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
-import { createMotorExplorer } from "./engineering/motor-explorer.js";
-import { createComponentInfo } from "./engineering/component-info.js";
-import { createEngineeringUI } from "./engineering/engineering-ui.js";
 
 
-/* =========================================
-   1. INITIALIZE SCENE
-========================================= */
+/* ==================================================
+   2. DOM ELEMENTS
+================================================== */
 
-const container = document.getElementById("engineeringCanvas");
+const container = document.getElementById(
+    "engineeringCanvas"
+);
 
-if (!container) {
-    throw new Error("Engineering canvas container not found.");
+const stage = document.querySelector(
+    ".engineering-stage"
+);
+
+const exploreButton = document.getElementById(
+    "explodedToggle"
+);
+
+const buttonText = document.getElementById(
+    "explodedButtonText"
+);
+
+const componentPanel = document.getElementById(
+    "componentPanel"
+);
+
+if (!container || !stage) {
+    console.warn("Engineering Lab container not found.");
+} else {
+
+    initializeEngineeringLab();
+
 }
 
-const scene = new THREE.Scene();
 
-const camera = new THREE.PerspectiveCamera(
-    40,
-    container.clientWidth / container.clientHeight,
-    0.1,
-    100
-);
+/* ==================================================
+   3. MAIN INITIALIZATION
+================================================== */
 
-camera.position.set(0, 0, 8);
+function initializeEngineeringLab() {
 
+    /* ---------------------------------------------
+       SCENE
+    --------------------------------------------- */
 
-/* =========================================
-   2. RENDERER
-========================================= */
-
-const renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    alpha: true
-});
-
-renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, 2)
-);
-
-renderer.setSize(
-    container.clientWidth,
-    container.clientHeight
-);
-
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.2;
-
-container.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
 
 
-/* =========================================
-   3. LIGHTING SYSTEM
-========================================= */
+    /* ---------------------------------------------
+       CAMERA
+    --------------------------------------------- */
 
-const ambientLight = new THREE.AmbientLight(
-    0xffffff,
-    1.5
-);
+    const camera = new THREE.PerspectiveCamera(
+        40,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+    );
 
-scene.add(ambientLight);
-
-
-const mainLight = new THREE.DirectionalLight(
-    0xffffff,
-    3
-);
-
-mainLight.position.set(4, 5, 6);
-scene.add(mainLight);
+    camera.position.set(0, 0, 8);
 
 
-const purpleLight = new THREE.PointLight(
-    0x9065ff,
-    35,
-    12
-);
+    /* ---------------------------------------------
+       RENDERER
+    --------------------------------------------- */
 
-purpleLight.position.set(-3, 1, 3);
-scene.add(purpleLight);
+    let renderer;
 
+    try {
 
-const blueLight = new THREE.PointLight(
-    0x527dff,
-    20,
-    10
-);
+        renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance"
+        });
 
-blueLight.position.set(3, -2, -3);
-scene.add(blueLight);
+    } catch (error) {
 
+        console.error("WebGL initialization failed:", error);
 
-/* =========================================
-   4. MATERIALS
-========================================= */
+        container.innerHTML =
+            "<p class='webgl-fallback'>Your browser could not initialize the 3D experience.</p>";
 
-const metalMaterial = new THREE.MeshStandardMaterial({
-    color: 0x8992a5,
-    metalness: 0.9,
-    roughness: 0.27
-});
+        return;
 
-const darkMaterial = new THREE.MeshStandardMaterial({
-    color: 0x242a3a,
-    metalness: 0.85,
-    roughness: 0.35
-});
+    }
 
-const silverMaterial = new THREE.MeshStandardMaterial({
-    color: 0xdce1ee,
-    metalness: 0.95,
-    roughness: 0.2
-});
+    renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, 1.5)
+    );
 
-const purpleMaterial = new THREE.MeshStandardMaterial({
-    color: 0x9568ff,
-    emissive: 0x6830ff,
-    emissiveIntensity: 2.5,
-    metalness: 0.5,
-    roughness: 0.2
-});
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+    renderer.toneMappingExposure = 1.2;
+
+    renderer.setSize(
+        container.clientWidth,
+        container.clientHeight
+    );
+
+    container.appendChild(renderer.domElement);
 
 
-/* =========================================
-   5. MOTOR ASSEMBLY
-========================================= */
+    /* ==================================================
+       4. LIGHTING
+    ================================================== */
 
-const motor = new THREE.Group();
+    const ambientLight = new THREE.AmbientLight(
+        0xffffff,
+        1.3
+    );
 
-scene.add(motor);
-
-
-/* MAIN MOTOR BODY */
-
-const bodyGeometry = new THREE.CylinderGeometry(
-    0.85,
-    0.85,
-    2.3,
-    64,
-    1,
-    false
-);
-
-const motorBody = new THREE.Mesh(
-    bodyGeometry,
-    darkMaterial
-);
-
-motorBody.rotation.z = Math.PI / 2;
-
-motor.add(motorBody);
+    scene.add(ambientLight);
 
 
-/* FRONT COVER */
+    const mainLight = new THREE.DirectionalLight(
+        0xffffff,
+        3
+    );
 
-const frontGeometry = new THREE.CylinderGeometry(
-    0.88,
-    0.88,
-    0.16,
-    64
-);
+    mainLight.position.set(4, 5, 6);
 
-const frontCover = new THREE.Mesh(
-    frontGeometry,
-    silverMaterial
-);
-
-frontCover.rotation.z = Math.PI / 2;
-frontCover.position.x = 1.2;
-
-motor.add(frontCover);
+    scene.add(mainLight);
 
 
-/* REAR COVER */
+    const purpleLight = new THREE.PointLight(
+        0x9065ff,
+        35,
+        12
+    );
 
-const rearCover = new THREE.Mesh(
-    frontGeometry,
-    metalMaterial
-);
+    purpleLight.position.set(-3, 1, 3);
 
-rearCover.rotation.z = Math.PI / 2;
-rearCover.position.x = -1.2;
-
-motor.add(rearCover);
+    scene.add(purpleLight);
 
 
-/* =========================================
-   6. MOTOR COOLING FINS
-========================================= */
+    const blueLight = new THREE.PointLight(
+        0x527dff,
+        20,
+        10
+    );
 
-const coolingFins = new THREE.Group();
+    blueLight.position.set(3, -2, -3);
 
-motor.add(coolingFins);
+    scene.add(blueLight);
 
-for (let i = 0; i < 11; i++) {
 
-    const finGeometry = new THREE.TorusGeometry(
-        0.86,
-        0.035,
-        8,
+    /* ==================================================
+       5. MATERIALS
+    ================================================== */
+
+    const metalMaterial = new THREE.MeshStandardMaterial({
+        color: 0x8992a5,
+        metalness: 0.9,
+        roughness: 0.27
+    });
+
+
+    const darkMaterial = new THREE.MeshStandardMaterial({
+        color: 0x242a3a,
+        metalness: 0.85,
+        roughness: 0.35
+    });
+
+
+    const silverMaterial = new THREE.MeshStandardMaterial({
+        color: 0xdce1ee,
+        metalness: 0.95,
+        roughness: 0.2
+    });
+
+
+    const purpleMaterial = new THREE.MeshStandardMaterial({
+        color: 0x9568ff,
+        emissive: 0x6830ff,
+        emissiveIntensity: 2.5,
+        metalness: 0.5,
+        roughness: 0.2
+    });
+
+
+    const rotorMaterial = new THREE.MeshStandardMaterial({
+        color: 0x67738a,
+        metalness: 0.95,
+        roughness: 0.24
+    });
+
+
+    /* ==================================================
+       6. MOTOR ASSEMBLY
+    ================================================== */
+
+    const motor = new THREE.Group();
+
+    scene.add(motor);
+
+
+    /*
+       Store each moving object's original
+       and exploded positions.
+    */
+
+    const explodedParts = [];
+
+
+    function registerExplodedPart(object, offset) {
+
+        explodedParts.push({
+
+            object: object,
+
+            originalPosition: object.position.clone(),
+
+            explodedPosition: object.position.clone().add(offset)
+
+        });
+
+    }
+
+
+    /* ==================================================
+       7. MAIN MOTOR HOUSING
+    ================================================== */
+
+    const housingMaterial = new THREE.MeshStandardMaterial({
+
+        color: 0x242a3a,
+
+        metalness: 0.85,
+
+        roughness: 0.35,
+
+        transparent: true,
+
+        opacity: 1
+
+    });
+
+
+    const bodyGeometry = new THREE.CylinderGeometry(
+        0.85,
+        0.85,
+        2.3,
         64
     );
 
-    const fin = new THREE.Mesh(
-        finGeometry,
+
+    const motorBody = new THREE.Mesh(
+        bodyGeometry,
+        housingMaterial
+    );
+
+    motorBody.rotation.z = Math.PI / 2;
+
+    motor.add(motorBody);
+
+
+    /* ==================================================
+       8. FRONT COVER
+    ================================================== */
+
+    const coverGeometry = new THREE.CylinderGeometry(
+        0.88,
+        0.88,
+        0.16,
+        64
+    );
+
+
+    const frontCover = new THREE.Mesh(
+        coverGeometry,
+        silverMaterial
+    );
+
+    frontCover.rotation.z = Math.PI / 2;
+
+    frontCover.position.x = 1.2;
+
+    motor.add(frontCover);
+
+    registerExplodedPart(
+        frontCover,
+        new THREE.Vector3(0.9, 0, 0)
+    );
+
+
+    /* ==================================================
+       9. REAR COVER
+    ================================================== */
+
+    const rearCover = new THREE.Mesh(
+        coverGeometry,
         metalMaterial
     );
 
-    fin.rotation.y = Math.PI / 2;
+    rearCover.rotation.z = Math.PI / 2;
 
-    fin.position.x = -0.95 + i * 0.19;
+    rearCover.position.x = -1.2;
 
-    coolingFins.add(fin);
+    motor.add(rearCover);
 
-}
-
-
-/* =========================================
-   7. CENTRAL SHAFT
-========================================= */
-
-const shaftGroup = new THREE.Group();
-
-motor.add(shaftGroup);
+    registerExplodedPart(
+        rearCover,
+        new THREE.Vector3(-0.9, 0, 0)
+    );
 
 
-const shaftGeometry = new THREE.CylinderGeometry(
-    0.14,
-    0.14,
-    1.05,
-    48
-);
+    /* ==================================================
+       10. COOLING FINS
+    ================================================== */
 
-const shaft = new THREE.Mesh(
-    shaftGeometry,
-    silverMaterial
-);
+    const coolingFins = [];
 
-shaft.rotation.z = Math.PI / 2;
-shaft.position.x = 1.7;
+    for (let i = 0; i < 11; i++) {
 
-shaftGroup.add(shaft);
-
-
-/* SHAFT END RING */
-
-const shaftRing = new THREE.Mesh(
-    new THREE.TorusGeometry(
-        0.14,
-        0.035,
-        12,
-        48
-    ),
-    purpleMaterial
-);
-
-shaftRing.rotation.y = Math.PI / 2;
-shaftRing.position.x = 2.18;
-
-shaftGroup.add(shaftRing);
-
-
-/* =========================================
-   8. PURPLE ENERGY RINGS
-========================================= */
-
-const energyRings = new THREE.Group();
-
-motor.add(energyRings);
-
-
-for (let i = 0; i < 3; i++) {
-
-    const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(
-            1.12 + i * 0.12,
-            0.012,
+        const finGeometry = new THREE.TorusGeometry(
+            0.86,
+            0.035,
             8,
-            100
+            64
+        );
+
+        const fin = new THREE.Mesh(
+            finGeometry,
+            metalMaterial
+        );
+
+        fin.rotation.y = Math.PI / 2;
+
+        fin.position.x = -0.95 + i * 0.19;
+
+        motor.add(fin);
+
+        coolingFins.push(fin);
+
+        const direction =
+            fin.position.x >= 0 ? 1 : -1;
+
+        registerExplodedPart(
+            fin,
+            new THREE.Vector3(direction * 0.3, 0, 0)
+        );
+
+    }
+
+
+    /* ==================================================
+       11. INTERNAL ROTOR
+    ================================================== */
+
+    const rotorGroup = new THREE.Group();
+
+    motor.add(rotorGroup);
+
+
+    const rotorGeometry = new THREE.CylinderGeometry(
+        0.46,
+        0.46,
+        1.35,
+        48
+    );
+
+    const rotorCore = new THREE.Mesh(
+        rotorGeometry,
+        rotorMaterial
+    );
+
+    rotorCore.rotation.z = Math.PI / 2;
+
+    rotorGroup.add(rotorCore);
+
+
+    /* Rotor bars */
+
+    for (let i = 0; i < 10; i++) {
+
+        const angle = (i / 10) * Math.PI * 2;
+
+        const bar = new THREE.Mesh(
+
+            new THREE.BoxGeometry(
+                1.15,
+                0.045,
+                0.045
+            ),
+
+            silverMaterial
+
+        );
+
+        bar.position.y = Math.cos(angle) * 0.40;
+
+        bar.position.z = Math.sin(angle) * 0.40;
+
+        bar.rotation.x = -angle;
+
+        rotorGroup.add(bar);
+
+    }
+
+
+    /* ==================================================
+       12. CENTRAL SHAFT
+    ================================================== */
+
+    const shaftGroup = new THREE.Group();
+
+    motor.add(shaftGroup);
+
+
+    const shaftGeometry = new THREE.CylinderGeometry(
+        0.14,
+        0.14,
+        1.05,
+        48
+    );
+
+    const shaft = new THREE.Mesh(
+        shaftGeometry,
+        silverMaterial
+    );
+
+    shaft.rotation.z = Math.PI / 2;
+
+    shaft.position.x = 1.7;
+
+    shaftGroup.add(shaft);
+
+
+    const shaftRing = new THREE.Mesh(
+        new THREE.TorusGeometry(
+            0.14,
+            0.035,
+            12,
+            48
         ),
         purpleMaterial
     );
 
-    ring.rotation.y = Math.PI / 2;
+    shaftRing.rotation.y = Math.PI / 2;
 
-    energyRings.add(ring);
+    shaftRing.position.x = 2.18;
 
-}
+    shaftGroup.add(shaftRing);
 
-const motorComponents = [
-    {
-        id: "motorBody",
-        object: motorBody,
-        offset: new THREE.Vector3(0, 0, 0),
-        anchor: new THREE.Vector3(0, 0.98, 0)
-    },
-    {
-        id: "frontCover",
-        object: frontCover,
-        offset: new THREE.Vector3(0.72, 0, 0),
-        anchor: new THREE.Vector3(0, 1.02, 0)
-    },
-    {
-        id: "rearCover",
-        object: rearCover,
-        offset: new THREE.Vector3(-0.72, 0, 0),
-        anchor: new THREE.Vector3(0, 1.02, 0)
-    },
-    {
-        id: "coolingFins",
-        object: coolingFins,
-        offset: new THREE.Vector3(0, 0.58, 0),
-        anchor: new THREE.Vector3(0, 1.02, 0)
-    },
-    {
-        id: "shaftGroup",
-        object: shaftGroup,
-        offset: new THREE.Vector3(0.72, 0, 0),
-        anchor: new THREE.Vector3(1.45, 0.24, 0)
+
+    registerExplodedPart(
+        shaftGroup,
+        new THREE.Vector3(1.0, 0, 0)
+    );
+
+
+    /* ==================================================
+       13. ENERGY RINGS
+    ================================================== */
+
+    const energyRings = new THREE.Group();
+
+    motor.add(energyRings);
+
+
+    for (let i = 0; i < 3; i++) {
+
+        const ring = new THREE.Mesh(
+
+            new THREE.TorusGeometry(
+                1.12 + i * 0.12,
+                0.012,
+                8,
+                100
+            ),
+
+            purpleMaterial
+
+        );
+
+        ring.rotation.y = Math.PI / 2;
+
+        energyRings.add(ring);
+
     }
-];
 
 
+    /* ==================================================
+       14. MOTOR INITIAL POSITION
+    ================================================== */
 
-/* =========================================
-   9. MOTOR POSITION
-========================================= */
+    motor.scale.setScalar(1.05);
 
-motor.scale.setScalar(1.05);
-
-motor.rotation.set(0.25, -0.35, -0.12);
-
-
-/* =========================================
-   13. FLOATING ELECTRICAL PARTICLES
-========================================= */
-
-const particleCount = 180;
-
-const particlePositions = new Float32Array(
-    particleCount * 3
-);
-
-for (let i = 0; i < particleCount; i++) {
-
-    const i3 = i * 3;
-
-    particlePositions[i3] = (Math.random() - 0.5) * 7;
-    particlePositions[i3 + 1] = (Math.random() - 0.5) * 4;
-    particlePositions[i3 + 2] = (Math.random() - 0.5) * 3;
-
-}
-
-const particleGeometry = new THREE.BufferGeometry();
-
-particleGeometry.setAttribute(
-    "position",
-    new THREE.BufferAttribute(particlePositions, 3)
-);
-
-const particleMaterial = new THREE.PointsMaterial({
-    color: 0xAE91FF,
-    size: 0.035,
-    transparent: true,
-    opacity: 0.75,
-    sizeAttenuation: true,
-    depthWrite: false
-});
-
-const electricalParticles = new THREE.Points(
-    particleGeometry,
-    particleMaterial
-);
-
-scene.add(electricalParticles);
-
-
-/* =========================================
-   14. HOLOGRAPHIC CIRCUIT TRACES
-========================================= */
-
-const circuitGroup = new THREE.Group();
-
-scene.add(circuitGroup);
-
-const circuitMaterial = new THREE.LineBasicMaterial({
-    color: 0x8865FF,
-    transparent: true,
-    opacity: 0.45,
-    depthWrite: false
-});
-
-const circuitPoints = [
-    [-3.4, 1.5, -1.5],
-    [-2.5, 1.5, -1.5],
-    [-2.5, 0.8, -1.5],
-    [-1.8, 0.8, -1.5],
-
-    [3.4, 1.4, -1.5],
-    [2.5, 1.4, -1.5],
-    [2.5, 0.7, -1.5],
-    [1.8, 0.7, -1.5],
-
-    [-3.3, -1.5, -1.5],
-    [-2.5, -1.5, -1.5],
-    [-2.5, -0.9, -1.5],
-    [-1.8, -0.9, -1.5],
-
-    [3.3, -1.5, -1.5],
-    [2.5, -1.5, -1.5],
-    [2.5, -0.9, -1.5],
-    [1.8, -0.9, -1.5]
-];
-
-for (let i = 0; i < circuitPoints.length; i += 4) {
-
-    const points = circuitPoints
-        .slice(i, i + 4)
-        .map(point => new THREE.Vector3(...point));
-
-    const geometry = new THREE.BufferGeometry()
-        .setFromPoints(points);
-
-    const trace = new THREE.Line(
-        geometry,
-        circuitMaterial
+    motor.rotation.set(
+        0.25,
+        -0.35,
+        -0.12
     );
 
-    circuitGroup.add(trace);
 
-}
+    /* ==================================================
+       15. FLOATING ELECTRICAL PARTICLES
+    ================================================== */
 
+    const particleCount = 120;
 
-/* =========================================
-   15. CIRCUIT CONNECTION NODES
-========================================= */
-
-const nodeGeometry = new THREE.SphereGeometry(
-    0.045,
-    12,
-    12
-);
-
-const nodeMaterial = new THREE.MeshBasicMaterial({
-    color: 0xBDA6FF
-});
-
-circuitPoints.forEach((point, index) => {
-
-    if (index % 4 !== 3) return;
-
-    const node = new THREE.Mesh(
-        nodeGeometry,
-        nodeMaterial
+    const particlePositions = new Float32Array(
+        particleCount * 3
     );
 
-    node.position.set(...point);
 
-    circuitGroup.add(node);
+    for (let i = 0; i < particleCount; i++) {
 
-});
+        const i3 = i * 3;
+
+        particlePositions[i3] =
+            (Math.random() - 0.5) * 7;
+
+        particlePositions[i3 + 1] =
+            (Math.random() - 0.5) * 4;
+
+        particlePositions[i3 + 2] =
+            (Math.random() - 0.5) * 3;
+
+    }
 
 
-/* =========================================
-   16. HOLOGRAPHIC ENERGY FIELD
-========================================= */
+    const particleGeometry = new THREE.BufferGeometry();
 
-const energyField = new THREE.Mesh(
+    particleGeometry.setAttribute(
 
-    new THREE.TorusGeometry(
-        2.15,
-        0.009,
-        8,
-        120
-    ),
+        "position",
 
-    new THREE.MeshBasicMaterial({
-        color: 0x8055FF,
+        new THREE.BufferAttribute(
+            particlePositions,
+            3
+        )
+
+    );
+
+
+    const particleMaterial = new THREE.PointsMaterial({
+
+        color: 0xae91ff,
+
+        size: 0.035,
+
         transparent: true,
-        opacity: 0.35
-    })
 
-);
+        opacity: 0.75,
 
-energyField.rotation.x = Math.PI / 2.4;
-energyField.position.z = -0.8;
+        sizeAttenuation: true,
 
-scene.add(energyField);
+        depthWrite: false
 
+    });
 
 
-/* =========================================
-   10. MOUSE INTERACTION
-========================================= */
+    const electricalParticles = new THREE.Points(
+        particleGeometry,
+        particleMaterial
+    );
 
-let targetRotationY = motor.rotation.y;
-let targetRotationX = motor.rotation.x;
-
-container.addEventListener("pointermove", function (event) {
-
-    const rect = container.getBoundingClientRect();
-
-    const mouseX =
-        ((event.clientX - rect.left) / rect.width) * 2 - 1;
-
-    const mouseY =
-        ((event.clientY - rect.top) / rect.height) * 2 - 1;
-
-    targetRotationY = -0.35 + mouseX * 0.45;
-    targetRotationX = 0.25 + mouseY * 0.25;
-
-});
+    scene.add(electricalParticles);
 
 
-container.addEventListener("pointerleave", function () {
+    /* ==================================================
+       16. HOLOGRAPHIC CIRCUIT LINES
+    ================================================== */
 
-    targetRotationY = -0.35;
-    targetRotationX = 0.25;
+    const circuitGroup = new THREE.Group();
 
-});
+    scene.add(circuitGroup);
 
-const motorExplorer = createMotorExplorer(
-    motorComponents,
-    function () {
-        targetRotationX = 0.25;
-        targetRotationY = -0.35;
+
+    const circuitMaterial = new THREE.LineBasicMaterial({
+
+        color: 0x8865ff,
+
+        transparent: true,
+
+        opacity: 0.45
+
+    });
+
+
+    const circuitPaths = [
+
+        [
+            [-3.4, 1.5, -1.5],
+            [-2.5, 1.5, -1.5],
+            [-2.5, 0.8, -1.5],
+            [-1.8, 0.8, -1.5]
+        ],
+
+        [
+            [3.4, 1.4, -1.5],
+            [2.5, 1.4, -1.5],
+            [2.5, 0.7, -1.5],
+            [1.8, 0.7, -1.5]
+        ],
+
+        [
+            [-3.3, -1.5, -1.5],
+            [-2.5, -1.5, -1.5],
+            [-2.5, -0.9, -1.5],
+            [-1.8, -0.9, -1.5]
+        ],
+
+        [
+            [3.3, -1.5, -1.5],
+            [2.5, -1.5, -1.5],
+            [2.5, -0.9, -1.5],
+            [1.8, -0.9, -1.5]
+        ]
+
+    ];
+
+
+    const circuitNodes = [];
+
+
+    circuitPaths.forEach(path => {
+
+        const points = path.map(
+
+            point => new THREE.Vector3(...point)
+
+        );
+
+
+        const geometry = new THREE.BufferGeometry()
+            .setFromPoints(points);
+
+
+        const line = new THREE.Line(
+            geometry,
+            circuitMaterial
+        );
+
+        circuitGroup.add(line);
+
+
+        const endPoint = points[points.length - 1];
+
+        const node = new THREE.Mesh(
+
+            new THREE.SphereGeometry(
+                0.045,
+                12,
+                12
+            ),
+
+            new THREE.MeshBasicMaterial({
+                color: 0xbda6ff
+            })
+
+        );
+
+        node.position.copy(endPoint);
+
+        circuitGroup.add(node);
+
+        circuitNodes.push(node);
+
+    });
+
+
+    /* ==================================================
+       17. ENERGY FIELD
+    ================================================== */
+
+    const energyField = new THREE.Mesh(
+
+        new THREE.TorusGeometry(
+            2.15,
+            0.009,
+            8,
+            120
+        ),
+
+        new THREE.MeshBasicMaterial({
+
+            color: 0x8055ff,
+
+            transparent: true,
+
+            opacity: 0.35
+
+        })
+
+    );
+
+    energyField.rotation.x = Math.PI / 2.4;
+
+    energyField.position.z = -0.8;
+
+    scene.add(energyField);
+
+
+    /* ==================================================
+       18. EXPLODED VIEW CONTROLLER
+    ================================================== */
+
+    let exploded = false;
+
+    let explosionProgress = 0;
+
+    let targetRingScale = 1;
+
+
+    function setExplodedView(state) {
+
+        exploded = state;
+
+        if (exploreButton) {
+
+            exploreButton.setAttribute(
+                "aria-pressed",
+                String(exploded)
+            );
+
+        }
+
+
+        if (buttonText) {
+
+            buttonText.textContent = exploded
+
+                ? "Reset Motor Assembly"
+
+                : "Explore Motor Components";
+
+        }
+
+
+        if (componentPanel) {
+
+            componentPanel.hidden = !exploded;
+
+        }
+
+
+        stage.classList.toggle(
+            "is-exploded",
+            exploded
+        );
+
+        targetRingScale = exploded ? 1.18 : 1;
+
     }
-);
 
-let componentInfo;
 
-const engineeringUI = createEngineeringUI({
-    explorer: motorExplorer,
-    onLabelsVisibilityChange: function (visible) {
-        componentInfo.setLabelsVisible(visible);
+    if (exploreButton) {
+
+        exploreButton.addEventListener(
+            "click",
+            function () {
+
+                setExplodedView(!exploded);
+
+            }
+        );
+
     }
-});
-
-componentInfo = createComponentInfo({
-    container: container,
-    camera: camera,
-    components: motorComponents,
-    onSelect: engineeringUI.showComponentInfo
-});
 
 
-/* =========================================
-   11. RESPONSIVE RESIZE
-========================================= */
+    /* ==================================================
+       19. POINTER INTERACTION
+    ================================================== */
 
-const resizeObserver = new ResizeObserver(function () {
+    let targetRotationY = -0.35;
 
-    const width = container.clientWidth;
-    const height = container.clientHeight;
-
-    if (!width || !height) return;
-
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(width, height);
-
-});
-
-resizeObserver.observe(container);
+    let targetRotationX = 0.25;
 
 
-/* =========================================
-   12. ANIMATION LOOP
-========================================= */
-
-const clock = new THREE.Clock();
-
-function animate() {
-
-    requestAnimationFrame(animate);
-
-    const delta = Math.min(clock.getDelta(), 0.05);
-    const elapsed = clock.elapsedTime;
-
-    motorExplorer.update(delta, container.clientWidth);
-    componentInfo.update();
+    const supportsFinePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
 
 
-    // FLOATING PARTICLE ANIMATION
+    if (supportsFinePointer) {
 
-    electricalParticles.rotation.y = elapsed * 0.035;
-    electricalParticles.rotation.x =
-        Math.sin(elapsed * 0.2) * 0.08;
+        container.addEventListener(
+            "pointermove",
+            function (event) {
 
-
-    // CIRCUIT LIGHT PULSE
-
-    circuitMaterial.opacity =
-        0.30 + Math.sin(elapsed * 1.8) * 0.15;
+                const rect =
+                    container.getBoundingClientRect();
 
 
-    // ENERGY FIELD ROTATION
+                const mouseX =
+                    ((event.clientX - rect.left) / rect.width) * 2 - 1;
 
-    energyField.rotation.z = elapsed * 0.12;
-
-    energyField.material.opacity =
-        0.25 + Math.sin(elapsed * 2) * 0.12;
-
-
-    // Smooth motor interaction
-
-    motor.rotation.y +=
-        (targetRotationY - motor.rotation.y) * 0.04;
-
-    motor.rotation.x +=
-        (targetRotationX - motor.rotation.x) * 0.04;
+                const mouseY =
+                    ((event.clientY - rect.top) / rect.height) * 2 - 1;
 
 
-    // Central shaft rotation
+                targetRotationY = -0.35 + mouseX * 0.45;
 
-    shaftGroup.rotation.x = elapsed * 1.8;
+                targetRotationX = 0.25 + mouseY * 0.25;
 
-
-    // Energy ring animation
-
-    energyRings.rotation.x = elapsed * 0.15;
-
-    energyRings.rotation.z = Math.sin(elapsed * 0.5) * 0.08;
+            }
+        );
 
 
-    // Dynamic purple lighting
+        container.addEventListener(
+            "pointerleave",
+            function () {
 
-    purpleLight.intensity =
-        30 + Math.sin(elapsed * 1.5) * 8;
+                targetRotationY = -0.35;
+
+                targetRotationX = 0.25;
+
+            }
+        );
+
+    }
 
 
-    renderer.render(scene, camera);
+    /* ==================================================
+       20. RESPONSIVE RESIZE
+    ================================================== */
+
+    function resizeScene() {
+
+        const width = container.clientWidth;
+
+        const height = container.clientHeight;
+
+        if (!width || !height) return;
+
+
+        camera.aspect = width / height;
+
+        camera.updateProjectionMatrix();
+
+
+        renderer.setSize(
+            width,
+            height
+        );
+
+
+        renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio || 1, 1.5)
+        );
+
+    }
+
+
+    const resizeObserver = new ResizeObserver(
+        resizeScene
+    );
+
+    resizeObserver.observe(container);
+
+
+    /* ==================================================
+       21. MAIN ANIMATION LOOP
+    ================================================== */
+
+    const clock = new THREE.Clock();
+
+    let animationFrame;
+
+
+    function animate() {
+
+        animationFrame = requestAnimationFrame(animate);
+
+
+        const delta = Math.min(
+            clock.getDelta(),
+            0.05
+        );
+
+        const elapsed = clock.elapsedTime;
+
+
+        /* ---------------------------------------------
+           EXPLOSION INTERPOLATION
+        --------------------------------------------- */
+
+        const desiredProgress = exploded ? 1 : 0;
+
+        explosionProgress = THREE.MathUtils.damp(
+
+            explosionProgress,
+
+            desiredProgress,
+
+            6,
+
+            delta
+
+        );
+
+
+        explodedParts.forEach(part => {
+
+            part.object.position.lerpVectors(
+
+                part.originalPosition,
+
+                part.explodedPosition,
+
+                explosionProgress
+
+            );
+
+        });
+
+
+        /* ---------------------------------------------
+           HOUSING TRANSPARENCY
+        --------------------------------------------- */
+
+        housingMaterial.opacity = THREE.MathUtils.lerp(
+
+            1,
+
+            0.22,
+
+            explosionProgress
+
+        );
+
+        housingMaterial.depthWrite =
+            explosionProgress < 0.1;
+
+
+        /* ---------------------------------------------
+           ENERGY RINGS
+        --------------------------------------------- */
+
+        const currentRingScale = THREE.MathUtils.damp(
+
+            energyRings.scale.x,
+
+            targetRingScale,
+
+            5,
+
+            delta
+
+        );
+
+        energyRings.scale.setScalar(currentRingScale);
+
+        energyRings.position.z = THREE.MathUtils.damp(
+
+            energyRings.position.z,
+
+            exploded ? 0.25 : 0,
+
+            5,
+
+            delta
+
+        );
+
+        energyRings.rotation.x = Math.PI / 2;
+
+        energyRings.rotation.z = elapsed * 0.15;
+
+
+        /* ---------------------------------------------
+           ROTATING SHAFT AND ROTOR
+        --------------------------------------------- */
+
+        shaftGroup.rotation.x = elapsed * 1.8;
+
+        rotorGroup.rotation.x = elapsed * 0.7;
+
+
+        /* ---------------------------------------------
+           MOTOR POINTER ROTATION
+        --------------------------------------------- */
+
+        motor.rotation.y = THREE.MathUtils.damp(
+
+            motor.rotation.y,
+
+            targetRotationY,
+
+            4,
+
+            delta
+
+        );
+
+
+        motor.rotation.x = THREE.MathUtils.damp(
+
+            motor.rotation.x,
+
+            targetRotationX,
+
+            4,
+
+            delta
+
+        );
+
+
+        /* ---------------------------------------------
+           PARTICLES
+        --------------------------------------------- */
+
+        electricalParticles.rotation.y =
+            elapsed * 0.035;
+
+        electricalParticles.rotation.x =
+            Math.sin(elapsed * 0.2) * 0.08;
+
+
+        /* ---------------------------------------------
+           CIRCUIT LIGHT PULSE
+        --------------------------------------------- */
+
+        circuitMaterial.opacity =
+
+            0.30 + Math.sin(elapsed * 1.8) * 0.15;
+
+
+        /* ---------------------------------------------
+           ENERGY FIELD
+        --------------------------------------------- */
+
+        energyField.rotation.z =
+            elapsed * 0.12;
+
+        energyField.material.opacity =
+
+            0.25 + Math.sin(elapsed * 2) * 0.12;
+
+
+        purpleLight.intensity =
+
+            30 + Math.sin(elapsed * 1.5) * 8;
+
+
+        /* ---------------------------------------------
+           RENDER
+        --------------------------------------------- */
+
+        renderer.render(
+            scene,
+            camera
+        );
+
+    }
+
+
+    animate();
+
+
+    /* ==================================================
+       22. CLEANUP
+    ================================================== */
+
+    window.addEventListener(
+        "pagehide",
+        function () {
+
+            cancelAnimationFrame(animationFrame);
+
+            resizeObserver.disconnect();
+
+            renderer.dispose();
+
+            particleGeometry.dispose();
+
+            particleMaterial.dispose();
+
+        },
+        { once: true }
+    );
+
+
+    console.log(
+        "Pinki Engineering Explorer initialized successfully."
+    );
 
 }
-
-animate();
-
-console.log("Pinki Engineering 3D Scene Initialized");
