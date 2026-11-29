@@ -39,3 +39,5 @@ assets/engineering/images/
 # Public, user-approved optimized portfolio image derivatives
 !assets/images/portfolio/
 !assets/images/portfolio/*.webp
+# Private portfolio photographs
+/assets/images/portfolio/
