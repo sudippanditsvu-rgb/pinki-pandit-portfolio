@@ -9,6 +9,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const menuToggle = document.getElementById("menuToggle");
     const themeToggle = document.getElementById("themeToggle");
     const navLinks = document.getElementById("navLinks");
+    const backToTop = document.getElementById("backToTop");
+    const heroSection = document.getElementById("home");
     const navItems = document.querySelectorAll(".nav-link");
     const sections = document.querySelectorAll("main section[id]");
 
@@ -63,6 +65,15 @@ document.addEventListener("DOMContentLoaded", function () {
         if (header) header.classList.toggle("scrolled", window.scrollY > 20);
     }
 
+    function updateBackToTop() {
+        if (!backToTop || !heroSection) return;
+
+        const isVisible = heroSection.getBoundingClientRect().bottom <= 0;
+        backToTop.classList.toggle("is-visible", isVisible);
+        backToTop.setAttribute("aria-hidden", String(!isVisible));
+        backToTop.tabIndex = isVisible ? 0 : -1;
+    }
+
     function setActiveLink(sectionId) {
         navItems.forEach(function (link) {
             const isActive = link.getAttribute("href") === "#" + sectionId;
@@ -93,7 +104,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateBackToTop();
+    window.addEventListener("scroll", function () {
+        updateHeader();
+        updateBackToTop();
+    }, { passive: true });
+
+    if (backToTop) {
+        backToTop.addEventListener("click", function () {
+            const prefersReducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? "auto" : "smooth"
+            });
+        });
+    }
 
     if (themeToggle) {
         const savedTheme = localStorage.getItem("pinki-theme");

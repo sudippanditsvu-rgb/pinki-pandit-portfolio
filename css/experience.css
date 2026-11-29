@@ -1,5 +1,10 @@
 .experience-section {
+    --section-image: url("../assets/images/portfolio/team-leading.webp");
     background: linear-gradient(180deg, rgba(34, 39, 64, 0.38), transparent);
+}
+
+.expertise-section {
+    --section-image: url("../assets/images/portfolio/factory-03.webp");
 }
 
 .experience-container {

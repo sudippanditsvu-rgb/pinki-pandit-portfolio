@@ -35,3 +35,7 @@ assets/engineering/images/
 *.mp4
 *.mov
 *.pdf
+
+# Public, user-approved optimized portfolio image derivatives
+!assets/images/portfolio/
+!assets/images/portfolio/*.webp

@@ -317,6 +317,24 @@
     box-shadow: 0 14px 36px rgba(48, 34, 79, 0.06);
 }
 
+:root[data-theme="light"] .achievements-section .achievement-card:nth-child(1) {
+    background-image:
+        linear-gradient(145deg, rgba(250, 248, 253, 0.92), rgba(250, 248, 253, 0.82)),
+        url("../assets/images/portfolio/factory-06.webp");
+}
+
+:root[data-theme="light"] .achievements-section .achievement-card:nth-child(2) {
+    background-image:
+        linear-gradient(145deg, rgba(250, 248, 253, 0.92), rgba(250, 248, 253, 0.82)),
+        url("../assets/images/portfolio/factory-07.webp");
+}
+
+:root[data-theme="light"] .achievements-section .achievement-card:nth-child(3) {
+    background-image:
+        linear-gradient(145deg, rgba(250, 248, 253, 0.92), rgba(250, 248, 253, 0.82)),
+        url("../assets/images/portfolio/factory-08.webp");
+}
+
 :root[data-theme="light"] .achievement-icon {
     background: rgba(93, 59, 174, 0.1);
     color: #452C83;

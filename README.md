@@ -16,6 +16,8 @@ Then visit `http://localhost:5500`.
 
 ## Privacy
 
-Do not publish the resume, personal photographs, workplace photographs,
-employee information or certificates. Local private files must remain outside
-Git-tracked directories or in ignored private folders.
+The source images in `assets/engineering/images/` remain local and ignored.
+Only user-approved, optimized derivatives in `assets/images/portfolio/` are
+intended for public display. Anything displayed on a public website can be
+saved, copied from browser tools, or captured in a screenshot; the site cannot
+guarantee download prevention.

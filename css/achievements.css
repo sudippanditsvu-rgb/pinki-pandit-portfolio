@@ -1,5 +1,29 @@
 .achievements-section {
+    --section-image: url("../assets/images/portfolio/factory-04.webp");
     background: rgba(34, 39, 64, 0.18);
+}
+
+.achievements-section .achievement-card:nth-child(1) {
+    background-image:
+        linear-gradient(145deg, rgba(25, 29, 48, 0.92), rgba(25, 29, 48, 0.82)),
+        url("../assets/images/portfolio/factory-06.webp");
+}
+
+.achievements-section .achievement-card:nth-child(2) {
+    background-image:
+        linear-gradient(145deg, rgba(25, 29, 48, 0.92), rgba(25, 29, 48, 0.82)),
+        url("../assets/images/portfolio/factory-07.webp");
+}
+
+.achievements-section .achievement-card:nth-child(3) {
+    background-image:
+        linear-gradient(145deg, rgba(25, 29, 48, 0.92), rgba(25, 29, 48, 0.82)),
+        url("../assets/images/portfolio/factory-08.webp");
+}
+
+.achievements-section .achievement-card {
+    background-position: center;
+    background-size: cover;
 }
 
 .achievements-container {
@@ -50,4 +74,35 @@
     border-radius: 10px;
     color: #888AA1;
     font-size: 11px;
+}
+
+.education-section {
+    --section-image: url("../assets/images/portfolio/factory-05.webp");
+}
+
+.education-section::after {
+    content: "";
+    position: absolute;
+    right: 3%;
+    bottom: 0;
+    z-index: 0;
+    width: min(38vw, 440px);
+    height: 90%;
+    background: url("../assets/images/portfolio/college-cutout.webp") center bottom / contain no-repeat;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.contact-section {
+    --section-image: url("../assets/images/portfolio/factory-09.webp");
+}
+
+.diploma-card {
+    position: relative;
+}
+
+.diploma-certificate {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }

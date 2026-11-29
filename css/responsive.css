@@ -195,3 +195,168 @@
         left: -25px;
     }
 }
+
+@media (min-width: 1101px) {
+    :root[data-theme="light"] .photo-backed::before {
+        opacity: 0.09;
+    }
+
+    :root[data-theme="light"] .education-section::after {
+        opacity: 0.1;
+    }
+
+    .hero {
+        height: 100vh;
+        min-height: 640px;
+        padding: clamp(88px, 10vh, 116px) 8% 24px !important;
+        overflow: clip;
+    }
+
+    .hero-visual {
+        height: min(52vh, 470px);
+    }
+
+    .portrait-card {
+        width: 205px;
+        height: min(50vh, 450px);
+    }
+
+    .hero-stats {
+        margin-top: 22px;
+    }
+
+    .stat-item {
+        padding: 14px 12px;
+    }
+
+    .engineering-lab {
+        min-height: 100vh;
+        padding: 48px 8% !important;
+    }
+
+    .lab-heading {
+        margin-bottom: 20px;
+    }
+
+    .lab-eyebrow {
+        margin-bottom: 12px;
+    }
+
+    .lab-heading h2 {
+        margin-bottom: 12px;
+        font-size: clamp(34px, 4vw, 52px);
+    }
+
+    .engineering-stage {
+        height: min(52vh, 440px);
+        min-height: 340px;
+    }
+
+    .about-section {
+        padding: 56px 8% !important;
+    }
+
+    .about-container {
+        gap: clamp(32px, 3.5vw, 56px);
+    }
+
+    .about-visual {
+        min-height: min(46vh, 400px);
+    }
+
+    .about-portrait {
+        width: min(100%, 320px);
+    }
+
+    .about-content h2 {
+        margin: 14px 0;
+        font-size: clamp(32px, 3.4vw, 46px);
+    }
+
+    .about-description {
+        margin-bottom: 10px;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .about-highlights {
+        margin-top: 16px;
+    }
+
+    .highlight-item {
+        padding: 9px 0;
+    }
+
+    .about-button {
+        margin-top: 16px;
+        padding: 12px 20px;
+    }
+
+    .experience-section {
+        padding-block: 52px !important;
+    }
+
+    .experience-heading h2,
+    .achievements-heading h2,
+    .expertise-heading h2,
+    .education-heading h2,
+    .contact-heading h2 {
+        font-size: clamp(34px, 3.8vw, 50px);
+    }
+
+    .timeline-item {
+        padding: 22px;
+    }
+
+    .responsibility-grid {
+        gap: 6px 10px;
+        margin: 14px 0;
+    }
+
+    .responsibility-grid li {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .skill-tags {
+        gap: 6px;
+    }
+
+    .skill-tags span {
+        padding: 6px 9px;
+    }
+
+    .achievements-container {
+        gap: 28px;
+    }
+
+    .achievement-card {
+        min-height: 180px;
+        padding: 22px;
+    }
+
+    .education-section .education-container {
+        grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+        align-items: center;
+        gap: 36px;
+    }
+
+    .education-section .achievement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .education-card {
+        min-height: 300px;
+    }
+
+    .diploma-certificate {
+        width: 100%;
+        margin-top: 16px;
+        aspect-ratio: 1.38;
+        object-fit: cover;
+        border: 1px solid rgba(167, 139, 250, 0.24);
+        border-radius: 12px;
+        opacity: 0.86;
+    }
+}

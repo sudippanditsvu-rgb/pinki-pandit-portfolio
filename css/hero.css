@@ -1,4 +1,5 @@
-﻿   DAY 2 - HERO SECTION
+﻿/* =========================================
+   DAY 2 - HERO SECTION
    STEP A: MAIN LAYOUT
 ========================================= */
 
@@ -706,6 +707,19 @@
     animation: floatingCard 4s ease-in-out infinite;
 }
 
+.hero-visual > .floating-label {
+    z-index: 4;
+    max-width: 190px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, translate 0.25s ease;
+}
+
+.hero-visual > .floating-label:hover {
+    border-color: rgba(196, 178, 255, 0.8);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35),
+        0 0 24px rgba(118, 85, 217, 0.3);
+    translate: 0 -4px;
+}
+
 .floating-label strong {
     display: block;
 
@@ -742,12 +756,12 @@
 
 .label-top {
     top: 90px;
-    right: -15px;
+    right: -70px;
 }
 
 .label-bottom {
     bottom: 90px;
-    left: -35px;
+    left: -70px;
 
     animation-delay: 1.5s;
 }
@@ -860,13 +874,46 @@
     }
 
     .label-top {
-        right: -5px;
+        right: -35px;
     }
 
     .label-bottom {
-        left: -5px;
+        left: -35px;
     }
 
+    .hero-visual > .floating-label {
+        max-width: 135px;
+        padding: 10px 11px;
+        gap: 8px;
+    }
+
+    .hero-visual > .floating-label .label-icon {
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .hero-visual > .floating-label strong {
+        font-size: 12px;
+    }
+
+    .hero-visual > .floating-label small {
+        font-size: 9px;
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+    .label-top {
+        right: -48px;
+    }
+
+    .label-bottom {
+        left: -48px;
+    }
 }
 
 
@@ -974,6 +1021,10 @@
     .floating-label {
         gap: 7px;
         padding: 8px 9px;
+    }
+
+    .hero-visual > .floating-label {
+        max-width: 145px;
     }
 
     .floating-label strong {
