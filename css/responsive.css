@@ -1,142 +1,166 @@
+/* =========================================
+   COMPLETE MOBILE & TABLET RESPONSIVENESS
+========================================= */
+
 @media (max-width: 1100px) {
     section {
-        padding-inline: 6%;
+        padding-inline: 5%;
     }
 
-    .experience-container {
-        grid-template-columns: 1fr;
-    }
-
-    .achievement-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .hero-container {
+        gap: 32px;
     }
 }
 
-@media (max-width: 1000px) {
-    .header {
-        padding-inline: 5%;
-        z-index: 1000;
+@media (max-width: 900px) {
+    .hero {
+        padding: 115px 5% 40px !important;
+        min-height: auto;
     }
 
-    .menu-toggle {
-        display: block;
-        z-index: 1002;
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
     }
 
-    .nav-contact {
-        display: none;
+    .hero-content {
+        margin: auto;
+        max-width: 100%;
     }
 
-    .nav-links {
-        z-index: 1001;
-        position: absolute;
-        top: 72px;
-        left: 5%;
-        width: 90%;
-        max-height: calc(100vh - 88px);
-        overflow-y: auto;
+    .hero-eyebrow {
+        justify-content: center;
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    .hero-role,
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-description {
+        margin-inline: auto;
+    }
+
+    .hero-visual {
+        height: 410px;
+        max-width: 380px;
+    }
+
+    .portrait-card {
+        width: 185px;
+        height: 390px;
+    }
+
+    .orbit-track {
+        width: 300px;
+        height: 220px;
+        margin: -110px 0 0 -150px;
+    }
+
+    .orbit-production {
+        width: 240px;
+        height: 330px;
+        margin: -165px 0 0 -120px;
+    }
+
+    .label-top {
+        top: 10px;
+        right: -5px;
+    }
+
+    .label-bottom {
+        bottom: 10px;
+        left: -5px;
+    }
+
+    .lab-header-flex {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0;
-        padding: 12px 20px;
-        background: rgba(25, 29, 48, 0.98);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 16px;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-10px);
-        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
     }
 
-    .nav-links.active {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-
-    .nav-links li {
+    .lab-telemetry-card {
         width: 100%;
-    }
-
-    .nav-link {
-        display: block;
-        width: 100%;
-        padding: 12px 0;
-        font-size: 14px;
-    }
-
-    .theme-toggle {
-        margin-left: auto;
-        margin-right: 12px;
-    }
-
-    .navbar {
         min-width: 0;
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 640px) {
     section {
-        padding: 72px 5%;
+        padding: 68px 5%;
     }
 
-    .responsibility-grid,
-    .achievement-grid {
-        grid-template-columns: 1fr;
+    .navbar {
+        gap: 8px;
     }
 
-    .career-timeline::before {
-        left: 10px;
+    .logo img {
+        width: 94px;
+        height: 36px;
     }
 
-    .timeline-item {
-        margin-left: 32px;
-        padding: 20px;
+    .hero-title {
+        font-size: clamp(48px, 14vw, 68px);
+        letter-spacing: -2px;
     }
 
-    .timeline-item::before {
-        left: -29px;
-        width: 10px;
-        height: 10px;
+    .hero-specialization {
+        font-size: 12px;
+        letter-spacing: 1.5px;
     }
 
-    .stage-controls {
-        flex-wrap: wrap;
-    }
-
-    .about-section {
-        padding: 72px 5% !important;
-    }
-
-    .about-container {
-        grid-template-columns: 1fr;
-        gap: 36px;
-    }
-
-    .about-visual {
-        min-height: 330px;
+    .hero-buttons {
+        flex-direction: column;
         width: 100%;
-        overflow: hidden;
     }
 
-    .about-card {
-        width: min(330px, calc(100vw - 48px));
-        min-height: 300px;
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
     }
 
-    .orbit-one {
-        width: min(360px, calc(100vw - 56px));
-        height: min(360px, calc(100vw - 56px));
+    .hero-visual {
+        height: 360px;
+        max-width: 100%;
     }
 
-    .orbit-two {
-        width: min(410px, calc(100vw - 32px));
-        height: min(410px, calc(100vw - 32px));
+    .portrait-card {
+        width: 165px;
+        height: 345px;
+    }
+
+    .floating-label {
+        padding: 8px 11px;
+        gap: 8px;
+    }
+
+    .floating-label strong {
+        font-size: 11px;
+    }
+
+    .floating-label small {
+        font-size: 9px;
+    }
+
+    .label-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+
+    .orbit-track {
+        display: none;
     }
 
     .hero-stats {
-        width: 100%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-radius: 16px;
+    }
+
+    .stat-item {
+        padding: 16px 8px;
     }
 
     .stat-item:nth-child(2)::after {
@@ -144,219 +168,94 @@
     }
 
     .stat-item:nth-child(-n + 2) {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: 1px solid var(--border);
     }
 
-    .engineering-stage {
-        height: clamp(360px, 70vw, 470px);
+    .stat-number {
+        font-size: 18px;
     }
 
-    .orbit-track .floating-label {
-        max-width: 118px;
-    }
-
-    .orbit-experience .floating-label {
-        transform: translate(-50%, -50%) translate(-105px, 0);
-    }
-
-    .orbit-production .floating-label {
-        transform: translate(-50%, -50%) translate(0, 100px);
-    }
-
-    .portrait-glow,
-    .stage-glow {
-        max-width: calc(100vw - 32px);
-        max-height: calc(100vw - 32px);
-    }
-}
-
-@media (max-width: 380px) {
-    section {
-        padding-inline: 16px;
-    }
-
-    .orbit-experience .floating-label {
-        transform: translate(-50%, -50%) translate(-105px, 0);
-    }
-
-    .orbit-production .floating-label {
-        transform: translate(-50%, -50%) translate(0, 85px);
-    }
-
-    .timeline-item {
-        margin-left: 24px;
-    }
-
-    .career-timeline::before {
-        left: 6px;
-    }
-
-    .timeline-item::before {
-        left: -25px;
-    }
-}
-
-@media (min-width: 1101px) {
-    :root[data-theme="light"] .photo-backed::before {
-        opacity: 0.09;
-    }
-
-    :root[data-theme="light"] .education-section::after {
-        opacity: 0.1;
-    }
-
-    .hero {
-        height: 100vh;
-        min-height: 640px;
-        padding: clamp(88px, 10vh, 116px) 8% 24px !important;
-        overflow: clip;
-    }
-
-    .hero-visual {
-        height: min(52vh, 470px);
-    }
-
-    .portrait-card {
-        width: 205px;
-        height: min(50vh, 450px);
-    }
-
-    .hero-stats {
-        margin-top: 22px;
-    }
-
-    .stat-item {
-        padding: 14px 12px;
-    }
-
+    /* 3D LAB MOBILE */
     .engineering-lab {
-        min-height: 100vh;
-        padding: 48px 8% !important;
-    }
-
-    .lab-heading {
-        margin-bottom: 20px;
-    }
-
-    .lab-eyebrow {
-        margin-bottom: 12px;
-    }
-
-    .lab-heading h2 {
-        margin-bottom: 12px;
-        font-size: clamp(34px, 4vw, 52px);
+        padding: 68px 5% !important;
     }
 
     .engineering-stage {
-        height: min(52vh, 440px);
-        min-height: 340px;
+        height: 410px;
+        border-radius: 20px;
     }
 
+    .stage-label-top {
+        top: 14px;
+        left: 14px;
+        font-size: 9px;
+    }
+
+    .stage-controls {
+        bottom: 14px;
+        width: calc(100% - 24px);
+        flex-wrap: wrap;
+    }
+
+    .exploded-toggle,
+    .reset-view {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .component-info-panel {
+        top: auto;
+        bottom: 66px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        padding: 16px;
+    }
+
+    .component-label {
+        font-size: 9px;
+        padding: 4px 7px;
+    }
+
+    /* ABOUT & TIMELINE MOBILE */
     .about-section {
-        padding: 56px 8% !important;
-    }
-
-    .about-container {
-        gap: clamp(32px, 3.5vw, 56px);
+        padding: 68px 5% !important;
     }
 
     .about-visual {
-        min-height: min(46vh, 400px);
-    }
-
-    .about-portrait {
-        width: min(100%, 320px);
-    }
-
-    .about-content h2 {
-        margin: 14px 0;
-        font-size: clamp(32px, 3.4vw, 46px);
-    }
-
-    .about-description {
-        margin-bottom: 10px;
-        font-size: 13px;
-        line-height: 1.65;
-    }
-
-    .about-highlights {
-        margin-top: 16px;
-    }
-
-    .highlight-item {
-        padding: 9px 0;
-    }
-
-    .about-button {
-        margin-top: 16px;
-        padding: 12px 20px;
-    }
-
-    .experience-section {
-        padding-block: 52px !important;
-    }
-
-    .experience-heading h2,
-    .achievements-heading h2,
-    .expertise-heading h2,
-    .education-heading h2,
-    .contact-heading h2 {
-        font-size: clamp(34px, 3.8vw, 50px);
-    }
-
-    .timeline-item {
-        padding: 22px;
-    }
-
-    .responsibility-grid {
-        gap: 6px 10px;
-        margin: 14px 0;
-    }
-
-    .responsibility-grid li {
-        padding: 8px 10px;
-        font-size: 12px;
-    }
-
-    .skill-tags {
-        gap: 6px;
-    }
-
-    .skill-tags span {
-        padding: 6px 9px;
-    }
-
-    .achievements-container {
-        gap: 28px;
-    }
-
-    .achievement-card {
-        min-height: 180px;
-        padding: 22px;
-    }
-
-    .education-section .education-container {
-        grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
-        align-items: center;
-        gap: 36px;
-    }
-
-    .education-section .achievement-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .education-card {
         min-height: 300px;
     }
 
-    .diploma-certificate {
-        width: 100%;
-        margin-top: 16px;
-        aspect-ratio: 1.38;
-        object-fit: cover;
-        border: 1px solid rgba(167, 139, 250, 0.24);
-        border-radius: 12px;
-        opacity: 0.86;
+    .about-portrait {
+        width: 250px;
+    }
+
+    .orbit-one {
+        width: 290px;
+        height: 290px;
+    }
+
+    .orbit-two {
+        width: 325px;
+        height: 325px;
+    }
+
+    .career-timeline::before {
+        left: 8px;
+    }
+
+    .timeline-item {
+        margin-left: 26px;
+        padding: 18px;
+    }
+
+    .timeline-item::before {
+        left: -24px;
+        width: 10px;
+        height: 10px;
+    }
+
+    .contact-card-modern {
+        padding: 22px;
     }
 }

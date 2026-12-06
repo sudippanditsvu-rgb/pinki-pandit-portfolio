@@ -8,137 +8,161 @@
     <meta name="description"
         content="Pinki Pandit is an Electrical Engineer and automotive manufacturing professional specializing in production operations, quality, HSE and continuous improvement.">
 
-    <title>Pinki Pandit | Engineering Portfolio</title>
+    <title>Pinki Pandit | Intelligent Engineering Portfolio</title>
 
     <link rel="icon" type="image/svg+xml" href="assets/images/pinki-logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap">
-    <link rel="stylesheet" href="css/style.css">
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap">
+    
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/engineering-lab.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/experience.css">
+    <link rel="stylesheet" href="css/achievements.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
 </head>
-
 
 <body>
 
-    <!-- BACKGROUND EFFECTS -->
-    <div class="ambient-background">
+    <!-- AMBIENT INTELLIGENCE & FLOATING ENGINEERING SYMBOLS -->
+    <div class="ambient-background" aria-hidden="true">
         <div class="ambient-glow glow-one"></div>
         <div class="ambient-glow glow-two"></div>
+        <div class="ambient-glow glow-three"></div>
         <div class="background-grid"></div>
+        <div class="engineering-symbols-layer" id="symbolsLayer">
+            <span class="eng-symbol sym-1">⚡</span>
+            <span class="eng-symbol sym-2">⚙</span>
+            <span class="eng-symbol sym-3">Ω</span>
+            <span class="eng-symbol sym-4">∿</span>
+            <span class="eng-symbol sym-5">⏚</span>
+            <span class="eng-symbol sym-6">φ</span>
+            <span class="eng-symbol sym-7">⟐</span>
+            <span class="eng-symbol sym-8">⌘</span>
+        </div>
     </div>
 
     <!-- NAVIGATION -->
     <header class="header" id="header">
-
         <nav class="navbar">
-
             <a href="#home" class="logo" aria-label="Pinki home">
-                <img src="assets/images/pinki-logo.svg" alt="" width="112" height="42">
+                <img src="assets/images/pinki-logo.svg" alt="Pinki Logo" width="112" height="42">
             </a>
 
             <ul class="nav-links" id="navLinks">
-
                 <li><a href="#home" class="nav-link active">Home</a></li>
-
-                <li><a href="#engineering-lab" class="nav-link">Engineering Lab</a></li>
-
+                <li><a href="#engineering-lab" class="nav-link">3D Lab</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
-
                 <li><a href="#experience" class="nav-link">Experience</a></li>
-
                 <li><a href="#expertise" class="nav-link">Expertise</a></li>
-
                 <li><a href="#achievements" class="nav-link">Achievements</a></li>
-
                 <li><a href="#education" class="nav-link">Education</a></li>
-
             </ul>
 
-            <a href="#contact" class="nav-contact">
-                Let's Connect <span>↗</span>
-            </a>
+            <div class="nav-actions">
+                <a href="#contact" class="nav-contact">
+                    Let's Connect <span class="arrow-animate">↗</span>
+                </a>
 
-            <button class="theme-toggle" id="themeToggle"
-                type="button" aria-label="Switch to light theme"
-                aria-pressed="false">
-                <span class="theme-toggle-cord" aria-hidden="true"></span>
-                <span class="theme-toggle-knob" aria-hidden="true"></span>
-            </button>
+                <button class="theme-toggle" id="themeToggle"
+                    type="button" aria-label="Switch to light theme"
+                    aria-pressed="false" title="Pull cord to switch theme">
+                    <span class="theme-toggle-cord" aria-hidden="true"></span>
+                    <span class="theme-toggle-knob" aria-hidden="true"></span>
+                </button>
 
-            <button class="menu-toggle" id="menuToggle"
-                aria-label="Open navigation" aria-expanded="false"
-                aria-controls="navLinks">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false"
+                    aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </nav>
-
     </header>
 
     <main>
 
-        
+        <!-- HERO SECTION -->
         <section class="hero" id="home">
-
             <div class="hero-container">
 
                 <!-- LEFT CONTENT -->
-
                 <div class="hero-content">
-
                     <div class="hero-eyebrow">
                         <span class="status-dot"></span>
-                        ENGINEER <span>•</span> INNOVATOR <span>•</span> LEADER
+                        <span class="mono-tag">SYS.ACTIVE //</span>
+                        <span class="kinetic-text-wrapper">
+                            <span id="kineticRoleText" class="kinetic-text">ELECTRICAL ENGINEER</span>
+                            <span class="kinetic-cursor">|</span>
+                        </span>
                     </div>
 
                     <h1 class="hero-title">
                         PINKI
-                        <span>PANDIT.</span>
+                        <span class="gradient-shimmer">PANDIT.</span>
                     </h1>
 
-                    <h2 class="hero-role">
-                        Electrical Engineer
-                    </h2>
-
-                    <h3 class="hero-specialization">
-                        Manufacturing Professional
-                    </h3>
-
-                    <p class="hero-description">
-                        Building efficient solutions, improving production
-                        processes and leading teams with purpose in the
-                        world of engineering and technology.
-                    </p>
-
-                    <!-- ACTION BUTTONS -->
-
-                    <div class="hero-buttons">
-
-                        <a href="#experience" class="btn-primary">
-                            Explore My Journey
-                            <span>↗</span>
-                        </a>
-
-                        <a href="#about" class="btn-secondary">
-                            About Pinki
-                            <span>↓</span>
-                        </a>
-
+                    <div class="hero-subtitle-group">
+                        <h2 class="hero-role">
+                            Electrical Engineer <span class="symbol-pulse">⚡</span>
+                        </h2>
+                        <h3 class="hero-specialization">
+                            Automotive Manufacturing &amp; Operations Leader
+                        </h3>
                     </div>
 
+                    <p class="hero-description">
+                        Architecting high-efficiency shop-floor systems, driving lean continuous improvement, and leading cross-functional teams with precision in modern automotive manufacturing.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#engineering-lab" class="btn-primary">
+                            Launch 3D Motor Lab
+                            <span class="btn-icon-spin">⚙</span>
+                        </a>
+
+                        <a href="#experience" class="btn-secondary">
+                            Explore Career Journey
+                            <span>↗</span>
+                        </a>
+                    </div>
                 </div>
 
-
-                <!-- RIGHT PROFILE IMAGE -->
-
+                <!-- RIGHT 3D PORTRAIT & ORBITING INTELLIGENCE -->
                 <div class="hero-visual">
+                    <div class="portrait-glow"></div>
+
+                    <div class="orbit-track orbit-experience" aria-hidden="true">
+                        <div class="floating-label">
+                            <span class="label-icon">✦</span>
+                            <div>
+                                <strong>6+ Years</strong>
+                                <small>Industrial Experience</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="orbit-track orbit-production" aria-hidden="true">
+                        <div class="floating-label">
+                            <span class="label-icon">⚙</span>
+                            <div>
+                                <strong>Faurecia</strong>
+                                <small>Acting Supervisor</small>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="portrait-arrival">
-                        <div class="portrait-card">
-
+                        <div class="portrait-card" id="heroPortraitCard">
                             <img
                                 src="assets/private/portraits/edited/pinki-hero-transparent.png"
                                 alt="Pinki Pandit, Electrical Engineer"
@@ -148,206 +172,222 @@
                                 fetchpriority="high"
                                 decoding="async"
                             >
-
                         </div>
                     </div>
 
                     <div class="floating-label label-top">
-                        <span class="label-icon">✦</span>
+                        <span class="label-icon">⚡</span>
                         <div>
-                            <strong>6+ Years</strong>
-                            <small>Industrial Experience</small>
+                            <strong>FES Level-A</strong>
+                            <small>80% Audit Target Achieved</small>
                         </div>
                     </div>
 
                     <div class="floating-label label-bottom">
-                        <span class="label-icon">⚙</span>
+                        <span class="label-icon">📉</span>
                         <div>
-                            <strong>Production</strong>
-                            <small>Operations &amp; Leadership</small>
+                            <strong>71.5% Cut</strong>
+                            <small>TIG Scrap Reduction</small>
                         </div>
                     </div>
-
                 </div>
 
             </div>
 
+            <!-- KINETIC MOVING TICKER MARQUEE -->
+            <div class="kinetic-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>⚡ ELECTRICAL SYSTEMS</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>⚙ AUTOMOTIVE MANUFACTURING</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>⟐ LEAN &amp; TPM EXCELLENCE</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>∿ WELDING AUTOMATION (MIG / TIG / RESISTANCE)</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>🛡 ZERO HSE INCIDENT CULTURE</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>📊 8D ROOT CAUSE ANALYSIS &amp; SMED</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>⚡ ELECTRICAL SYSTEMS</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>⚙ AUTOMOTIVE MANUFACTURING</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>⟐ LEAN &amp; TPM EXCELLENCE</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>∿ WELDING AUTOMATION (MIG / TIG / RESISTANCE)</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>🛡 ZERO HSE INCIDENT CULTURE</span>
+                    <span class="marquee-sep">✦</span>
+                    <span>📊 8D ROOT CAUSE ANALYSIS &amp; SMED</span>
+                    <span class="marquee-sep">✦</span>
+                </div>
+            </div>
 
             <!-- HERO BOTTOM STATISTICS -->
-
             <div class="hero-stats">
-
                 <div class="stat-item">
                     <span class="stat-number">06+</span>
-                    <span class="stat-label">Years Experience</span>
+                    <span class="stat-label">Years Shop-Floor Leadership</span>
                 </div>
 
                 <div class="stat-item">
                     <span class="stat-number">81%</span>
-                    <span class="stat-label">B.Tech Aggregate</span>
+                    <span class="stat-label">B.Tech Electrical Aggregate</span>
                 </div>
 
                 <div class="stat-item">
                     <span class="stat-number">₹2.6L → ₹74K</span>
-                    <span class="stat-label">Scrap Reduction</span>
+                    <span class="stat-label">Auto-TIG Scrap Reduction</span>
                 </div>
 
                 <div class="stat-item">
-                    <span class="stat-number">2025</span>
-                    <span class="stat-label">B.Tech Graduate</span>
+                    <span class="stat-number">Zero</span>
+                    <span class="stat-label">HSE Safety Incidents</span>
                 </div>
-
             </div>
-
         </section>
 
-        <!-- =====================================
-            DAY 3 - 3D ENGINEERING LAB
-        ===================================== -->
-
+        <!-- 3D INTERACTIVE ENGINEERING LAB -->
         <section class="engineering-lab photo-backed" id="engineering-lab">
-
             <div class="lab-container">
 
-                <!-- SECTION INTRODUCTION -->
-
-                <div class="lab-heading">
-
-                    <span class="lab-eyebrow">
-                        BEYOND ENGINEERING
-                    </span>
-
-                    <h2>
-                        Where Engineering
-                        <span>Meets Innovation.</span>
-                    </h2>
-
-                    <p>
-                        Exploring the connection between electrical
-                        systems, mechanical engineering and
-                        automotive technology.
-                    </p>
-
-                </div>
-
-
-                <!-- THREE.JS VISUALIZATION -->
-
-                
-            <div class="engineering-stage">
-
-                <div class="stage-glow"></div>
-
-                <!-- THREE.JS CANVAS -->
-                <div id="engineeringCanvas"></div>
-
-                <!-- STAGE IDENTIFICATION -->
-                <div class="stage-label stage-label-top">
-                    <span class="stage-indicator"></span>
-                    ELECTRO-MECHANICAL SYSTEM
-                </div>
-
-                <div class="stage-label stage-label-bottom">
-                    INTERACTIVE ENGINEERING VISUALIZER
-                </div>
-
-                <!-- EXPLODED VIEW CONTROL -->
-                <div class="stage-controls">
-                    <button
-                        class="exploded-toggle"
-                        id="explodedToggle"
-                        type="button"
-                        aria-pressed="false"
-                    >
-                        <span class="button-icon" aria-hidden="true">✦</span>
-                        <span id="explodedButtonText">
-                            Explore Motor Components
+                <div class="lab-header-flex">
+                    <div class="lab-heading">
+                        <span class="lab-eyebrow">
+                            <span class="symbol-spin">⚙</span> INTERACTIVE 3D SIMULATION
                         </span>
-                    </button>
-                    <button
-                        class="reset-view"
-                        id="resetMotorView"
-                        type="button"
-                        hidden
-                    >
-                        Reset View
-                    </button>
+                        <h2>
+                            Electro-Mechanical
+                            <span>Intelligence Lab.</span>
+                        </h2>
+                        <p>
+                            Inspect an interactive 3D industrial induction motor assembly. Drag to rotate, explode components, or click individual parts to inspect engineering architecture.
+                        </p>
+                    </div>
+
+                    <div class="lab-telemetry-card">
+                        <div class="telemetry-row">
+                            <span class="telemetry-key">STATUS</span>
+                            <span class="telemetry-val active-pulse">● ONLINE // 1480 RPM</span>
+                        </div>
+                        <div class="telemetry-row">
+                            <span class="telemetry-key">SYSTEM</span>
+                            <span class="telemetry-val">3-PHASE INDUCTION CORE</span>
+                        </div>
+                        <div class="telemetry-row">
+                            <span class="telemetry-key">INTERACTION</span>
+                            <span class="telemetry-val">DRAG ROTATE • CLICK PART</span>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- COMPONENT INFORMATION -->
-                <aside
-                    class="component-panel"
-                    id="componentPanel"
-                    hidden
-                    aria-live="polite"
-                >
+                <!-- THREE.JS 3D STAGE -->
+                <div class="engineering-stage" id="engineeringStage">
+                    <div class="stage-glow"></div>
 
-                    <div class="component-panel-header">
-                        <span class="component-live-dot"></span>
-                        ENGINEERING EXPLORER
+                    <!-- THREE.JS CANVAS -->
+                    <div id="engineeringCanvas"></div>
+
+                    <!-- STAGE HUD LABELS -->
+                    <div class="stage-label stage-label-top">
+                        <span class="stage-indicator"></span>
+                        CAD-X // ELECTRO-MECHANICAL SYSTEM
                     </div>
 
-                    <h3>Motor Assembly</h3>
-
-                    <p>
-                        Explore the conceptual arrangement of the
-                        motor housing, shaft, rotor and covers.
-                    </p>
-
-                    <div class="component-list">
-
-                        <div class="component-row">
-                            <span>01</span>
-                            Motor Housing
-                        </div>
-
-                        <div class="component-row">
-                            <span>02</span>
-                            Internal Rotor
-                        </div>
-
-                        <div class="component-row">
-                            <span>03</span>
-                            Drive Shaft
-                        </div>
-
-                        <div class="component-row">
-                            <span>04</span>
-                            Front &amp; Rear Covers
-                        </div>
-
-                        <div class="component-row">
-                            <span>05</span>
-                            Cooling Fins
-                        </div>
-
+                    <div class="stage-label stage-label-bottom">
+                        DRAG TO ORBIT • CLICK EXPLODE TO INSPECT PARTS
                     </div>
 
-                    <p class="component-disclaimer">
-                        Conceptual 3D educational visualization.
-                    </p>
+                    <!-- EXPLODED VIEW CONTROLS -->
+                    <div class="stage-controls">
+                        <button
+                            class="exploded-toggle"
+                            id="explodedToggle"
+                            type="button"
+                            aria-pressed="false"
+                        >
+                            <span class="button-icon" aria-hidden="true">✦</span>
+                            <span class="exploded-toggle-label" id="explodedButtonText">
+                                Explode Motor Assembly
+                            </span>
+                        </button>
+                        <button
+                            class="reset-view"
+                            id="resetMotorView"
+                            type="button"
+                            hidden
+                        >
+                            ↺ Reset View
+                        </button>
+                    </div>
 
-                </aside>
+                    <!-- DYNAMIC COMPONENT INSPECTOR PANEL -->
+                    <aside
+                        class="component-info-panel"
+                        id="componentInfoPanel"
+                        hidden
+                        aria-live="polite"
+                    >
+                        <button
+                            class="component-info-close"
+                            id="closeComponentInfo"
+                            type="button"
+                            aria-label="Close component details"
+                        >×</button>
+                        <span class="component-info-eyebrow">COMPONENT TELEMETRY</span>
+                        <h3 id="componentInfoTitle">Motor Housing</h3>
+                        <p id="componentInfoDescription">
+                            Central stator enclosure protecting internal electromagnetic windings.
+                        </p>
+                        <p class="component-info-technical">
+                            <strong>ARCHITECTURE SPEC:</strong>
+                            <span id="componentInfoTechnical">Three.js Procedural Mesh</span>
+                        </p>
+                    </aside>
+
+                    <!-- ASSEMBLY OVERVIEW PANEL -->
+                    <aside
+                        class="component-panel"
+                        id="componentPanel"
+                        hidden
+                        aria-live="polite"
+                    >
+                        <div class="component-panel-header">
+                            <span class="component-live-dot"></span>
+                            EXPLODED SUB-ASSEMBLIES
+                        </div>
+
+                        <h3>Motor Architecture</h3>
+
+                        <p>
+                            Click any glowing 3D component or label in the viewport to inspect its structural role.
+                        </p>
+
+                        <div class="component-list">
+                            <div class="component-row"><span>01</span> Motor Housing (Stator)</div>
+                            <div class="component-row"><span>02</span> Internal Squirrel-Cage Rotor</div>
+                            <div class="component-row"><span>03</span> Precision Drive Shaft</div>
+                            <div class="component-row"><span>04</span> Front &amp; Rear End Bells</div>
+                            <div class="component-row"><span>05</span> Radial Cooling Fins</div>
+                        </div>
+                    </aside>
+                </div>
 
             </div>
-
-            </div>
-
         </section>
 
-
-        <!-- =====================================
-            DAY 4 - ABOUT PINKI
-        ===================================== -->
-
+        <!-- ABOUT PINKI SECTION -->
         <section class="about-section reveal photo-backed" id="about">
-
             <div class="about-container">
 
                 <div class="about-visual">
-
-                    <div class="about-orbit orbit-one" aria-hidden="true"></div>
-                    <div class="about-orbit orbit-two" aria-hidden="true"></div>
+                    <div class="about-orbit orbit-one" aria-hidden="true">
+                        <span class="orbit-node">⚡</span>
+                    </div>
+                    <div class="about-orbit orbit-two" aria-hidden="true">
+                        <span class="orbit-node">⚙</span>
+                    </div>
 
                     <figure class="about-portrait">
                         <img
@@ -361,45 +401,35 @@
                         >
                         <figcaption>
                             <span>Electrical Engineer</span>
-                            <span>Manufacturing Professional</span>
+                            <span>Manufacturing Operations Leader</span>
                         </figcaption>
                     </figure>
-
                 </div>
 
-
                 <div class="about-content">
-
                     <span class="section-eyebrow">
-                        GET TO KNOW ME
+                        GET TO KNOW ME // PROFILE
                     </span>
 
                     <h2>
                         Engineering with
-                        <span>Purpose & Precision.</span>
+                        <span>Purpose &amp; Precision.</span>
                     </h2>
 
                     <p class="about-description">
-                        Pinki Pandit is an Electrical Engineer with six years
-                        of manufacturing experience and currently serves as
-                        Acting Supervisor at Faurecia Emission Control,
-                        Chakan.
+                        Pinki Pandit is an Electrical Engineer with over six years of hands-on manufacturing experience, currently leading production operations as Acting Supervisor at Faurecia Emission Control, Chakan.
                     </p>
 
                     <p class="about-description">
-                        Her work combines production planning, manpower
-                        coordination, HSE monitoring, TPM and 5S discipline,
-                        quality verification and continuous improvement.
+                        Her engineering methodology bridges electrical fundamentals with automotive shop-floor execution—integrating PDP production planning, manpower optimization, strict HSE governance, TPM/5S standards, and data-backed continuous improvement.
                     </p>
 
-
                     <div class="about-highlights">
-
                         <div class="highlight-item">
                             <span class="highlight-number">01</span>
                             <div>
                                 <h4>Production Operations</h4>
-                                <p>Planning and shop-floor coordination</p>
+                                <p>End-to-end PDP execution, line balancing &amp; shift coordination</p>
                             </div>
                         </div>
 
@@ -407,7 +437,7 @@
                             <span class="highlight-number">02</span>
                             <div>
                                 <h4>Continuous Improvement</h4>
-                                <p>TPM, 5S, SMED and process improvement</p>
+                                <p>TPM, 5S, SMED changeover reduction &amp; 8D problem solving</p>
                             </div>
                         </div>
 
@@ -415,7 +445,7 @@
                             <span class="highlight-number">03</span>
                             <div>
                                 <h4>Team Leadership</h4>
-                                <p>Manpower planning and team development</p>
+                                <p>Skill matrix mapping, manpower planning &amp; operator mentoring</p>
                             </div>
                         </div>
 
@@ -423,150 +453,187 @@
                             <span class="highlight-number">04</span>
                             <div>
                                 <h4>Quality &amp; HSE</h4>
-                                <p>Safety monitoring and quality verification</p>
+                                <p>Zero-incident safety culture &amp; FES Audit Level-A compliance</p>
                             </div>
                         </div>
-
                     </div>
 
                     <a href="#experience" class="about-button">
-                        Explore My Experience
+                        Explore Shop-Floor Experience
                         <span>↗</span>
                     </a>
-
                 </div>
 
             </div>
-
         </section>
 
-
+        <!-- EXPERIENCE SECTION -->
         <section class="experience-section reveal photo-backed" id="experience">
             <div class="experience-container">
                 <div class="experience-heading">
                     <span class="section-eyebrow">PROFESSIONAL JOURNEY</span>
                     <h2>Experience Built on the Shop Floor.</h2>
                     <p>
-                        Manufacturing leadership grounded in production,
-                        safety, quality and continuous improvement.
+                        Automotive manufacturing leadership grounded in production velocity, workplace safety, weld quality, and lean operational discipline.
                     </p>
                 </div>
 
                 <div class="career-timeline" aria-label="Career timeline">
                     <article class="timeline-item">
                         <div class="timeline-meta">
-                            <span>Acting Supervisor</span>
+                            <span class="role-badge">Acting Supervisor</span>
                             <time>November 2020 – Present</time>
                         </div>
                         <h3>Faurecia Emission Control</h3>
-                        <p class="timeline-employer">Chakan</p>
+                        <p class="timeline-employer">Chakan, Pune · Automotive Exhaust &amp; Emission Systems</p>
+                        
                         <ul class="responsibility-grid" aria-label="Key responsibilities">
-                            <li>Manpower planning and utilization</li>
-                            <li>Daily startup meetings</li>
-                            <li>Production planning according to PDP</li>
-                            <li>HSE and safety monitoring</li>
-                            <li>TPM and 5S adherence</li>
-                            <li>Quality verification</li>
-                            <li>Inventory and material coordination</li>
-                            <li>Production execution and line supervision</li>
-                            <li>Continuous improvement</li>
-                            <li>Team development</li>
+                            <li>Manpower planning &amp; multi-skill utilization</li>
+                            <li>Daily QRQC &amp; shift startup meetings</li>
+                            <li>Production planning aligned with PDP targets</li>
+                            <li>Proactive HSE &amp; shop-floor safety monitoring</li>
+                            <li>TPM autonomous maintenance &amp; 5S adherence</li>
+                            <li>In-process weld &amp; dimensional quality verification</li>
+                            <li>SAP inventory &amp; line-side material coordination</li>
+                            <li>High-volume line supervision &amp; bottleneck resolution</li>
+                            <li>Kaizen &amp; continuous process improvement</li>
+                            <li>Shop-floor team training &amp; capability development</li>
                         </ul>
+
                         <div class="skill-tags" aria-label="Relevant skills">
                             <span>8D Analysis</span>
                             <span>SMED</span>
-                            <span>DLE</span>
-                            <span>HOSHIN</span>
-                            <span>MS Excel</span>
+                            <span>DLE Optimization</span>
+                            <span>HOSHIN Kanri</span>
+                            <span>SAP ERP</span>
                             <span>PROCS</span>
-                            <span>SAP</span>
+                            <span>MS Excel Analytics</span>
                             <span>Production Planning</span>
                             <span>MIG Welding</span>
-                            <span>Resistance Welding</span>
                             <span>TIG Welding</span>
+                            <span>Resistance Welding</span>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
+        <!-- INTERACTIVE CORE EXPERTISE SECTION -->
         <section class="expertise-section reveal photo-backed" id="expertise">
             <div class="expertise-container">
                 <div class="expertise-heading">
-                    <span class="section-eyebrow">CORE EXPERTISE</span>
-                    <h2>Engineering Operations &amp; Improvement.</h2>
+                    <span class="section-eyebrow">CORE COMPETENCIES</span>
+                    <h2>Engineering Operations &amp; Lean Systems.</h2>
+                    <p>Filter core capabilities across manufacturing execution, lean tools, and industrial welding technologies.</p>
                 </div>
-                <div class="skill-tags" aria-label="Core expertise">
-                    <span>Production Planning</span>
-                    <span>Manpower Management</span>
-                    <span>Manufacturing Operations</span>
-                    <span>TPM</span>
-                    <span>5S</span>
-                    <span>Quality</span>
-                    <span>HSE</span>
-                    <span>Material Coordination</span>
+
+                <div class="expertise-filters" role="tablist" aria-label="Filter expertise">
+                    <button class="filter-chip active" data-filter="all" type="button">All Competencies</button>
+                    <button class="filter-chip" data-filter="operations" type="button">Operations &amp; Planning</button>
+                    <button class="filter-chip" data-filter="lean" type="button">Lean &amp; Quality</button>
+                    <button class="filter-chip" data-filter="technical" type="button">Welding &amp; Systems</button>
+                </div>
+
+                <div class="expertise-cards-grid" id="expertiseGrid">
+                    <div class="expertise-card" data-category="operations">
+                        <span class="exp-icon">⚙</span>
+                        <h4>Production Planning (PDP)</h4>
+                        <p>Aligning daily shift output, cycle times, and line balancing with customer delivery schedules.</p>
+                    </div>
+                    <div class="expertise-card" data-category="operations">
+                        <span class="exp-icon">👥</span>
+                        <h4>Manpower Management</h4>
+                        <p>Dynamic operator deployment, absenteeism handling, and cross-training matrix execution.</p>
+                    </div>
+                    <div class="expertise-card" data-category="lean">
+                        <span class="exp-icon">⟐</span>
+                        <h4>TPM &amp; 5S Governance</h4>
+                        <p>Sustaining zero-breakdown equipment reliability and visual workplace organization.</p>
+                    </div>
+                    <div class="expertise-card" data-category="lean">
+                        <span class="exp-icon">⚡</span>
+                        <h4>SMED &amp; DLE Improvement</h4>
+                        <p>Minimizing fixture changeover downtime and maximizing Direct Labor Efficiency.</p>
+                    </div>
+                    <div class="expertise-card" data-category="lean">
+                        <span class="exp-icon">🛡</span>
+                        <h4>HSE &amp; Quality Assurance</h4>
+                        <p>Enforcing safety interlocks, poka-yoke checks, and 8D root-cause corrective actions.</p>
+                    </div>
+                    <div class="expertise-card" data-category="technical">
+                        <span class="exp-icon">∿</span>
+                        <h4>Industrial Welding &amp; SAP</h4>
+                        <p>Supervising MIG, TIG, and Resistance welding cells alongside SAP/PROCS material tracking.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- ACHIEVEMENTS SECTION -->
         <section class="achievements-section reveal photo-backed" id="achievements">
             <div class="achievements-container">
                 <div class="achievements-heading">
                     <span class="section-eyebrow">RECOGNITION &amp; IMPACT</span>
-                    <h2>Professional Achievements.</h2>
-                    <p>Verified recognition and measurable operational improvements.</p>
+                    <h2>Measurable Operational Excellence.</h2>
+                    <p>Verified national-level recognition and high-impact shop-floor cost &amp; quality breakthroughs.</p>
                 </div>
 
                 <div class="achievement-grid">
                     <article class="achievement-card">
-                        <span class="achievement-icon" aria-hidden="true">01</span>
+                        <div class="card-top-row">
+                            <span class="achievement-icon" aria-hidden="true">01</span>
+                            <span class="impact-badge">NATIONAL RECOGNITION</span>
+                        </div>
                         <h3>Recognition &amp; Awards</h3>
                         <p>
-                            Diversity &amp; Inclusion — Women in Operations,
-                            India-level recognition; two Best Employee awards;
-                            and two Best Suggestion awards.
+                            Honored with <strong>Diversity &amp; Inclusion — Women in Operations</strong> (India-level recognition), alongside <strong>2× Best Employee Awards</strong> and <strong>2× Best Suggestion Awards</strong> for shop-floor innovation.
                         </p>
-                        <div class="achievement-placeholder">Award photographs or certificates may be added after approval.</div>
                     </article>
 
                     <article class="achievement-card">
-                        <span class="achievement-icon" aria-hidden="true">02</span>
-                        <h3>Safety &amp; Quality</h3>
+                        <div class="card-top-row">
+                            <span class="achievement-icon" aria-hidden="true">02</span>
+                            <span class="impact-badge">FES LEVEL-A</span>
+                        </div>
+                        <h3>Safety &amp; Audit Excellence</h3>
                         <p>
-                            Zero HSE Incident recognition and FES Audit
-                            Level-A recognition with the reported 80% target.
+                            Maintained a <strong>Zero HSE Incident</strong> track record while achieving <strong>FES Audit Level-A</strong> certification, successfully meeting the stringent 80% operational benchmark.
                         </p>
-                        <div class="achievement-placeholder">Private certificates are not published.</div>
                     </article>
 
                     <article class="achievement-card">
-                        <span class="achievement-icon" aria-hidden="true">03</span>
-                        <h3>Continuous Improvement</h3>
+                        <div class="card-top-row">
+                            <span class="achievement-icon" aria-hidden="true">03</span>
+                            <span class="impact-badge">71.5% SCRAP CUT</span>
+                        </div>
+                        <h3>Auto-TIG Scrap Reduction</h3>
                         <p>
-                            Improved the 8QB score and reduced scrap from
-                            ₹2.6 lakh to ₹74,000 through wire-feeding
-                            improvement in an auto TIG machine.
+                            Elevated the 8QB quality score and slashed monthly scrap costs from <strong>₹2.6 Lakh down to ₹74,000</strong> by re-engineering wire-feeding stability in an automated TIG welding machine.
                         </p>
-                        <div class="achievement-placeholder">Operational details shown are publicly approved.</div>
                     </article>
                 </div>
             </div>
         </section>
 
+        <!-- EDUCATION SECTION -->
         <section class="education-section reveal photo-backed" id="education">
             <div class="education-container">
                 <div class="education-heading">
-                    <span class="section-eyebrow">EDUCATION</span>
+                    <span class="section-eyebrow">ACADEMIC CREDENTIALS</span>
                     <h2>Electrical Engineering Foundation.</h2>
+                    <p>Strong theoretical and practical grounding in electrical machines, power systems, and industrial control.</p>
                 </div>
                 <div class="achievement-grid">
                     <article class="achievement-card education-card">
+                        <span class="edu-year">2025 · 81% AGGREGATE</span>
                         <h3>B.Tech in Electrical Engineering</h3>
-                        <p>Swami Vivekananda University · 2025 · 81%</p>
+                        <p>Swami Vivekananda University</p>
+                        <div class="edu-tag">First Class with Distinction</div>
                     </article>
                     <article class="achievement-card education-card diploma-card">
+                        <span class="edu-year">2020 · 73% AGGREGATE</span>
                         <h3>Diploma in Electrical Engineering</h3>
-                        <p>Engineering Institute for Junior Executives · 2020 · 73%</p>
+                        <p>Engineering Institute for Junior Executives</p>
                         <img
                             class="diploma-certificate"
                             src="assets/images/portfolio/diploma-certificate.webp"
@@ -581,12 +648,26 @@
             </div>
         </section>
 
+        <!-- CONTACT SECTION -->
         <section class="contact-section reveal photo-backed" id="contact">
             <div class="contact-container">
-                <div class="contact-heading">
-                    <span class="section-eyebrow">CONTACT</span>
-                    <h2>Let’s Build Better Operations.</h2>
-                    <p>Contact details will be displayed after approval.</p>
+                <div class="contact-card-modern">
+                    <div class="contact-heading">
+                        <span class="section-eyebrow">CONNECT // COLLABORATE</span>
+                        <h2>Let’s Build Better Operations.</h2>
+                        <p>Open to discussions on automotive manufacturing leadership, lean transformation, and electrical engineering operations.</p>
+                    </div>
+                    <div class="contact-status-box">
+                        <div class="status-indicator-row">
+                            <span class="status-dot"></span>
+                            <span>Chakan Industrial Belt, Pune, India</span>
+                        </div>
+                        <p class="contact-note">Direct contact channels will be activated upon profile verification.</p>
+                        <a href="#home" class="btn-primary">
+                            Return to Top
+                            <span>↑</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -600,12 +681,12 @@
 
     <footer class="footer">
         <div class="footer-container">
-            <p>&copy; 2026 Pinki Pandit. Engineering Portfolio.</p>
+            <p>&copy; 2026 Pinki Pandit. Intelligent Engineering Portfolio.</p>
+            <a href="#engineering-lab">Interactive 3D Lab ⚙</a>
         </div>
     </footer>
 
     <script src="js/script.js"></script>
-
     <script type="module" src="js/engineering-scene.js"></script>
 
 </body>

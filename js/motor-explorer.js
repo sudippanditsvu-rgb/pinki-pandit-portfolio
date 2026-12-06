@@ -43,7 +43,7 @@ export function createMotorExplorer(components, onResetRotation) {
             delta
         );
 
-        const explosionScale = Math.min(1, Math.max(0, containerWidth / 500));
+        const explosionScale = Math.min(1, Math.max(0.55, containerWidth / 520));
 
         parts.forEach(function (part) {
             part.object.position.copy(part.originalPosition)

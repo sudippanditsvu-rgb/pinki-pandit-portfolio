@@ -1,6 +1,10 @@
+/* =========================================
+   EXPERIENCE & INTERACTIVE EXPERTISE
+========================================= */
+
 .experience-section {
     --section-image: url("../assets/images/portfolio/team-leading.webp");
-    background: linear-gradient(180deg, rgba(34, 39, 64, 0.38), transparent);
+    background: linear-gradient(180deg, rgba(124, 92, 230, 0.06), transparent);
 }
 
 .expertise-section {
@@ -9,25 +13,18 @@
 
 .experience-container {
     display: grid;
-    grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 72px);
-}
-
-.experience-heading,
-.achievements-heading,
-.expertise-heading,
-.education-heading,
-.contact-heading {
-    max-width: 620px;
+    grid-template-columns: minmax(240px, 0.36fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 68px);
 }
 
 .section-eyebrow {
     display: inline-block;
-    margin-bottom: 16px;
-    color: #A78BFA;
-    font-size: 12px;
+    margin-bottom: 14px;
+    color: var(--secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
 }
 
 .experience-heading h2,
@@ -35,8 +32,8 @@
 .expertise-heading h2,
 .education-heading h2,
 .contact-heading h2 {
-    margin: 0 0 18px;
-    font-size: clamp(36px, 5vw, 64px);
+    margin: 0 0 16px;
+    font-size: clamp(34px, 4.5vw, 56px);
     line-height: 1.08;
 }
 
@@ -51,69 +48,93 @@
     position: absolute;
     top: 28px;
     bottom: 28px;
-    left: 18px;
-    width: 1px;
-    background: linear-gradient(#A78BFA, rgba(167, 139, 250, 0.08));
+    left: 16px;
+    width: 2px;
+    background: linear-gradient(var(--secondary), rgba(167, 139, 250, 0.1));
 }
 
 .timeline-item {
     position: relative;
     min-width: 0;
-    margin-left: 48px;
-    padding: clamp(22px, 3vw, 32px);
-    border: 1px solid rgba(167, 139, 250, 0.18);
-    border-radius: 20px;
-    background: rgba(25, 29, 48, 0.82);
+    margin-left: 44px;
+    padding: clamp(24px, 3vw, 34px);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);
 }
 
 .timeline-item::before {
     content: "";
     position: absolute;
     top: 32px;
-    left: -38px;
-    width: 12px;
-    height: 12px;
-    border: 3px solid #101321;
+    left: -35px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--background);
     border-radius: 50%;
-    background: #A78BFA;
-    box-shadow: 0 0 18px rgba(167, 139, 250, 0.58);
+    background: var(--accent);
+    box-shadow: 0 0 18px var(--accent);
 }
 
 .timeline-meta {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 8px 16px;
-    margin-bottom: 10px;
-    color: #CDBEFF;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
     font-size: 12px;
+}
+
+.role-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(124, 92, 230, 0.18);
+    color: var(--secondary);
     font-weight: 700;
+}
+
+.timeline-meta time {
+    color: var(--text-muted);
 }
 
 .timeline-item h3 {
     margin: 0 0 4px;
-    font-size: clamp(21px, 2vw, 28px);
+    font-size: clamp(22px, 2.2vw, 30px);
 }
 
 .timeline-employer {
-    color: #A6A9BA;
+    color: var(--text-secondary);
+    font-size: 14px;
 }
 
 .responsibility-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px 12px;
+    gap: 10px 14px;
     margin: 22px 0;
 }
 
 .responsibility-grid li {
     min-width: 0;
     list-style: none;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.035);
-    color: #C9CBD7;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(124, 92, 230, 0.06);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
     font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.responsibility-grid li::before {
+    content: "▹";
+    color: var(--accent);
+    font-weight: bold;
 }
 
 .skill-tags {
@@ -123,9 +144,112 @@
 }
 
 .skill-tags span {
-    padding: 7px 10px;
-    border: 1px solid rgba(167, 139, 250, 0.24);
+    padding: 7px 12px;
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
-    color: #D6C8FF;
+    background: var(--surface);
+    color: var(--secondary);
+    font-family: var(--font-mono);
     font-size: 11px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.skill-tags span:hover {
+    background: var(--primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   INTERACTIVE EXPERTISE FILTERS & CARDS
+========================================= */
+
+.expertise-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-chip {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-glass);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+.expertise-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.expertise-card {
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--surface-glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.expertise-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.2);
+}
+
+.expertise-card.is-hidden {
+    display: none;
+}
+
+.exp-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.expertise-card h4 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.expertise-card p {
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+    .experience-container {
+        grid-template-columns: 1fr;
+    }
+
+    .expertise-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .responsibility-grid,
+    .expertise-cards-grid {
+        grid-template-columns: 1fr;
+    }
 }

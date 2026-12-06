@@ -1,108 +1,167 @@
+/* =========================================
+   ACHIEVEMENTS, EDUCATION & CONTACT
+========================================= */
+
 .achievements-section {
     --section-image: url("../assets/images/portfolio/factory-04.webp");
-    background: rgba(34, 39, 64, 0.18);
-}
-
-.achievements-section .achievement-card:nth-child(1) {
-    background-image:
-        linear-gradient(145deg, rgba(25, 29, 48, 0.92), rgba(25, 29, 48, 0.82)),
-        url("../assets/images/portfolio/factory-06.webp");
-}
-
-.achievements-section .achievement-card:nth-child(2) {
-    background-image:
-        linear-gradient(145deg, rgba(25, 29, 48, 0.92), rgba(25, 29, 48, 0.82)),
-        url("../assets/images/portfolio/factory-07.webp");
-}
-
-.achievements-section .achievement-card:nth-child(3) {
-    background-image:
-        linear-gradient(145deg, rgba(25, 29, 48, 0.92), rgba(25, 29, 48, 0.82)),
-        url("../assets/images/portfolio/factory-08.webp");
-}
-
-.achievements-section .achievement-card {
-    background-position: center;
-    background-size: cover;
+    background: rgba(124, 92, 230, 0.04);
 }
 
 .achievements-container {
     display: grid;
-    gap: 36px;
+    gap: 32px;
 }
 
 .achievement-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
 }
 
 .achievement-card {
     min-width: 0;
-    min-height: 210px;
-    padding: clamp(20px, 3vw, 28px);
-    border: 1px solid rgba(167, 139, 250, 0.16);
-    border-radius: 18px;
-    background:
-        linear-gradient(145deg, rgba(167, 139, 250, 0.09), transparent 55%),
-        rgba(25, 29, 48, 0.78);
+    padding: clamp(22px, 3vw, 30px);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.achievement-card h3 {
-    margin: 12px 0 8px;
-    font-size: 20px;
+.achievement-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
 }
 
-.achievement-card p {
-    font-size: 13px;
+.card-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
 }
 
 .achievement-icon {
     display: grid;
-    width: 42px;
+    width: 40px;
     aspect-ratio: 1;
     place-items: center;
     border-radius: 12px;
-    background: rgba(167, 139, 250, 0.13);
-    color: #D6C8FF;
+    background: rgba(124, 92, 230, 0.16);
+    color: var(--secondary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.achievement-placeholder {
-    margin-top: 14px;
-    padding: 10px;
-    border: 1px dashed rgba(167, 139, 250, 0.24);
-    border-radius: 10px;
-    color: #888AA1;
-    font-size: 11px;
+.impact-badge {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
+.achievement-card h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.achievement-card p {
+    font-size: 13.5px;
+    line-height: 1.75;
+}
+
+.achievement-card strong {
+    color: var(--text-primary);
+}
+
+/* EDUCATION */
 .education-section {
     --section-image: url("../assets/images/portfolio/factory-05.webp");
 }
 
-.education-section::after {
-    content: "";
-    position: absolute;
-    right: 3%;
-    bottom: 0;
-    z-index: 0;
-    width: min(38vw, 440px);
-    height: 90%;
-    background: url("../assets/images/portfolio/college-cutout.webp") center bottom / contain no-repeat;
-    opacity: 0.12;
-    pointer-events: none;
+.education-section .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.contact-section {
-    --section-image: url("../assets/images/portfolio/factory-09.webp");
+.edu-year {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
 }
 
-.diploma-card {
-    position: relative;
+.edu-tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(124, 92, 230, 0.14);
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .diploma-certificate {
     display: block;
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    max-height: 240px;
+    margin-top: 16px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+}
+
+/* CONTACT CARD */
+.contact-section {
+    --section-image: url("../assets/images/portfolio/factory-09.webp");
+}
+
+.contact-card-modern {
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: 26px;
+    background: var(--surface-glass);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(20px);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 32px;
+}
+
+.contact-status-box {
+    padding: 24px;
+    border-radius: 18px;
+    background: rgba(124, 92, 230, 0.08);
+    border: 1px solid var(--border);
+    display: grid;
+    gap: 14px;
+}
+
+.status-indicator-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-primary);
+}
+
+.contact-note {
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .achievement-grid,
+    .education-section .achievement-grid,
+    .contact-card-modern {
+        grid-template-columns: 1fr;
+    }
 }

@@ -4,23 +4,30 @@
     --background: #F0EDF7;
     --surface: #FAF8FD;
     --surface-light: #E8E3F1;
+    --surface-glass: rgba(250, 248, 253, 0.88);
+
     --primary: #5D3BAE;
     --secondary: #6C4BC6;
-    --accent: #452C83;
+    --accent: #0284C7;
+    --accent-glow: rgba(93, 59, 174, 0.24);
+
     --text-primary: #211B31;
     --text-secondary: #514A60;
-    --border: rgba(57, 39, 93, 0.18);
+    --text-muted: #6E677E;
+
+    --border: rgba(57, 39, 93, 0.16);
+    --border-strong: rgba(93, 59, 174, 0.32);
 }
 
 :root[data-theme="light"] .ambient-background {
     background:
-        radial-gradient(ellipse at 12% 18%, rgba(178, 153, 230, 0.22), transparent 36%),
-        radial-gradient(ellipse at 85% 80%, rgba(142, 175, 226, 0.16), transparent 38%),
+        radial-gradient(ellipse at 12% 18%, rgba(178, 153, 230, 0.24), transparent 38%),
+        radial-gradient(ellipse at 85% 80%, rgba(56, 189, 248, 0.15), transparent 40%),
         var(--background);
 }
 
 :root[data-theme="light"] .ambient-glow {
-    opacity: 0.13;
+    opacity: 0.14;
 }
 
 :root[data-theme="light"] .background-grid {
@@ -29,13 +36,18 @@
         linear-gradient(90deg, rgba(57, 39, 93, 0.055) 1px, transparent 1px);
 }
 
+:root[data-theme="light"] .eng-symbol {
+    opacity: 0.18;
+    color: var(--secondary);
+}
+
 :root[data-theme="light"] .header {
     background: rgba(240, 237, 247, 0.88);
     border-bottom-color: rgba(57, 39, 93, 0.16);
 }
 
 :root[data-theme="light"] .header.scrolled {
-    background: rgba(240, 237, 247, 0.97);
+    background: rgba(250, 248, 253, 0.96);
 }
 
 :root[data-theme="light"] .logo img {
@@ -54,10 +66,12 @@
 }
 
 :root[data-theme="light"] .nav-contact {
-    border-color: rgba(104, 69, 199, 0.45);
+    background: rgba(93, 59, 174, 0.08);
+    border-color: rgba(104, 69, 199, 0.42);
 }
 
 :root[data-theme="light"] .nav-contact:hover {
+    background: var(--primary);
     color: #FFFFFF;
 }
 
@@ -65,7 +79,12 @@
     background: var(--text-primary);
 }
 
-:root[data-theme="light"] .hero-eyebrow,
+:root[data-theme="light"] .hero-eyebrow {
+    background: rgba(93, 59, 174, 0.08);
+    border-color: rgba(93, 59, 174, 0.28);
+    color: var(--secondary);
+}
+
 :root[data-theme="light"] .hero-specialization,
 :root[data-theme="light"] .section-eyebrow,
 :root[data-theme="light"] .lab-eyebrow {
@@ -79,8 +98,8 @@
     color: var(--text-primary);
 }
 
-:root[data-theme="light"] .hero-title span {
-    background-image: linear-gradient(110deg, #6C4BC6, #5D3BAE, #805FCE);
+:root[data-theme="light"] .hero-title span.gradient-shimmer {
+    background-image: linear-gradient(110deg, #5D3BAE, #0284C7, #6C4BC6, #805FCE);
 }
 
 :root[data-theme="light"] .about-content h2 span,
@@ -96,7 +115,7 @@
 
 :root[data-theme="light"] .btn-secondary {
     color: #34284F;
-    background: rgba(250, 248, 253, 0.88);
+    background: rgba(250, 248, 253, 0.92);
 }
 
 :root[data-theme="light"] .floating-label {
@@ -112,6 +131,15 @@
 :root[data-theme="light"] .floating-label small,
 :root[data-theme="light"] .stat-label {
     color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .kinetic-marquee {
+    background: rgba(93, 59, 174, 0.06);
+    border-color: rgba(93, 59, 174, 0.18);
+}
+
+:root[data-theme="light"] .marquee-track span {
+    color: #34284F;
 }
 
 :root[data-theme="light"] .hero-stats {
@@ -142,34 +170,34 @@
 }
 
 :root[data-theme="light"] .orbit-production::before {
-    border-color: rgba(64, 117, 190, 0.52);
-    box-shadow: 0 0 8px rgba(64, 117, 190, 0.1);
+    border-color: rgba(2, 132, 199, 0.45);
+}
+
+:root[data-theme="light"] .lab-telemetry-card {
+    background: rgba(250, 248, 253, 0.92);
+    border-color: rgba(93, 59, 174, 0.25);
 }
 
 :root[data-theme="light"] .engineering-stage {
-    border-color: rgba(93, 59, 174, 0.24);
+    border-color: rgba(93, 59, 174, 0.26);
     background:
-        radial-gradient(ellipse at center, rgba(116, 87, 181, 0.12), transparent 65%),
-        #E8E3F1;
+        radial-gradient(ellipse at center, rgba(116, 87, 181, 0.14), transparent 65%),
+        #E4DFF0;
 }
 
 :root[data-theme="light"] .engineering-stage::before {
     background-image:
-        linear-gradient(rgba(57, 39, 93, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(57, 39, 93, 0.055) 1px, transparent 1px);
+        linear-gradient(rgba(57, 39, 93, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 39, 93, 0.06) 1px, transparent 1px);
 }
 
 :root[data-theme="light"] .stage-label {
-    color: #514A60;
-}
-
-:root[data-theme="light"] .stage-indicator {
-    box-shadow: 0 0 10px rgba(108, 75, 198, 0.55);
+    color: #34284F;
 }
 
 :root[data-theme="light"] .exploded-toggle,
 :root[data-theme="light"] .reset-view {
-    border-color: rgba(93, 59, 174, 0.32);
+    border-color: rgba(93, 59, 174, 0.35);
     background: rgba(250, 248, 253, 0.95);
     color: var(--text-primary);
 }
@@ -181,17 +209,9 @@
     color: #FFFFFF;
 }
 
-:root[data-theme="light"] .button-icon {
-    color: #6C4BC6;
-}
-
-:root[data-theme="light"] .exploded-toggle:hover .button-icon {
-    color: #FFFFFF;
-}
-
 :root[data-theme="light"] .component-panel,
 :root[data-theme="light"] .component-info-panel {
-    border-color: rgba(93, 59, 174, 0.26);
+    border-color: rgba(93, 59, 174, 0.28);
     background: rgba(250, 248, 253, 0.97);
     color: var(--text-primary);
     box-shadow: 0 16px 40px rgba(48, 34, 79, 0.14);
@@ -204,19 +224,17 @@
 }
 
 :root[data-theme="light"] .component-panel > p,
-:root[data-theme="light"] .component-info-panel p,
-:root[data-theme="light"] .component-disclaimer {
+:root[data-theme="light"] .component-info-panel p {
     color: #514A60;
 }
 
 :root[data-theme="light"] .component-row {
-    border-color: rgba(57, 39, 93, 0.1);
-    background: rgba(93, 59, 174, 0.055);
+    border-color: rgba(57, 39, 93, 0.12);
+    background: rgba(93, 59, 174, 0.06);
     color: #34284F;
 }
 
-:root[data-theme="light"] .component-row span,
-:root[data-theme="light"] .component-info-technical {
+:root[data-theme="light"] .component-row span {
     color: #5D3BAE;
 }
 
@@ -226,12 +244,8 @@
 }
 
 :root[data-theme="light"] .component-label {
-    border-color: rgba(93, 59, 174, 0.3);
+    border-color: rgba(93, 59, 174, 0.35);
     background: rgba(250, 248, 253, 0.96);
-    color: #34284F;
-}
-
-:root[data-theme="light"] .webgl-fallback {
     color: #34284F;
 }
 
@@ -245,23 +259,14 @@
     color: #FFFFFF;
 }
 
-:root[data-theme="light"] .about-content h2,
-:root[data-theme="light"] .highlight-item h4 {
-    color: var(--text-primary);
-}
-
-:root[data-theme="light"] .about-description,
-:root[data-theme="light"] .highlight-item p {
-    color: var(--text-secondary);
-}
-
-:root[data-theme="light"] .highlight-item {
-    border-bottom-color: rgba(57, 39, 93, 0.12);
-}
-
-:root[data-theme="light"] .highlight-number,
-:root[data-theme="light"] .about-portrait.image-unavailable::after {
-    color: #5D3BAE;
+:root[data-theme="light"] .highlight-item,
+:root[data-theme="light"] .expertise-card,
+:root[data-theme="light"] .timeline-item,
+:root[data-theme="light"] .achievement-card,
+:root[data-theme="light"] .contact-card-modern {
+    background: rgba(250, 248, 253, 0.92);
+    border-color: rgba(93, 59, 174, 0.2);
+    box-shadow: 0 14px 36px rgba(48, 34, 79, 0.06);
 }
 
 :root[data-theme="light"] .about-button {
@@ -269,80 +274,35 @@
     color: #34284F;
 }
 
-:root[data-theme="light"] .about-button span {
-    color: #5D3BAE;
-}
-
-:root[data-theme="light"] .experience-section {
-    background: linear-gradient(180deg, rgba(93, 59, 174, 0.06), transparent);
-}
-
-:root[data-theme="light"] .timeline-item {
-    border-color: rgba(93, 59, 174, 0.18);
-    background: rgba(250, 248, 253, 0.9);
-    box-shadow: 0 14px 36px rgba(48, 34, 79, 0.06);
-}
-
-:root[data-theme="light"] .timeline-item::before {
-    border-color: var(--background);
-}
-
-:root[data-theme="light"] .timeline-meta {
-    color: #5D3BAE;
-}
-
-:root[data-theme="light"] .timeline-employer {
-    color: var(--text-secondary);
+:root[data-theme="light"] .about-button:hover {
+    color: #FFFFFF;
 }
 
 :root[data-theme="light"] .responsibility-grid li {
-    background: rgba(93, 59, 174, 0.055);
+    background: rgba(93, 59, 174, 0.06);
     color: #34284F;
 }
 
 :root[data-theme="light"] .skill-tags span {
-    border-color: rgba(93, 59, 174, 0.22);
+    background: #FFFFFF;
+    border-color: rgba(93, 59, 174, 0.24);
     color: #452C83;
 }
 
-:root[data-theme="light"] .achievements-section {
-    background: rgba(93, 59, 174, 0.035);
+:root[data-theme="light"] .skill-tags span:hover {
+    background: var(--primary);
+    color: #FFFFFF;
 }
 
-:root[data-theme="light"] .achievement-card {
-    border-color: rgba(93, 59, 174, 0.16);
-    background:
-        linear-gradient(145deg, rgba(93, 59, 174, 0.055), transparent 55%),
-        rgba(250, 248, 253, 0.92);
-    box-shadow: 0 14px 36px rgba(48, 34, 79, 0.06);
+:root[data-theme="light"] .filter-chip {
+    background: rgba(250, 248, 253, 0.92);
+    color: #514A60;
 }
 
-:root[data-theme="light"] .achievements-section .achievement-card:nth-child(1) {
-    background-image:
-        linear-gradient(145deg, rgba(250, 248, 253, 0.92), rgba(250, 248, 253, 0.82)),
-        url("../assets/images/portfolio/factory-06.webp");
-}
-
-:root[data-theme="light"] .achievements-section .achievement-card:nth-child(2) {
-    background-image:
-        linear-gradient(145deg, rgba(250, 248, 253, 0.92), rgba(250, 248, 253, 0.82)),
-        url("../assets/images/portfolio/factory-07.webp");
-}
-
-:root[data-theme="light"] .achievements-section .achievement-card:nth-child(3) {
-    background-image:
-        linear-gradient(145deg, rgba(250, 248, 253, 0.92), rgba(250, 248, 253, 0.82)),
-        url("../assets/images/portfolio/factory-08.webp");
-}
-
-:root[data-theme="light"] .achievement-icon {
-    background: rgba(93, 59, 174, 0.1);
-    color: #452C83;
-}
-
-:root[data-theme="light"] .achievement-placeholder {
-    border-color: rgba(93, 59, 174, 0.2);
-    color: #625B71;
+:root[data-theme="light"] .filter-chip:hover,
+:root[data-theme="light"] .filter-chip.active {
+    background: var(--primary);
+    color: #FFFFFF;
 }
 
 :root[data-theme="light"] .footer {

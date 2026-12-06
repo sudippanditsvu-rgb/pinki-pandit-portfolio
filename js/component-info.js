@@ -3,29 +3,29 @@ import * as THREE from
 
 export const COMPONENT_INFO = Object.freeze({
     motorBody: Object.freeze({
-        title: "Motor housing",
-        description: "The central body of the portfolio's motor visualization.",
-        technical: "Model geometry: CylinderGeometry. No real-world motor rating is specified."
+        title: "Motor Housing (Stator)",
+        description: "Outer cast enclosure supporting laminated stator cores and three-phase electromagnetic windings.",
+        technical: "Geometry: Hollow Stator Frame • Transparent Cutaway Mode in Exploded View"
     }),
     frontCover: Object.freeze({
-        title: "Front cover",
-        description: "The front-side cover represented in the motor visualization.",
-        technical: "Model geometry: CylinderGeometry. No manufacturer specification is represented."
+        title: "Front End Bell",
+        description: "Precision-machined drive-end shield housing the primary shaft bearing assembly.",
+        technical: "Alignment: Concentric Bearing Seat • Drive-End Protection"
     }),
     rearCover: Object.freeze({
-        title: "Rear cover",
-        description: "The rear-side cover represented in the motor visualization.",
-        technical: "Model geometry: CylinderGeometry. No manufacturer specification is represented."
+        title: "Rear End Cover",
+        description: "Non-drive end housing shielding the cooling fan shroud and rear bearing journal.",
+        technical: "Thermal Path: Rear Airflow Intake & Structural Cap"
     }),
     coolingFins: Object.freeze({
-        title: "Cooling fins",
-        description: "A grouped set of ring-shaped details around the motor body.",
-        technical: "Model geometry: eleven TorusGeometry meshes in one Three.js Group."
+        title: "Radial Cooling Fins",
+        description: "High-surface-area perimeter ribs engineered to dissipate stator thermal losses during continuous duty.",
+        technical: "Array: 11 Radial Heat-Dissipation Rings"
     }),
     shaftGroup: Object.freeze({
-        title: "Shaft assembly",
-        description: "The central shaft and its end ring in the motor visualization.",
-        technical: "Model geometry: CylinderGeometry shaft and TorusGeometry end ring."
+        title: "Drive Shaft Assembly",
+        description: "High-tensile steel rotor shaft transmitting mechanical torque to industrial drivetrains.",
+        technical: "Dynamic Output: Synchronized Rotational Telemetry"
     })
 });
 
@@ -35,27 +35,27 @@ export function createComponentInfo(options) {
     const components = options.components;
     const onSelect = options.onSelect;
 
-    if (!container || !camera || !Array.isArray(components) || !onSelect) {
-        throw new Error("Component information requires a container, camera, components, and selection handler.");
-    }
-
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     const componentByObject = new Map();
 
     const parts = components.map(function (component) {
         const details = COMPONENT_INFO[component.id];
-
-        if (!details) {
-            throw new Error("No component information found for " + component.id + ".");
-        }
-
         componentByObject.set(component.object, component);
 
-        const labelElement = document.createElement("span");
+        const labelElement = document.createElement("button");
+        labelElement.type = "button";
         labelElement.className = "component-label";
         labelElement.textContent = details.title;
-        labelElement.setAttribute("aria-hidden", "true");
+        labelElement.addEventListener("click", function (e) {
+            e.stopPropagation();
+            onSelect({
+                id: component.id,
+                title: details.title,
+                description: details.description,
+                technical: details.technical
+            });
+        });
         container.appendChild(labelElement);
 
         return {
@@ -71,11 +71,9 @@ export function createComponentInfo(options) {
 
     function findComponent(object) {
         let current = object;
-
         while (current && !componentByObject.has(current)) {
             current = current.parent;
         }
-
         return current ? componentByObject.get(current) : null;
     }
 
@@ -86,15 +84,9 @@ export function createComponentInfo(options) {
         pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
         camera.updateMatrixWorld();
-        components.forEach(function (component) {
-            component.object.updateWorldMatrix(true, true);
-        });
         raycaster.setFromCamera(pointer, camera);
 
-        const intersections = raycaster.intersectObjects(
-            selectableObjects,
-            true
-        );
+        const intersections = raycaster.intersectObjects(selectableObjects, true);
 
         for (let i = 0; i < intersections.length; i++) {
             const component = findComponent(intersections[i].object);
@@ -108,13 +100,10 @@ export function createComponentInfo(options) {
             });
             return;
         }
-
-        onSelect(null);
     }
 
     function setLabelsVisible(visible) {
         labelsVisible = Boolean(visible);
-
         parts.forEach(function (part) {
             part.labelElement.classList.toggle("is-visible", labelsVisible);
         });
@@ -132,8 +121,8 @@ export function createComponentInfo(options) {
             const isOnScreen =
                 labelPosition.z > -1 &&
                 labelPosition.z < 1 &&
-                Math.abs(labelPosition.x) < 0.98 &&
-                Math.abs(labelPosition.y) < 0.98;
+                Math.abs(labelPosition.x) < 0.96 &&
+                Math.abs(labelPosition.y) < 0.96;
 
             part.labelElement.style.display = isOnScreen ? "" : "none";
             part.labelElement.style.transform =

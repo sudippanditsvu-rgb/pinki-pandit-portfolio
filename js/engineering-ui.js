@@ -3,7 +3,8 @@ export function createEngineeringUI(options) {
     const onLabelsVisibilityChange = options.onLabelsVisibilityChange;
     const toggleButton = document.getElementById("explodedToggle");
     const toggleLabel = toggleButton &&
-        toggleButton.querySelector(".exploded-toggle-label");
+        (toggleButton.querySelector(".exploded-toggle-label") ||
+         document.getElementById("explodedButtonText"));
     const resetButton = document.getElementById("resetMotorView");
     const infoPanel = document.getElementById("componentInfoPanel");
     const infoTitle = document.getElementById("componentInfoTitle");
@@ -23,18 +24,18 @@ export function createEngineeringUI(options) {
         !infoTechnical ||
         !closeInfoButton
     ) {
-        throw new Error("Engineering Lab UI is missing required controls.");
+        return null;
     }
 
     function updateViewControls(isExploded) {
         toggleButton.setAttribute("aria-pressed", String(isExploded));
         toggleButton.setAttribute(
             "aria-label",
-            isExploded ? "Close exploded view" : "Explore motor components"
+            isExploded ? "Close exploded view" : "Explode motor assembly"
         );
         toggleLabel.textContent = isExploded
             ? "Close Exploded View"
-            : "Explore Motor Components";
+            : "Explode Motor Assembly";
         resetButton.hidden = !isExploded;
     }
 
