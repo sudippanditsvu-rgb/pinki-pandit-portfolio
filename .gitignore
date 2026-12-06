@@ -27,7 +27,6 @@ assets/engineering/images/
 # Private and unpublished media documents
 *.jpg
 *.jpeg
-*.webp
 *.heic
 *.avif
 *.gif
