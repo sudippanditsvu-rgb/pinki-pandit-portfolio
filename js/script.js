@@ -1,6 +1,6 @@
 /* =========================================
    PINKI PANDIT - INTELLIGENT PORTFOLIO
-   KINETIC TEXT, NAVIGATION, 3D TILT & FILTERS
+   KINETIC TEXT, ORBIT MOTION, AOS & FILTERS
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -40,21 +40,21 @@ document.addEventListener("DOMContentLoaded", function () {
                 kineticElement.textContent = currentRole.substring(0, charIndex);
             }
 
-            let delay = isDeleting ? 42 : 85;
+            let delay = isDeleting ? 40 : 80;
 
             if (!isDeleting && charIndex === currentRole.length) {
-                delay = 2000;
+                delay = 1900;
                 isDeleting = true;
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
                 roleIndex = (roleIndex + 1) % roles.length;
-                delay = 350;
+                delay = 320;
             }
 
             window.setTimeout(typeLoop, delay);
         }
 
-        window.setTimeout(typeLoop, 2200);
+        window.setTimeout(typeLoop, 1800);
     }
 
     /* -------------------------------------
@@ -248,10 +248,9 @@ document.addEventListener("DOMContentLoaded", function () {
     ------------------------------------- */
     const heroVisual = document.querySelector(".hero-visual");
     const portraitCard = document.querySelector(".portrait-card");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const supportsFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    if (heroVisual && portraitCard && !reduceMotion && supportsFinePointer) {
+    if (heroVisual && portraitCard && supportsFinePointer) {
         heroVisual.addEventListener("pointermove", function (event) {
             const visualRect = heroVisual.getBoundingClientRect();
             const cardRect = portraitCard.getBoundingClientRect();
@@ -285,9 +284,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* -------------------------------------
-       6. SCROLL REVEAL & IMAGE FALLBACK
+       6. AOS STAGGERED SCROLL REVEAL & FALLBACK
     ------------------------------------- */
     const revealElements = document.querySelectorAll("main section.reveal");
+    const aosElements = document.querySelectorAll("[data-aos]");
 
     if ("IntersectionObserver" in window) {
         const revealObserver = new IntersectionObserver(function (entries, observer) {
@@ -297,15 +297,32 @@ document.addEventListener("DOMContentLoaded", function () {
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.08 });
 
         revealElements.forEach(function (section) {
             revealObserver.observe(section);
         });
-    } else {
-        revealElements.forEach(function (section) {
-            section.classList.add("visible");
+
+        const aosObserver = new IntersectionObserver(function (entries, observer) {
+            let batchIndex = 0;
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    const delay = Math.min(batchIndex * 90, 450);
+                    batchIndex++;
+                    window.setTimeout(function () {
+                        entry.target.classList.add("aos-in");
+                    }, delay);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        aosElements.forEach(function (el) {
+            aosObserver.observe(el);
         });
+    } else {
+        revealElements.forEach(function (s) { s.classList.add("visible"); });
+        aosElements.forEach(function (el) { el.classList.add("aos-in"); });
     }
 
     document.querySelectorAll(".profile-image, .about-profile-image")
