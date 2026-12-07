@@ -1,9 +1,4 @@
-﻿/* =========================================
-   PINKI PANDIT - INTELLIGENT PORTFOLIO
-   GLOBAL DESIGN FOUNDATION & THEME TOKENS
-========================================= */
-
-* {
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -20,7 +15,7 @@ html {
     --background: #0d101d;
     --surface: #161a2c;
     --surface-light: #1f253d;
-    --surface-glass: rgba(22, 26, 44, 0.76);
+    --surface-glass: rgba(22, 26, 44, 0.82);
 
     --primary: #7c5ce6;
     --secondary: #a78bfa;
@@ -31,35 +26,14 @@ html {
     --text-secondary: #a6a9ba;
     --text-muted: #7c8096;
 
-    --border: rgba(167, 139, 250, 0.16);
-    --border-strong: rgba(167, 139, 250, 0.35);
+    --border: rgba(167, 139, 250, 0.18);
+    --border-strong: rgba(167, 139, 250, 0.38);
 
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'DM Sans', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
     --section-spacing: 110px;
-}
-
-:root[data-theme="light"] {
-    color-scheme: light;
-
-    --background: #f4f5fa;
-    --surface: #ffffff;
-    --surface-light: #ebeef8;
-    --surface-glass: rgba(255, 255, 255, 0.85);
-
-    --primary: #623cea;
-    --secondary: #7655d9;
-    --accent: #0284c7;
-    --accent-glow: rgba(98, 60, 234, 0.2);
-
-    --text-primary: #141726;
-    --text-secondary: #4a5068;
-    --text-muted: #6e748c;
-
-    --border: rgba(98, 60, 234, 0.16);
-    --border-strong: rgba(98, 60, 234, 0.34);
 }
 
 body {
@@ -124,27 +98,30 @@ button {
     border-radius: 20px;
 }
 
-/* =========================================
-   AMBIENT BACKGROUND & MOVING SYMBOLS
-========================================= */
-
 .ambient-background {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     overflow: hidden;
     pointer-events: none;
     background: var(--background);
 }
 
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
 .ambient-glow {
     position: absolute;
-    width: 550px;
-    height: 550px;
+    width: 520px;
+    height: 520px;
     border-radius: 50%;
     filter: blur(130px);
-    opacity: 0.18;
-    animation: ambientFloat 14s ease-in-out infinite alternate;
+    opacity: 0.16;
+    animation: ambientFloat 15s ease-in-out infinite alternate;
 }
 
 .glow-one {
@@ -165,8 +142,8 @@ button {
     background: #9333ea;
     top: 40%;
     left: 45%;
-    width: 380px;
-    height: 380px;
+    width: 360px;
+    height: 360px;
     opacity: 0.08;
     animation-delay: 6s;
 }
@@ -177,11 +154,9 @@ button {
     background-image:
         linear-gradient(rgba(167, 139, 250, 0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(167, 139, 250, 0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+    background-size: 56px 56px;
 }
 
-/* FLOATING ENGINEERING SYMBOLS */
 .engineering-symbols-layer {
     position: absolute;
     inset: 0;
@@ -193,29 +168,38 @@ button {
     font-family: var(--font-mono);
     font-size: clamp(18px, 2vw, 28px);
     color: var(--secondary);
-    opacity: 0.14;
+    opacity: 0.3;
     user-select: none;
-    animation: symbolDrift 18s ease-in-out infinite alternate;
+    will-change: transform;
+    animation: symbolDriftSlow 20s ease-in-out infinite alternate;
 }
 
-.sym-1 { top: 14%; left: 8%; animation-duration: 15s; color: #38bdf8; }
-.sym-2 { top: 22%; right: 10%; animation-duration: 21s; font-size: 32px; }
-.sym-3 { top: 48%; left: 5%; animation-duration: 19s; animation-delay: 2s; }
-.sym-4 { top: 65%; right: 7%; animation-duration: 17s; animation-delay: 1s; color: #38bdf8; }
-.sym-5 { bottom: 18%; left: 14%; animation-duration: 22s; animation-delay: 3s; }
-.sym-6 { top: 34%; left: 48%; animation-duration: 24s; opacity: 0.09; }
-.sym-7 { bottom: 28%; right: 18%; animation-duration: 16s; animation-delay: 4s; }
-.sym-8 { top: 82%; left: 42%; animation-duration: 20s; opacity: 0.1; }
+.sym-1  { top: 10%; left: 5%;   animation-duration: 18s; color: var(--accent); }
+.sym-2  { top: 15%; right: 7%;  animation-duration: 23s; }
+.sym-3  { top: 24%; left: 16%;  animation-duration: 21s; animation-delay: 1.2s; }
+.sym-4  { top: 30%; right: 14%; animation-duration: 25s; animation-delay: 2s; color: var(--accent); }
+.sym-5  { top: 42%; left: 6%;   animation-duration: 22s; animation-delay: 3s; }
+.sym-6  { top: 48%; right: 8%;  animation-duration: 24s; animation-delay: 1s; }
+.sym-7  { top: 60%; left: 12%;  animation-duration: 19s; animation-delay: 3.5s; color: var(--accent); }
+.sym-8  { top: 68%; right: 11%; animation-duration: 22s; animation-delay: 2.4s; }
+.sym-9  { top: 80%; left: 8%;   animation-duration: 26s; }
+.sym-10 { top: 86%; right: 10%; animation-duration: 20s; animation-delay: 3s; color: var(--accent); }
+.sym-11 { top: 18%; left: 48%;  animation-duration: 27s; opacity: 0.24; }
+.sym-12 { top: 36%; left: 30%;  animation-duration: 21s; opacity: 0.26; color: var(--accent); }
+.sym-13 { top: 54%; left: 52%;  animation-duration: 24s; opacity: 0.22; }
+.sym-14 { top: 72%; left: 34%;  animation-duration: 20s; opacity: 0.25; }
+.sym-15 { top: 22%; right: 32%; animation-duration: 23s; opacity: 0.24; }
+.sym-16 { top: 64%; right: 36%; animation-duration: 25s; opacity: 0.26; color: var(--accent); }
 
-@keyframes symbolDrift {
+@keyframes symbolDriftSlow {
     0% {
-        transform: translate(0, 0) rotate(0deg) scale(1);
+        transform: translate3d(0, 0, 0) rotate(0deg);
     }
     50% {
-        transform: translate(22px, -28px) rotate(18deg) scale(1.12);
+        transform: translate3d(16px, -22px, 0) rotate(14deg);
     }
     100% {
-        transform: translate(-18px, 20px) rotate(-15deg) scale(0.95);
+        transform: translate3d(-14px, 20px, 0) rotate(-12deg);
     }
 }
 
@@ -224,6 +208,22 @@ button {
         transform: translate(0, 0) scale(1);
     }
     to {
-        transform: translate(70px, 50px) scale(1.15);
+        transform: translate(65px, 45px) scale(1.12);
     }
+}
+
+@media (max-width: 768px) {
+    .eng-symbol {
+        font-size: 18px;
+        opacity: 0.36;
+    }
+
+    .sym-1  { top: 12%; left: 6%; }
+    .sym-2  { top: 16%; right: 8%; }
+    .sym-3  { top: 27%; left: 10%; }
+    .sym-4  { top: 33%; right: 9%; }
+    .sym-5  { top: 46%; left: 7%; }
+    .sym-6  { top: 52%; right: 7%; }
+    .sym-11 { top: 20%; left: 46%; opacity: 0.28; }
+    .sym-12 { top: 39%; left: 42%; opacity: 0.3; }
 }
